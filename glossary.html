@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="IDAV Subject Glossary — 55 core Data Analytics & Visualization terms across Units I–V with clear explanations and concise definitions.">
+    <title>Glossary | IDAV Finals Guide</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav aria-label="Primary navigation">
+    <ul>
+        <li><a href="index.html">Overview</a></li>
+        <li><a href="unit1.html">Unit I</a></li>
+        <li><a href="unit2.html">Unit II</a></li>
+        <li><a href="unit3.html">Unit III</a></li>
+        <li><a href="unit4.html">Unit IV</a></li>
+        <li><a href="unit5.html">Unit V</a></li>
+        <li><a href="short-answers.html">Short (2M)</a></li>
+        <li><a href="long-answers.html">Long (7M)</a></li>
+        <li><a href="pyq.html">AKTU Papers</a></li>
+        <li><a href="glossary.html" aria-current="page">Glossary</a></li>
+    </ul>
+</nav>
+
+<main id="top">
+<header class="page-header chapter-intro">
+    <p class="chapter-kicker">Subject Reference · All 5 Units</p>
+    <h1>Glossary of Key Terms</h1>
+    <p class="chapter-summary">Core terminology across Units I–V. Each entry gives an intuitive explanation alongside a concise formal definition suitable for written exams.</p>
+</header>
+
+<div class="q-search-container">
+    <div class="q-search-input-wrap">
+        <span class="q-search-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></span>
+        <input type="text" id="glossary-search-input" class="q-search-input" placeholder="Search any term (e.g. Homoscedasticity, Eigenvector, Mercer, Concept Drift, DGIM, Gestalt, Sharding)...">
+    </div>
+    <div class="q-filter-chips glossary-chips">
+        <button type="button" class="filter-chip active" data-unit="all">All Units (55)</button>
+        <button type="button" class="filter-chip" data-unit="1">Unit I (11)</button>
+        <button type="button" class="filter-chip" data-unit="2">Unit II (15)</button>
+        <button type="button" class="filter-chip" data-unit="3">Unit III (10)</button>
+        <button type="button" class="filter-chip" data-unit="4">Unit IV (10)</button>
+        <button type="button" class="filter-chip" data-unit="5">Unit V (9)</button>
+        <span id="glossary-count" style="margin-left:auto;font:600 .78rem var(--font-ui);color:var(--muted);">55 of 55 terms</span>
+    </div>
+</div>
+
+<div class="glossary-grid">
+    <!-- UNIT I -->
+    <article class="glossary-card" data-unit="1">
+        <div class="glossary-term"><strong>Veracity (Big Data 5Vs)</strong><span class="q-badge q-badge-u1">Unit I</span></div>
+        <div class="glossary-simple"><b>Meaning:</b> How much can you <em>trust</em> the data? Messy tweets, typos, and broken sensors mean low veracity.</div>
+        <p class="glossary-exam"><b>Definition:</b> Veracity refers to the trustworthiness, accuracy, and uncertainty of incoming data, requiring cleaning and validation before analysis.</p>
+    </article>
+    <article class="glossary-card" data-unit="1">
+        <div class="glossary-term"><strong>Scale-Out vs. Scale-Up</strong><span class="q-badge q-badge-u1">Unit I</span></div>
+        <div class="glossary-simple"><b>Meaning:</b> <em>Scale-Up</em> = buying one giant super-expensive computer. <em>Scale-Out</em> = connecting 100 cheap computers to share the work (Hadoop/Spark).</div>
+        <p class="glossary-exam"><b>Definition:</b> Vertical scaling (scale-up) adds CPU/RAM to one server, whereas horizontal scaling (scale-out) distributes workload across commodity clusters.</p>
+    </article>
+    <article class="glossary-card" data-unit="1">
+        <div class="glossary-term"><strong>Sharding &amp; Database Shard</strong><span class="q-badge q-badge-u1">Unit I</span></div>
+        <div class="glossary-simple"><b>Meaning:</b> Slicing one huge table horizontally into smaller chunks (shards) and keeping each chunk on a different server — like splitting a phonebook A–M and N–Z.</div>
+        <p class="glossary-exam"><b>Definition:</b> Sharding is horizontal partitioning of a large database across multiple nodes; each independent partition is called a database shard.</p>
+    </article>
+    <article class="glossary-card" data-unit="1">
+        <div class="glossary-term"><strong>OLTP vs. OLAP</strong><span class="q-badge q-badge-u1">Unit I</span></div>
+        <div class="glossary-simple"><b>Meaning:</b> <em>OLTP</em> = live cash register recording every daily sale fast. <em>OLAP</em> = manager's analytical dashboard slicing 5 years of sales by region.</div>
+        <p class="glossary-exam"><b>Definition:</b> OLTP handles high-frequency day-to-day transactions, while OLAP executes complex multidimensional queries on historical data warehouses.</p>
+    </article>
+    <article class="glossary-card" data-unit="1">
+        <div class="glossary-term"><strong>ETL (Extract, Transform, Load)</strong><span class="q-badge q-badge-u1">Unit I</span></div>
+        <div class="glossary-simple"><b>Meaning:</b> Cooking raw groceries: <em>Extract</em> (buy veggies), <em>Transform</em> (wash &amp; chop), <em>Load</em> (put in the pot ready to serve).</div>
+        <p class="glossary-exam"><b>Definition:</b> ETL is the data integration pipeline that extracts raw data from heterogeneous sources, cleans/standardizes it, and loads it into a target warehouse.</p>
+    </article>
+    <article class="glossary-card" data-unit="1">
+        <div class="glossary-term"><strong>HDFS (NameNode &amp; DataNode)</strong><span class="q-badge q-badge-u1">Unit I</span></div>
+        <div class="glossary-simple"><b>Meaning:</b> <em>NameNode</em> is the librarian's index card showing which shelf holds each book; <em>DataNodes</em> are the actual bookshelves holding copies of file blocks.</div>
+        <p class="glossary-exam"><b>Definition:</b> HDFS uses a master-slave architecture where the NameNode manages filesystem metadata and DataNodes store replicated 128 MB data blocks.</p>
+    </article>
+    <article class="glossary-card" data-unit="1">
+        <div class="glossary-term"><strong>Apache Pig (Pig Latin)</strong><span class="q-badge q-badge-u1">Unit I</span></div>
+        <div class="glossary-simple"><b>Meaning:</b> A shortcut scripting language for Hadoop — write 10 lines of Pig Latin instead of 200 lines of Java MapReduce code!</div>
+        <p class="glossary-exam"><b>Definition:</b> Apache Pig is a high-level data-flow platform using Pig Latin scripts that automatically compile into parallel MapReduce jobs on Hadoop.</p>
+    </article>
+    <article class="glossary-card" data-unit="1">
+        <div class="glossary-term"><strong>Stevens' Measurement Scales</strong><span class="q-badge q-badge-u1">Unit I</span></div>
+        <div class="glossary-simple"><b>Meaning:</b> <em>Nominal</em> = names (Red/Blue), <em>Ordinal</em> = ranks (1st/2nd), <em>Interval</em> = equal steps, no true zero (20°C), <em>Ratio</em> = true zero (₹0, 0 kg).</div>
+        <p class="glossary-exam"><b>Definition:</b> Stevens classified data into Nominal, Ordinal, Interval, and Ratio scales, which dictate permissible statistical operations.</p>
+    </article>
+    <article class="glossary-card" data-unit="1">
+        <div class="glossary-term"><strong>Prescriptive Analytics</strong><span class="q-badge q-badge-u1">Unit I</span></div>
+        <div class="glossary-simple"><b>Meaning:</b> Not just predicting rain (Predictive), but telling you <em>"Carry an umbrella and take Route B"</em> (Prescriptive = what action to take).</div>
+        <p class="glossary-exam"><b>Definition:</b> Prescriptive analytics uses optimization and simulation to recommend the best course of action to achieve a desired business outcome.</p>
+    </article>
+    <article class="glossary-card" data-unit="1">
+        <div class="glossary-term"><strong>Operationalization (Lifecycle Phase 6)</strong><span class="q-badge q-badge-u1">Unit I</span></div>
+        <div class="glossary-simple"><b>Meaning:</b> Moving your model out of your laptop notebook and plugging it into the company's live website/app so real customers use it daily.</div>
+        <p class="glossary-exam"><b>Definition:</b> Operationalization deploys the validated analytical model into production pipelines with monitoring, documentation, and retraining schedules.</p>
+    </article>
+    <article class="glossary-card" data-unit="1">
+        <div class="glossary-term"><strong>FAIR Data Principles</strong><span class="q-badge q-badge-u1">Unit I</span></div>
+        <div class="glossary-simple"><b>Meaning:</b> Good datasets should be easy to <strong>F</strong>ind, <strong>A</strong>ccess, connect with other tools (<strong>I</strong>nteroperable), and <strong>R</strong>euse later.</div>
+        <p class="glossary-exam"><b>Definition:</b> FAIR stands for Findable, Accessible, Interoperable, and Reusable — standards for sound data governance and quality management.</p>
+    </article>
+
+    <!-- UNIT II -->
+    <article class="glossary-card" data-unit="2">
+        <div class="glossary-term"><strong>Homoscedasticity</strong><span class="q-badge q-badge-u2">Unit II</span></div>
+        <div class="glossary-simple"><b>Meaning:</b> Your regression model's mistakes (errors) stay roughly the same size everywhere — not tiny for small values and wild for big values.</div>
+        <p class="glossary-exam"><b>Definition:</b> Homoscedasticity is the OLS assumption that error terms have constant variance (Var(εᵢ) = σ²) across all levels of independent variables.</p>
+    </article>
+    <article class="glossary-card" data-unit="2">
+        <div class="glossary-term"><strong>Multicollinearity (VIF)</strong><span class="q-badge q-badge-u2">Unit II</span></div>
+        <div class="glossary-simple"><b>Meaning:</b> Two input columns say almost the exact same thing (like "House size in sq.ft" and "House size in sq.m"), confusing the regression weights.</div>
+        <p class="glossary-exam"><b>Definition:</b> Multicollinearity occurs when predictor variables are highly correlated, inflating coefficient variance (detected when VIF &gt; 5–10).</p>
+    </article>
+    <article class="glossary-card" data-unit="2">
+        <div class="glossary-term"><strong>OLS &amp; BLUE (Gauss-Markov)</strong><span class="q-badge q-badge-u2">Unit II</span></div>
+        <div class="glossary-simple"><b>Meaning:</b> Drawing the best-fit straight line by keeping squared vertical errors as tiny as possible. BLUE means it's the most accurate unbiased straight-line estimate.</div>
+        <p class="glossary-exam"><b>Definition:</b> Ordinary Least Squares minimizes Σeᵢ²; under Gauss-Markov assumptions, OLS yields the Best Linear Unbiased Estimator (BLUE).</p>
+    </article>
+    <article class="glossary-card" data-unit="2">
+        <div class="glossary-term"><strong>Prior, Likelihood &amp; Posterior</strong><span class="q-badge q-badge-u2">Unit II</span></div>
+        <div class="glossary-simple"><b>Meaning:</b> <em>Prior</em> = your initial guess before seeing clues; <em>Likelihood</em> = how well the clue fits; <em>Posterior</em> = your updated, smarter belief after seeing the clue.</div>
+        <p class="glossary-exam"><b>Definition:</b> Bayes' theorem updates prior probability P(θ) with data likelihood P(D|θ) to compute posterior belief P(θ|D) = P(D|θ)P(θ)/P(D).</p>
+    </article>
+    <article class="glossary-card" data-unit="2">
+        <div class="glossary-term"><strong>DAG &amp; CPT (Bayesian Network)</strong><span class="q-badge q-badge-u2">Unit II</span></div>
+        <div class="glossary-simple"><b>Meaning:</b> A one-way cause-and-effect arrow map with no loops (DAG), where every box has a mini probability lookup table (CPT) based on its parent arrows.</div>
+        <p class="glossary-exam"><b>Definition:</b> A Bayesian Network is a Directed Acyclic Graph (DAG) of random variables paired with Conditional Probability Tables P(Xᵢ | Parents(Xᵢ)).</p>
+    </article>
+    <article class="glossary-card" data-unit="2">
+        <div class="glossary-term"><strong>Hyperplane &amp; Support Vectors</strong><span class="q-badge q-badge-u2">Unit II</span></div>
+        <div class="glossary-simple"><b>Meaning:</b> The widest possible "road" separating two groups of points. <em>Support Vectors</em> are the few points sitting right on the curb that hold the road in place.</div>
+        <p class="glossary-exam"><b>Definition:</b> SVM finds the optimal separating hyperplane wᵀx + b = 0 maximizing geometric margin 2/‖w‖, defined solely by boundary points called support vectors.</p>
+    </article>
+    <article class="glossary-card" data-unit="2">
+        <div class="glossary-term"><strong>The Kernel Trick &amp; Mercer's Condition</strong><span class="q-badge q-badge-u2">Unit II</span></div>
+        <div class="glossary-simple"><b>Meaning:</b> Lifting tangled 2D points into 3D so a flat sheet can slice them cleanly — <em>without</em> actually paying the math cost to compute 3D coordinates!</div>
+        <p class="glossary-exam"><b>Definition:</b> Kernel functions K(xᵢ, xⱼ) = ⟨Φ(xᵢ), Φ(xⱼ)⟩ compute high-dimensional inner products directly; Mercer's condition requires a positive semi-definite Gram matrix.</p>
+    </article>
+    <article class="glossary-card" data-unit="2">
+        <div class="glossary-term"><strong>Stationarity (Time Series)</strong><span class="q-badge q-badge-u2">Unit II</span></div>
+        <div class="glossary-simple"><b>Meaning:</b> A time graph whose average level and bounce-size stay steady over time (no upward drift), making future values predictable by ARIMA.</div>
+        <p class="glossary-exam"><b>Definition:</b> Weak stationarity requires constant mean, constant variance, and lag-only autocovariance; achieved via differencing and verified by the ADF test.</p>
+    </article>
+    <article class="glossary-card" data-unit="2">
+        <div class="glossary-term"><strong>Lyapunov Exponent &amp; Chaos</strong><span class="q-badge q-badge-u2">Unit II</span></div>
+        <div class="glossary-simple"><b>Meaning:</b> The "Butterfly Effect" meter: if positive (&gt; 0), tiny starting differences explode over time (like weather), so linear forecasts fail.</div>
+        <p class="glossary-exam"><b>Definition:</b> A positive largest Lyapunov exponent quantifies exponential divergence of nearby trajectories in phase space, indicating deterministic chaos.</p>
+    </article>
+    <article class="glossary-card" data-unit="2">
+        <div class="glossary-term"><strong>Sequential Covering (Rule Induction)</strong><span class="q-badge q-badge-u2">Unit II</span></div>
+        <div class="glossary-simple"><b>Meaning:</b> "Separate-and-Conquer": learn one clean IF-THEN rule, remove the examples it solved, and repeat on the leftovers until done.</div>
+        <p class="glossary-exam"><b>Definition:</b> Sequential covering iteratively induces one high-precision IF-THEN rule at a time, removing covered positive examples before learning the next rule.</p>
+    </article>
+    <article class="glossary-card" data-unit="2">
+        <div class="glossary-term"><strong>Backpropagation &amp; Learning Rate (η)</strong><span class="q-badge q-badge-u2">Unit II</span></div>
+        <div class="glossary-simple"><b>Meaning:</b> Blaming each neuron weight for the final mistake and nudging it in the right direction. <em>Learning Rate</em> is how big a step you take per nudge.</div>
+        <p class="glossary-exam"><b>Definition:</b> Backpropagation applies the chain rule to propagate loss gradients backward and update weights via w ← w − η(∂L/∂w).</p>
+    </article>
+    <article class="glossary-card" data-unit="2">
+        <div class="glossary-term"><strong>Competitive Learning (Winner-Take-All)</strong><span class="q-badge q-badge-u2">Unit II</span></div>
+        <div class="glossary-simple"><b>Meaning:</b> Output neurons race to match an input; only the closest "winner" neuron adjusts its weights to become even better at recognizing that pattern (e.g., Kohonen SOM).</div>
+        <p class="glossary-exam"><b>Definition:</b> Competitive learning is unsupervised neural training where output units compete and only the winning neuron (and its SOM neighbors) updates weights.</p>
+    </article>
+    <article class="glossary-card" data-unit="2">
+        <div class="glossary-term"><strong>Eigenvectors &amp; Eigenvalues (PCA)</strong><span class="q-badge q-badge-u2">Unit II</span></div>
+        <div class="glossary-simple"><b>Meaning:</b> <em>Eigenvector</em> = the best camera angle (direction) to photograph a 3D cloud of points; <em>Eigenvalue</em> = how much spread/information that angle captures.</div>
+        <p class="glossary-exam"><b>Definition:</b> In PCA, eigenvectors of the covariance matrix define orthogonal principal component axes, and eigenvalues measure the variance captured along each axis.</p>
+    </article>
+    <article class="glossary-card" data-unit="2">
+        <div class="glossary-term"><strong>Fuzzification &amp; Defuzzification</strong><span class="q-badge q-badge-u2">Unit II</span></div>
+        <div class="glossary-simple"><b>Meaning:</b> Turning an exact number like 28°C into "0.7 Warm, 0.3 Hot" (Fuzzification), then turning fuzzy AC rules back into an exact fan speed like 74% (Defuzzification).</div>
+        <p class="glossary-exam"><b>Definition:</b> Fuzzification maps crisp inputs to membership degrees μ(x) ∈ [0,1]; defuzzification (e.g., Centroid/CoG) converts aggregated fuzzy outputs back to a crisp value.</p>
+    </article>
+    <article class="glossary-card" data-unit="2">
+        <div class="glossary-term"><strong>Stochastic Search (GA, SA, PSO)</strong><span class="q-badge q-badge-u2">Unit II</span></div>
+        <div class="glossary-simple"><b>Meaning:</b> Using smart randomness (like evolution in GA or cooling metal in Simulated Annealing) to jump out of dead-end valleys and find the true global best solution.</div>
+        <p class="glossary-exam"><b>Definition:</b> Stochastic search methods use probabilistic transitions without needing derivatives to balance global exploration and local exploitation on non-convex spaces.</p>
+    </article>
+
+    <!-- UNIT III -->
+    <article class="glossary-card" data-unit="3">
+        <div class="glossary-term"><strong>Data Stream &amp; DSMS</strong><span class="q-badge q-badge-u3">Unit III</span></div>
+        <div class="glossary-simple"><b>Meaning:</b> A DBMS is a lake of stored water you can scoop anytime; a <em>Data Stream</em> is a fast-flowing river you must inspect in one pass as it rushes by.</div>
+        <p class="glossary-exam"><b>Definition:</b> A data stream is an unbounded, rapid, time-ordered sequence of items processed online by a Data Stream Management System (DSMS) using continuous standing queries.</p>
+    </article>
+    <article class="glossary-card" data-unit="3">
+        <div class="glossary-term"><strong>Concept Drift</strong><span class="q-badge q-badge-u3">Unit III</span></div>
+        <div class="glossary-simple"><b>Meaning:</b> User habits or patterns silently change over time (e.g., winter shopping vs. summer shopping), making yesterday's model go stale.</div>
+        <p class="glossary-exam"><b>Definition:</b> Concept drift occurs when the underlying statistical distribution of a data stream evolves over time, degrading static models.</p>
+    </article>
+    <article class="glossary-card" data-unit="3">
+        <div class="glossary-term"><strong>Sublinear Space Complexity</strong><span class="q-badge q-badge-u3">Unit III</span></div>
+        <div class="glossary-simple"><b>Meaning:</b> Summarizing 1 billion items using only a few kilobytes of RAM — way smaller than storing all 1 billion items.</div>
+        <p class="glossary-exam"><b>Definition:</b> Stream synopsis algorithms operate in sublinear memory such as O(log N) or O(1/ε), trading exactness for bounded approximation error.</p>
+    </article>
+    <article class="glossary-card" data-unit="3">
+        <div class="glossary-term"><strong>Reservoir Sampling (Vitter's Alg R)</strong><span class="q-badge q-badge-u3">Unit III</span></div>
+        <div class="glossary-simple"><b>Meaning:</b> Picking a 100% fair random sample of size <em>k</em> from an endless line of people without knowing how long the line will be (keep item <em>n</em> with probability <em>k/n</em>).</div>
+        <p class="glossary-exam"><b>Definition:</b> Reservoir sampling maintains a uniform random sample of fixed size k from an unbounded stream in O(k) memory by replacing a random slot with probability k/n.</p>
+    </article>
+    <article class="glossary-card" data-unit="3">
+        <div class="glossary-term"><strong>Bloom Filter</strong><span class="q-badge q-badge-u3">Unit III</span></div>
+        <div class="glossary-simple"><b>Meaning:</b> A tiny bit-array bouncer at a club: if it says "NO, not on the list," it's 100% right; if it says "YES," there's a tiny chance of a false alarm (false positive).</div>
+        <p class="glossary-exam"><b>Definition:</b> A Bloom filter is a space-efficient probabilistic bit array using k hash functions to test set membership with zero false negatives and tunable false-positive probability.</p>
+    </article>
+    <article class="glossary-card" data-unit="3">
+        <div class="glossary-term"><strong>Flajolet-Martin (FM) Algorithm</strong><span class="q-badge q-badge-u3">Unit III</span></div>
+        <div class="glossary-simple"><b>Meaning:</b> Guessing how many <em>unique</em> visitors hit a website by hashing IDs into binary and counting the longest streak of trailing zeros (estimate ≈ 2ᴿ).</div>
+        <p class="glossary-exam"><b>Definition:</b> The Flajolet-Martin algorithm estimates distinct stream elements (F₀) in O(log N) space using the maximum trailing zeros R of hashed binary values (2ᴿ).</p>
+    </article>
+    <article class="glossary-card" data-unit="3">
+        <div class="glossary-term"><strong>AMS Algorithm &amp; 2nd Moment (F₂)</strong><span class="q-badge q-badge-u3">Unit III</span></div>
+        <div class="glossary-simple"><b>Meaning:</b> Measuring how "uneven/skewed" a stream is (F₂ = sum of squared item counts) by tracking a few randomly picked items and computing n·(2c − 1).</div>
+        <p class="glossary-exam"><b>Definition:</b> The Alon-Matias-Szegedy (AMS) algorithm estimates the k-th frequency moment Fₖ = Σmᵢᵏ using random position variables X = n(X.valᵏ − (X.val−1)ᵏ).</p>
+    </article>
+    <article class="glossary-card" data-unit="3">
+        <div class="glossary-term"><strong>DGIM Algorithm (Counting 1s)</strong><span class="q-badge q-badge-u3">Unit III</span></div>
+        <div class="glossary-simple"><b>Meaning:</b> Grouping 1-bits in a sliding window into power-of-2 buckets (1, 2, 4, 8...) with at most 2 buckets of each size, so you never store all N bits and error stays ≤ 50%.</div>
+        <p class="glossary-exam"><b>Definition:</b> DGIM counts 1s in the last N bits of a binary stream using O(log²N) space via exponentially sized timestamped buckets with a worst-case 50% error bound.</p>
+    </article>
+    <article class="glossary-card" data-unit="3">
+        <div class="glossary-term"><strong>Decaying Window</strong><span class="q-badge q-badge-u3">Unit III</span></div>
+        <div class="glossary-simple"><b>Meaning:</b> Instead of abruptly forgetting old data after 1 hour, smoothly fade older items' importance by multiplying past score by (1 − c) on every new arrival.</div>
+        <p class="glossary-exam"><b>Definition:</b> A decaying window weights stream elements exponentially by recency via Wₜ = Wₜ₋₁(1 − c) + aₜ, prioritizing recent trends in O(1) update time.</p>
+    </article>
+    <article class="glossary-card" data-unit="3">
+        <div class="glossary-term"><strong>RTAP (Lambda vs. Kappa)</strong><span class="q-badge q-badge-u3">Unit III</span></div>
+        <div class="glossary-simple"><b>Meaning:</b> <em>Lambda</em> runs two kitchens (slow batch + fast stream) and merges plates; <em>Kappa</em> runs one super-fast streaming kitchen (Kafka/Flink) for everything.</div>
+        <p class="glossary-exam"><b>Definition:</b> Real-Time Analytics Platforms process live streams with low latency; Lambda uses dual batch/speed layers while Kappa unifies processing on an immutable event log.</p>
+    </article>
+
+    <!-- UNIT IV -->
+    <article class="glossary-card" data-unit="4">
+        <div class="glossary-term"><strong>Support, Confidence &amp; Lift</strong><span class="q-badge q-badge-u4">Unit IV</span></div>
+        <div class="glossary-simple"><b>Meaning:</b> <em>Support</em> = how popular {Milk, Bread} is overall; <em>Confidence</em> = if someone buys Milk, how often do they buy Bread?; <em>Lift &gt; 1</em> = they genuinely boost each other.</div>
+        <p class="glossary-exam"><b>Definition:</b> Support(A∪B) = P(A∩B), Confidence(A→B) = P(B|A), and Lift(A→B) = Confidence(A→B)/Support(B) measures true positive correlation.</p>
+    </article>
+    <article class="glossary-card" data-unit="4">
+        <div class="glossary-term"><strong>Apriori Property (Anti-Monotonicity)</strong><span class="q-badge q-badge-u4">Unit IV</span></div>
+        <div class="glossary-simple"><b>Meaning:</b> If "Butter" alone is rarely bought, then "{Butter, Jam}" can NEVER be popular — so skip checking it immediately!</div>
+        <p class="glossary-exam"><b>Definition:</b> The anti-monotonicity principle states that every non-empty subset of a frequent itemset must also be frequent, enabling massive candidate pruning.</p>
+    </article>
+    <article class="glossary-card" data-unit="4">
+        <div class="glossary-term"><strong>PCY Algorithm</strong><span class="q-badge q-badge-u4">Unit IV</span></div>
+        <div class="glossary-simple"><b>Meaning:</b> Upgraded Apriori that uses leftover RAM in Pass 1 to hash pairs into buckets and build a bitmap, throwing away rare pairs before Pass 2.</div>
+        <p class="glossary-exam"><b>Definition:</b> Park-Chen-Yu (PCY) reduces Pass-2 candidate pair memory by hashing pairs into buckets in Pass 1 and filtering via a frequent-bucket bitmap.</p>
+    </article>
+    <article class="glossary-card" data-unit="4">
+        <div class="glossary-term"><strong>SON &amp; Toivonen Algorithms</strong><span class="q-badge q-badge-u4">Unit IV</span></div>
+        <div class="glossary-simple"><b>Meaning:</b> <em>SON</em> splits giant data into chunks and finds frequent items in just 2 passes (great for MapReduce); <em>Toivonen</em> uses a random sample + safety border to finish in 1–2 passes.</div>
+        <p class="glossary-exam"><b>Definition:</b> SON (2-pass chunked) and Toivonen (sampled with negative border) are limited-pass algorithms that mine frequent itemsets from datasets exceeding RAM.</p>
+    </article>
+    <article class="glossary-card" data-unit="4">
+        <div class="glossary-term"><strong>Lossy Counting</strong><span class="q-badge q-badge-u4">Unit IV</span></div>
+        <div class="glossary-simple"><b>Meaning:</b> Finding trending hashtags in an infinite stream by chopping the stream into buckets and periodically deleting low-count items to keep RAM tiny.</div>
+        <p class="glossary-exam"><b>Definition:</b> Lossy Counting mines frequent items in a single stream pass using O((1/ε)log(εN)) memory, guaranteeing zero false negatives and bounded frequency error ε.</p>
+    </article>
+    <article class="glossary-card" data-unit="4">
+        <div class="glossary-term"><strong>Dendrogram &amp; Linkage (Hierarchical)</strong><span class="q-badge q-badge-u4">Unit IV</span></div>
+        <div class="glossary-simple"><b>Meaning:</b> A family-tree diagram showing how clusters merge step by step; slice the tree horizontally at any height to choose how many clusters you want.</div>
+        <p class="glossary-exam"><b>Definition:</b> Hierarchical clustering builds a nested tree (dendrogram) via agglomerative merging or divisive splitting using Single, Complete, Average, or Ward linkage.</p>
+    </article>
+    <article class="glossary-card" data-unit="4">
+        <div class="glossary-term"><strong>Curse of Dimensionality</strong><span class="q-badge q-badge-u4">Unit IV</span></div>
+        <div class="glossary-simple"><b>Meaning:</b> When data has 100+ columns, every point becomes equally far from every other point — so normal distance-based K-Means stops making sense!</div>
+        <p class="glossary-exam"><b>Definition:</b> In high-dimensional spaces, pairwise Euclidean distances concentrate and become nearly uniform, degrading traditional clustering and necessitating subspace methods.</p>
+    </article>
+    <article class="glossary-card" data-unit="4">
+        <div class="glossary-term"><strong>CLIQUE &amp; ProCLUS</strong><span class="q-badge q-badge-u4">Unit IV</span></div>
+        <div class="glossary-simple"><b>Meaning:</b> Smart clusterers for 100-column data: <em>CLIQUE</em> chops space into grids and finds dense subspaces bottom-up; <em>ProCLUS</em> picks medoids and assigns each cluster its own relevant columns.</div>
+        <p class="glossary-exam"><b>Definition:</b> CLIQUE (grid/density-based bottom-up) and ProCLUS (k-medoid top-down projected) discover clusters embedded in lower-dimensional subspaces of high-dimensional data.</p>
+    </article>
+    <article class="glossary-card" data-unit="4">
+        <div class="glossary-term"><strong>BFR &amp; CURE Algorithms</strong><span class="q-badge q-badge-u4">Unit IV</span></div>
+        <div class="glossary-simple"><b>Meaning:</b> <em>BFR</em> summarizes giant clusters using just 3 numbers (Count, Sum, Sum-of-Squares); <em>CURE</em> picks several representative points per cluster so it handles weird non-circular shapes.</div>
+        <p class="glossary-exam"><b>Definition:</b> BFR scales K-Means to disk-resident data via Discard/Compression/Retained sets; CURE uses shrunken representative points to handle arbitrary shapes and outliers.</p>
+    </article>
+    <article class="glossary-card" data-unit="4">
+        <div class="glossary-term"><strong>CluStream (Online + Offline)</strong><span class="q-badge q-badge-u4">Unit IV</span></div>
+        <div class="glossary-simple"><b>Meaning:</b> Two-step stream clustering: fast <em>Online</em> phase continuously packs live points into tiny "micro-clusters"; <em>Offline</em> phase merges them into big clusters whenever the user asks.</div>
+        <p class="glossary-exam"><b>Definition:</b> CluStream separates real-time micro-cluster maintenance (using pyramidal time frames) from on-demand offline macro-clustering for evolving data streams.</p>
+    </article>
+
+    <!-- UNIT V -->
+    <article class="glossary-card" data-unit="5">
+        <div class="glossary-term"><strong>Marks &amp; Visual Channels</strong><span class="q-badge q-badge-u5">Unit V</span></div>
+        <div class="glossary-simple"><b>Meaning:</b> <em>Marks</em> are the basic shapes (dots, bars, lines); <em>Channels</em> are how you style them (height, color, size, angle) to show numbers.</div>
+        <p class="glossary-exam"><b>Definition:</b> Visual encoding maps data items to geometric primitives (marks: point, line, area) and attributes to visual channels (position, length, hue, size).</p>
+    </article>
+    <article class="glossary-card" data-unit="5">
+        <div class="glossary-term"><strong>Pre-attentive Processing</strong><span class="q-badge q-badge-u5">Unit V</span></div>
+        <div class="glossary-simple"><b>Meaning:</b> Your brain spotting one bright red dot in a sea of grey dots in under 0.25 seconds — automatically, before you even consciously look!</div>
+        <p class="glossary-exam"><b>Definition:</b> Pre-attentive attributes (color hue, length, orientation, size) are detected in parallel by low-level human vision in &lt;250 ms without serial eye scanning.</p>
+    </article>
+    <article class="glossary-card" data-unit="5">
+        <div class="glossary-term"><strong>Gestalt Principles</strong><span class="q-badge q-badge-u5">Unit V</span></div>
+        <div class="glossary-simple"><b>Meaning:</b> Brain shortcuts that automatically group nearby dots (<em>Proximity</em>), same-colored shapes (<em>Similarity</em>), or boxed items (<em>Enclosure</em>) as belonging together.</div>
+        <p class="glossary-exam"><b>Definition:</b> Gestalt laws (Proximity, Similarity, Enclosure, Continuity, Closure, Connection) explain how human vision organizes visual elements into coherent perceptual groups.</p>
+    </article>
+    <article class="glossary-card" data-unit="5">
+        <div class="glossary-term"><strong>Cleveland-McGill Hierarchy</strong><span class="q-badge q-badge-u5">Unit V</span></div>
+        <div class="glossary-simple"><b>Meaning:</b> A ranking of what eyes judge most accurately: aligned bar lengths (#1, super accurate) beat pie-chart angles and bubble areas (harder to judge).</div>
+        <p class="glossary-exam"><b>Definition:</b> Cleveland &amp; McGill ranked visual channels by perceptual accuracy: Position on common scale &gt; Length &gt; Angle/Slope &gt; Area &gt; Volume &gt; Color saturation.</p>
+    </article>
+    <article class="glossary-card" data-unit="5">
+        <div class="glossary-term"><strong>Tufte's Lie Factor</strong><span class="q-badge q-badge-u5">Unit V</span></div>
+        <div class="glossary-simple"><b>Meaning:</b> A "chart honesty score": if a number doubled (2×) but the drawn bar looks 6× taller, Lie Factor = 3.0 (misleading!). Honest charts stay near 1.0.</div>
+        <p class="glossary-exam"><b>Definition:</b> Lie Factor = (Size of effect shown in graphic) / (Size of effect in data); values outside 0.95–1.05 indicate visual distortion.</p>
+    </article>
+    <article class="glossary-card" data-unit="5">
+        <div class="glossary-term"><strong>Shneiderman's Mantra</strong><span class="q-badge q-badge-u5">Unit V</span></div>
+        <div class="glossary-simple"><b>Meaning:</b> The golden rule of interactive dashboards: <em>"Overview first, zoom and filter, then details-on-demand."</em></div>
+        <p class="glossary-exam"><b>Definition:</b> Shneiderman's Visual Information Seeking Mantra guides interactive exploration from high-level summary to filtered subsets and on-demand inspection.</p>
+    </article>
+    <article class="glossary-card" data-unit="5">
+        <div class="glossary-term"><strong>Navigation Links (Brushing &amp; Linking)</strong><span class="q-badge q-badge-u5">Unit V</span></div>
+        <div class="glossary-simple"><b>Meaning:</b> Clickable connections between charts/views: highlight a city on a map and the sales bar chart instantly highlights that same city!</div>
+        <p class="glossary-exam"><b>Definition:</b> Navigation links connect coordinated views and hierarchical levels (drill-down, brushing-and-linking, semantic zoom) to overcome finite display space.</p>
+    </article>
+    <article class="glossary-card" data-unit="5">
+        <div class="glossary-term"><strong>Visual Objects vs. Data Objects</strong><span class="q-badge q-badge-u5">Unit V</span></div>
+        <div class="glossary-simple"><b>Meaning:</b> <em>Data Object</em> = the raw row in your spreadsheet (e.g., Student Ravi, Marks=88); <em>Visual Object</em> = the blue bar drawn on screen to represent Ravi.</div>
+        <p class="glossary-exam"><b>Definition:</b> Data objects are abstract records/attributes in storage, whereas visual objects are rendered graphical entities mapped from data objects via encoding rules.</p>
+    </article>
+    <article class="glossary-card" data-unit="5">
+        <div class="glossary-term"><strong>Figure Captions (Cognitive Scaffolding)</strong><span class="q-badge q-badge-u5">Unit V</span></div>
+        <div class="glossary-simple"><b>Meaning:</b> Short, clear labels and takeaway sentences under a chart that tell the reader <em>what the chart proves</em> so they don't misread it.</div>
+        <p class="glossary-exam"><b>Definition:</b> Figure captions provide contextual framing, units, methodology, and key takeaways, reducing cognitive load and preventing misinterpretation in visual interfaces.</p>
+    </article>
+</div>
+</main>
+
+<footer class="site-footer">
+    <span>IDAV Finals Guide · Glossary</span>
+    <span><a href="index.html">← Overview</a> · <a href="pyq.html">AKTU Past Papers →</a></span>
+</footer>
+
+<script src="shared.js"></script>
+</body>
+</html>

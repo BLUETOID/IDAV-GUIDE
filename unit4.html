@@ -28,26 +28,45 @@
     <p>08 Lectures &nbsp;|&nbsp; Comprehensive Reference Guide</p>
 </div>
 
-<div class="note-banner">
-    <strong>ST-1 Exam Coverage Notice</strong>
-    No ST-1 exam questions in the provided question bank are drawn from this unit. This page provides exhaustive, textbook-grade coverage of every topic in the syllabus for complete course preparation and comprehensive university exams.
-</div>
+<header class="chapter-intro">
+    <p class="chapter-kicker">Unit IV · CO4 · 08 Lectures · AKTU Finals Core</p>
+    <p class="chapter-summary">Discover hidden shopping patterns with Market Basket Analysis, Apriori, PCY, SON, Toivonen, and Lossy Counting — then group unlabeled data using K-Means, Hierarchical, CLIQUE, ProCLUS, BFR, CURE, CluStream, and Parallel Clustering.</p>
+    <nav class="chapter-map" aria-label="Unit IV topic contents">
+        <h3>In this chapter</h3>
+        <ol>
+            <li><a href="#market-basket">Market Basket Analysis &amp; Association Rules</a> <span class="chapter-links">Practise: <a href="short-answers.html#q66">Q66</a>, <a href="short-answers.html#q67">Q67</a>, <a href="long-answers.html#q95">Q95 (2023)</a></span></li>
+            <li><a href="#apriori-algo">The Apriori Algorithm &amp; Worked Numerical</a> <span class="chapter-links">Practise: <a href="short-answers.html#q71">Q71</a>, <a href="long-answers.html#q94">Q94 Numerical (2023/2026)</a></span></li>
+            <li><a href="#large-datasets">Large Datasets in Main Memory (PCY, SON, Toivonen)</a> <span class="chapter-links">Practise: <a href="long-answers.html#q101">Q101</a></span></li>
+            <li><a href="#stream-itemsets">Frequent Itemsets in Streams (Lossy Counting)</a> <span class="chapter-links">Practise: <a href="long-answers.html#q101">Q101</a></span></li>
+            <li><a href="#clustering-techniques">Clustering Techniques, K-Means &amp; Hierarchical</a> <span class="chapter-links">Practise: <a href="short-answers.html#q68">Q68</a>, <a href="short-answers.html#q69">Q69</a>, <a href="long-answers.html#q96">Q96 (2023/2026)</a>, <a href="long-answers.html#q97">Q97 (2025/2026)</a></span></li>
+            <li><a href="#high-dim-clustering">High-Dimensional Clustering: CLIQUE &amp; ProCLUS</a> <span class="chapter-links">Practise: <a href="short-answers.html#q70">Q70</a>, <a href="long-answers.html#q98">Q98 (2024/2025)</a></span></li>
+            <li><a href="#non-euclidean">Non-Euclidean &amp; Large-Scale Clustering: BFR &amp; CURE</a> <span class="chapter-links">Practise: <a href="long-answers.html#q101">Q101</a></span></li>
+            <li><a href="#stream-parallel-clustering">Clustering for Streams (CluStream) &amp; Parallelism</a> <span class="chapter-links">Practise: <a href="long-answers.html#q99">Q99 (2025)</a>, <a href="long-answers.html#q100">Q100 (2025)</a></span></li>
+        </ol>
+    </nav>
+</header>
 
 <!-- ===================================================================
      1. MINING FREQUENT ITEMSETS
      =================================================================== -->
-<h2>1. Mining Frequent Itemsets &amp; Market Basket Analysis</h2>
+<h2 id="market-basket">1. Mining Frequent Itemsets &amp; Market Basket Analysis</h2>
+<div class="plain-box">
+    <div class="plain-box-title">Intuition</div>
+    <p><strong>Market Basket Analysis</strong> is why supermarkets place diapers next to baby wipes (or bread next to butter). Measure rules with 3 numbers: <strong>Support</strong> (how often bought together), <strong>Confidence</strong> (if they buy A, % who also buy B), and <strong>Lift &gt; 1</strong> (true boost, not coincidence).</p>
+    <div class="exam-keywords"><span class="exam-keywords-label">Key Terms:</span><span class="kw-chip">Market Basket Model</span><span class="kw-chip">Support</span><span class="kw-chip">Confidence</span><span class="kw-chip">Lift > 1</span><span class="kw-chip">Association Rules</span></div>
+</div>
+
 
 <h3>Definition and the Market Basket Model</h3>
 <p><strong>Frequent itemset mining</strong> is an unsupervised exploratory data mining technique designed to discover co-occurrence relationships and associations among items in large transaction datasets. Originally formulated by Agrawal, Imieliński, and Swami (1993) for retail market basket analysis, the model abstracts a general relationship between two sets of entities:</p>
 <ul>
-    <li><strong>Items:</strong> A universe of distinct entities \(\mathcal{I} = \{i_1, i_2, \dots, i_m\}\) (e.g., supermarket products, web pages, medical symptoms).</li>
-    <li><strong>Transactions:</strong> A database \(\mathcal{D} = \{T_1, T_2, \dots, T_n\}\), where each transaction \(T_j \subseteq \mathcal{I}\) is a subset of items purchased together, associated with a unique transaction identifier (TID).</li>
-    <li><strong>Itemset:</strong> Any subset \(X \subseteq \mathcal{I}\). An itemset containing \(k\) items is termed a <strong>\(k\)-itemset</strong>.</li>
+    <li><strong>Items:</strong> A universe of distinct entities I = i<sub>1</sub>, i<sub>2</sub>, …, i<sub>m</sub> (e.g., supermarket products, web pages, medical symptoms).</li>
+    <li><strong>Transactions:</strong> A database D = T<sub>1</sub>, T<sub>2</sub>, …, T<sub>n</sub>, where each transaction T<sub>j</sub> ⊆ I is a subset of items purchased together, associated with a unique transaction identifier (TID).</li>
+    <li><strong>Itemset:</strong> Any subset X ⊆ I. An itemset containing <i>k</i> items is termed a <strong><i>k</i>-itemset</strong>.</li>
 </ul>
 
 <h3>Core Association Measures</h3>
-<p>An association rule is an implication expression of the form \(X \implies Y\), where \(X, Y \subset \mathcal{I}\) and \(X \cap Y = \emptyset\). Here, \(X\) is the antecedent (body) and \(Y\) is the consequent (head). The strength and interestingness of itemsets and rules are governed by mathematical metrics:</p>
+<p>An association rule is an implication expression of the form X implies Y, where X, Y ⊂ I and X ∩ Y = ∅. Here, <i>X</i> is the antecedent (body) and <i>Y</i> is the consequent (head). The strength and interestingness of itemsets and rules are governed by mathematical metrics:</p>
 
 <table>
     <thead>
@@ -60,39 +79,39 @@
     <tbody>
         <tr>
             <td><strong>Support (Itemset)</strong></td>
-            <td>\(\text{supp}(X) = \frac{|\{T \in \mathcal{D} \mid X \subseteq T\}|}{|\mathcal{D}|}\)</td>
-            <td>Fraction of total transactions in database \(\mathcal{D}\) that contain itemset \(X\). Measures statistical significance.</td>
+            <td>supp(X) = frac|T ∈ D mid X ⊆ T||D|</td>
+            <td>Fraction of total transactions in database D that contain itemset <i>X</i>. Measures statistical significance.</td>
         </tr>
         <tr>
             <td><strong>Support (Rule)</strong></td>
-            <td>\(\text{supp}(X \implies Y) = \text{supp}(X \cup Y)\)</td>
-            <td>Fraction of transactions that contain both antecedent \(X\) and consequent \(Y\) simultaneously.</td>
+            <td>supp(X implies Y) = supp(X ∪ Y)</td>
+            <td>Fraction of transactions that contain both antecedent <i>X</i> and consequent <i>Y</i> simultaneously.</td>
         </tr>
         <tr>
             <td><strong>Confidence</strong></td>
-            <td>\(\text{conf}(X \implies Y) = \frac{\text{supp}(X \cup Y)}{\text{supp}(X)} = P(Y \mid X)\)</td>
-            <td>Conditional probability that a transaction contains \(Y\) given that it contains \(X\). Measures reliability of the rule.</td>
+            <td>conf(X implies Y) = fracsupp(X ∪ Y)supp(X) = P(Y mid X)</td>
+            <td>Conditional probability that a transaction contains <i>Y</i> given that it contains <i>X</i>. Measures reliability of the rule.</td>
         </tr>
         <tr>
             <td><strong>Lift</strong></td>
-            <td>\(\text{lift}(X \implies Y) = \frac{\text{conf}(X \implies Y)}{\text{supp}(Y)} = \frac{\text{supp}(X \cup Y)}{\text{supp}(X) \times \text{supp}(Y)}\)</td>
+            <td>lift(X implies Y) = fracconf(X implies Y)supp(Y) = fracsupp(X ∪ Y)supp(X) × supp(Y)</td>
             <td>Ratio of observed joint support to expected support under statistical independence:
                 <ul>
-                    <li>\(\text{lift} = 1\): \(X\) and \(Y\) are independent (no association).</li>
-                    <li>\(\text{lift} &gt; 1\): Positive association (\(X\) encourages purchase of \(Y\)).</li>
-                    <li>\(\text{lift} &lt; 1\): Negative association / substitute products.</li>
+                    <li>lift = 1: <i>X</i> and <i>Y</i> are independent (no association).</li>
+                    <li>lift &gt; 1: Positive association (<i>X</i> encourages purchase of <i>Y</i>).</li>
+                    <li>lift &lt; 1: Negative association / substitute products.</li>
                 </ul>
             </td>
         </tr>
         <tr>
             <td><strong>Conviction</strong></td>
-            <td>\(\text{conv}(X \implies Y) = \frac{1 - \text{supp}(Y)}{1 - \text{conf}(X \implies Y)}\)</td>
-            <td>Measures degree of implication dependency. A value of \(\infty\) indicates a logical implication with zero exceptions.</td>
+            <td>conv(X implies Y) = frac1 - supp(Y)1 - conf(X implies Y)</td>
+            <td>Measures degree of implication dependency. A value of ∞ indicates a logical implication with zero exceptions.</td>
         </tr>
         <tr>
             <td><strong>Leverage</strong></td>
-            <td>\(\text{lev}(X \implies Y) = \text{supp}(X \cup Y) - (\text{supp}(X) \times \text{supp}(Y))\)</td>
-            <td>Difference between observed frequency and expected frequency under independence. Ranges from \([-0.25, 0.25]\).</td>
+            <td>lev(X implies Y) = supp(X ∪ Y) - (supp(X) × supp(Y))</td>
+            <td>Difference between observed frequency and expected frequency under independence. Ranges from [-0.25, 0.25].</td>
         </tr>
     </tbody>
 </table>
@@ -100,15 +119,21 @@
 <!-- ===================================================================
      2. APRIORI ALGORITHM
      =================================================================== -->
-<h2>2. The Apriori Algorithm</h2>
+<h2 id="apriori-algo">2. The Apriori Algorithm</h2>
+<div class="plain-box">
+    <div class="plain-box-title">Intuition</div>
+    <p><strong>Apriori's Secret Shortcut (Anti-Monotonicity):</strong> If a single item like "Caviar" is rare, then ANY combo containing Caviar is also rare — so delete it immediately instead of wasting time counting millions of combinations!</p>
+    <div class="exam-keywords"><span class="exam-keywords-label">Key Terms:</span><span class="kw-chip">Anti-Monotonicity Property</span><span class="kw-chip">Candidate Generation (Cₖ)</span><span class="kw-chip">Pruning (Lₖ)</span><span class="kw-chip">Strong Association Rules</span></div>
+</div>
+
 
 <h3>The Apriori Property (Anti-Monotonicity Principle)</h3>
-<p>The search space of candidate itemsets for a universe of \(m\) items is the power set \(\mathcal{P}(\mathcal{I})\), which contains \(2^m - 1\) non-empty itemsets. For a retail catalog with \(m = 10,000\) items, exhaustive counting is computationally impossible. The <strong>Apriori Algorithm</strong> makes this search tractable by exploiting the fundamental anti-monotonicity property of support:</p>
+<p>The search space of candidate itemsets for a universe of <i>m</i> items is the power set P(I), which contains 2<sup>m</sup> - 1 non-empty itemsets. For a retail catalog with m = 10,000 items, exhaustive counting is computationally impossible. The <strong>Apriori Algorithm</strong> makes this search tractable by exploiting the fundamental anti-monotonicity property of support:</p>
 
 <div class="note-banner">
     <strong>The Apriori Principle (Anti-Monotone Property of Support)</strong>
-    If an itemset \(X\) is frequent, then all of its non-empty subsets must also be frequent.<br>
-    <em>Contrapositive (Pruning Rule):</em> If an itemset \(X\) is infrequent (\(\text{supp}(X) &lt; \text{min\_sup}\)), then any of its supersets \(Y \supset X\) is guaranteed to be infrequent and can be pruned immediately without database counting.
+    If an itemset <i>X</i> is frequent, then all of its non-empty subsets must also be frequent.<br>
+    <em>Contrapositive (Pruning Rule):</em> If an itemset <i>X</i> is infrequent (supp(X) &lt; min\<sub>s</sub>up), then any of its supersets Y supset X is guaranteed to be infrequent and can be pruned immediately without database counting.
 </div>
 
 <div class="diagram-wrap">
@@ -128,7 +153,7 @@
         <text x="330" y="87" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="bold" fill="#fff">{C}</text>
 
         <rect x="430" y="70" width="60" height="26" rx="3" fill="#e8dede" stroke="#7b1f2e" stroke-width="1.5" stroke-dasharray="4,2"/>
-        <text x="460" y="87" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="bold" fill="#7b1f2e">{D} ✗</text>
+        <text x="460" y="87" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="bold" fill="#7b1f2e">{D} No</text>
 
         <!-- Edges Level 0 to Level 1 -->
         <line x1="280" y1="35" x2="80" y2="70" stroke="#bbb" stroke-width="1"/>
@@ -144,7 +169,7 @@
         <text x="217" y="162" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" font-weight="bold" fill="#fff">{A, C}</text>
 
         <rect x="300" y="145" width="75" height="26" rx="3" fill="#e8dede" stroke="#7b1f2e" stroke-width="1.5" stroke-dasharray="4,2"/>
-        <text x="337" y="162" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" font-weight="bold" fill="#7b1f2e">{B, C} ✗</text>
+        <text x="337" y="162" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" font-weight="bold" fill="#7b1f2e">{B, C} No</text>
 
         <!-- Pruned branch for D -->
         <rect x="420" y="140" width="150" height="36" rx="3" fill="#f9f9f7" stroke="#999" stroke-width="1" stroke-dasharray="3,3"/>
@@ -174,86 +199,92 @@
 
 <h3>Step-by-Step Apriori Algorithm Workflow</h3>
 <ol>
-    <li><strong>Pass 1:</strong> Scan database \(\mathcal{D}\) once to compute support counts of all 1-itemsets. Discard those with count \(&lt; \text{min\_sup}\) to form the frequent 1-itemset list \(L_1\).</li>
-    <li><strong>Candidate Generation (\(L_{k-1} \bowtie L_{k-1}\)):</strong> Join two frequent \((k-1)\)-itemsets if they share the first \((k-2)\) items in common (assuming lexicographical ordering) to produce candidate \(k\)-itemsets \(C_k\).</li>
-    <li><strong>Candidate Pruning Step:</strong> For each candidate \(c \in C_k\), verify whether all of its \((k-1)\)-subsets are present in \(L_{k-1}\). If any subset is absent, discard \(c\) immediately from \(C_k\).</li>
-    <li><strong>Database Counting Pass:</strong> Scan database \(\mathcal{D}\) to count occurrences of remaining candidates in \(C_k\). Retain those satisfying minimum support to form \(L_k\).</li>
-    <li><strong>Termination:</strong> Repeat steps 2–4 until \(L_k\) is empty. Generate association rules from all frequent itemsets satisfying minimum confidence.</li>
+    <li><strong>Pass 1:</strong> Scan database D once to compute support counts of all 1-itemsets. Discard those with count &lt; min\<sub>s</sub>up to form the frequent 1-itemset list L<sub>1</sub>.</li>
+    <li><strong>Candidate Generation (L<sub>k-1</sub> bowtie L<sub>k-1</sub>):</strong> Join two frequent (k-1)-itemsets if they share the first (k-2) items in common (assuming lexicographical ordering) to produce candidate <i>k</i>-itemsets C<sub>k</sub>.</li>
+    <li><strong>Candidate Pruning Step:</strong> For each candidate c ∈ C<sub>k</sub>, verify whether all of its (k-1)-subsets are present in L<sub>k-1</sub>. If any subset is absent, discard <i>c</i> immediately from C<sub>k</sub>.</li>
+    <li><strong>Database Counting Pass:</strong> Scan database D to count occurrences of remaining candidates in C<sub>k</sub>. Retain those satisfying minimum support to form L<sub>k</sub>.</li>
+    <li><strong>Termination:</strong> Repeat steps 2–4 until L<sub>k</sub> is empty. Generate association rules from all frequent itemsets satisfying minimum confidence.</li>
 </ol>
 
 <h3>Complete Worked Numerical Example</h3>
-<p><strong>Database:</strong> Consider \(|\mathcal{D}| = 5\) transactions over items \(\{A, B, C, D, E\}\):</p>
+<p><strong>Database:</strong> Consider |D| = 5 transactions over items A, B, C, D, E:</p>
 <pre>T1: {A, B, E}
 T2: {B, D}
 T3: {B, C}
 T4: {A, B, D}
 T5: {A, C, E}</pre>
-<p><strong>Thresholds:</strong> \(\text{min\_sup} = 40\% = 2/5\) (minimum count = 2); \(\text{min\_conf} = 70\%\).</p>
+<p><strong>Thresholds:</strong> min\<sub>s</sub>up = 40% = 2/5 (minimum count = 2); min\<sub>c</sub>onf = 70%.</p>
 
-<h4>Iteration 1 (\(k = 1\)):</h4>
+<h4>Iteration 1 (k = 1):</h4>
 <ul>
-    <li>Candidate 1-itemsets \(C_1\): \(\{A\}: 3, \{B\}: 4, \{C\}: 2, \{D\}: 2, \{E\}: 2\).</li>
-    <li>All meet minimum support count \(\ge 2\). Thus \(L_1 = \{\{A\}, \{B\}, \{C\}, \{D\}, \{E\}\}\).</li>
+    <li>Candidate 1-itemsets C<sub>1</sub>: A: 3, B: 4, C: 2, D: 2, E: 2.</li>
+    <li>All meet minimum support count ≥ 2. Thus L<sub>1</sub> = A, B, C, D, E.</li>
 </ul>
 
-<h4>Iteration 2 (\(k = 2\)):</h4>
+<h4>Iteration 2 (k = 2):</h4>
 <ul>
-    <li>Join \(L_1 \bowtie L_1\) to form \(C_2\): \(\{A,B\}, \{A,C\}, \{A,D\}, \{A,E\}, \{B,C\}, \{B,D\}, \{B,E\}, \{C,D\}, \{C,E\}, \{D,E\}\).</li>
+    <li>Join L<sub>1</sub> bowtie L<sub>1</sub> to form C<sub>2</sub>: A,B, A,C, A,D, A,E, B,C, B,D, B,E, C,D, C,E, D,E.</li>
     <li>Count support from database:
         <ul>
-            <li>\(\{A, B\}\): T1, T4 \(\implies\) count = 2 \(\ge 2\) (Frequent)</li>
-            <li>\(\{A, C\}\): T5 \(\implies\) count = 1 (Infrequent, pruned)</li>
-            <li>\(\{A, D\}\): T4 \(\implies\) count = 1 (Infrequent, pruned)</li>
-            <li>\(\{A, E\}\): T1, T5 \(\implies\) count = 2 \(\ge 2\) (Frequent)</li>
-            <li>\(\{B, C\}\): T3 \(\implies\) count = 1 (Infrequent, pruned)</li>
-            <li>\(\{B, D\}\): T2, T4 \(\implies\) count = 2 \(\ge 2\) (Frequent)</li>
-            <li>\(\{B, E\}\): T1 \(\implies\) count = 1 (Infrequent, pruned)</li>
-            <li>\(\{C, D\}\): None \(\implies\) count = 0 (Pruned)</li>
-            <li>\(\{C, E\}\): T5 \(\implies\) count = 1 (Pruned)</li>
-            <li>\(\{D, E\}\): None \(\implies\) count = 0 (Pruned)</li>
+            <li>A, B: T1, T4 implies count = 2 ≥ 2 (Frequent)</li>
+            <li>A, C: T5 implies count = 1 (Infrequent, pruned)</li>
+            <li>A, D: T4 implies count = 1 (Infrequent, pruned)</li>
+            <li>A, E: T1, T5 implies count = 2 ≥ 2 (Frequent)</li>
+            <li>B, C: T3 implies count = 1 (Infrequent, pruned)</li>
+            <li>B, D: T2, T4 implies count = 2 ≥ 2 (Frequent)</li>
+            <li>B, E: T1 implies count = 1 (Infrequent, pruned)</li>
+            <li>C, D: None implies count = 0 (Pruned)</li>
+            <li>C, E: T5 implies count = 1 (Pruned)</li>
+            <li>D, E: None implies count = 0 (Pruned)</li>
         </ul>
     </li>
-    <li>Frequent 2-itemsets: \(L_2 = \{\{A, B\}, \{A, E\}, \{B, D\}\}\).</li>
+    <li>Frequent 2-itemsets: L<sub>2</sub> = A, B, A, E, B, D.</li>
 </ul>
 
-<h4>Iteration 3 (\(k = 3\)):</h4>
+<h4>Iteration 3 (k = 3):</h4>
 <ul>
-    <li>Join \(L_2 \bowtie L_2\): Candidate \(\{A, B, E\}\) is generated from \(\{A, B\}\) and \(\{A, E\}\).</li>
-    <li><strong>Pruning Step:</strong> Check subsets of \(\{A, B, E\}\): Subsets are \(\{A, B\} \in L_2\), \(\{A, E\} \in L_2\), but \(\{B, E\} \notin L_2\)!</li>
-    <li>Because subset \(\{B, E\}\) is infrequent, candidate \(\{A, B, E\}\) is <strong>pruned prior to any database scan</strong>.</li>
-    <li>No candidates survive: \(C_3 = \emptyset \implies L_3 = \emptyset\). Algorithm terminates.</li>
+    <li>Join L<sub>2</sub> bowtie L<sub>2</sub>: Candidate A, B, E is generated from A, B and A, E.</li>
+    <li><strong>Pruning Step:</strong> Check subsets of A, B, E: Subsets are A, B ∈ L<sub>2</sub>, A, E ∈ L<sub>2</sub>, but B, E ∉ L<sub>2</sub>!</li>
+    <li>Because subset B, E is infrequent, candidate A, B, E is <strong>pruned prior to any database scan</strong>.</li>
+    <li>No candidates survive: C<sub>3</sub> = ∅ implies L<sub>3</sub> = ∅. Algorithm terminates.</li>
 </ul>
 
 <h4>Rule Generation Example:</h4>
-<p>From frequent itemset \(\{A, B\}\) (\(\text{supp} = 2/5 = 0.40\)):</p>
+<p>From frequent itemset A, B (supp = 2/5 = 0.40):</p>
 <ul>
-    <li>Rule \(A \implies B\): \(\text{conf} = \frac{\text{supp}(\{A, B\})}{\text{supp}(\{A\})} = \frac{2}{3} = 66.7\%\) (Below 70%, Rejected).</li>
-    <li>Rule \(B \implies A\): \(\text{conf} = \frac{\text{supp}(\{A, B\})}{\text{supp}(\{B\})} = \frac{2}{4} = 50.0\%\) (Below 70%, Rejected).</li>
+    <li>Rule A implies B: conf = fracsupp(A, B)supp(A) = (2) / (3) = 66.7% (Below 70%, Rejected).</li>
+    <li>Rule B implies A: conf = fracsupp(A, B)supp(B) = (2) / (4) = 50.0% (Below 70%, Rejected).</li>
 </ul>
-<p>From frequent itemset \(\{B, D\}\) (\(\text{supp} = 2/5 = 0.40\)):</p>
+<p>From frequent itemset B, D (supp = 2/5 = 0.40):</p>
 <ul>
-    <li>Rule \(D \implies B\): \(\text{conf} = \frac{\text{supp}(\{B, D\})}{\text{supp}(\{D\})} = \frac{2}{2} = 100\%\) (Meets 70% threshold! <strong>Accepted</strong>).</li>
-    <li>\(\text{lift}(D \implies B) = \frac{\text{conf}(D \implies B)}{\text{supp}(\{B\})} = \frac{1.0}{4/5} = 1.25 &gt; 1\) (Positive correlation).</li>
+    <li>Rule D implies B: conf = fracsupp(B, D)supp(D) = (2) / (2) = 100% (Meets 70% threshold! <strong>Accepted</strong>).</li>
+    <li>lift(D implies B) = fracconf(D implies B)supp(B) = (1.0) / (4/5) = 1.25 &gt; 1 (Positive correlation).</li>
 </ul>
 
 <!-- ===================================================================
      3. HANDLING LARGE DATASETS IN MAIN MEMORY
      =================================================================== -->
-<h2>3. Handling Large Datasets in Main Memory</h2>
+<h2 id="large-datasets">3. Handling Large Datasets in Main Memory</h2>
+<div class="plain-box">
+    <div class="plain-box-title">Intuition</div>
+    <p>Apriori chokes on Pass 2 when counting all item pairs exceeds RAM. <strong>PCY</strong> hashes pairs into buckets during Pass 1 and filters with a tiny bitmap; <strong>SON</strong> splits data into chunks (2 MapReduce passes); <strong>Toivonen</strong> uses a random sample + negative border.</p>
+    <div class="exam-keywords"><span class="exam-keywords-label">Key Terms:</span><span class="kw-chip">PCY Hash Buckets & Bitmap</span><span class="kw-chip">Multistage / Multihash</span><span class="kw-chip">SON (2-Pass)</span><span class="kw-chip">Toivonen & Negative Border</span></div>
+</div>
+
 
 <h3>The Bottleneck of Standard Apriori</h3>
-<p>The standard Apriori algorithm requires \(k\) full sequential disk scans (where \(k\) is the length of the maximum frequent itemset). Furthermore, in Iteration 2, the number of candidate pairs is \(|C_2| = \binom{|L_1|}{2}\). If \(|L_1| = 10^5\), \(|C_2| \approx 5 \times 10^9\) pairs, which requires over 20 GB of memory just to store candidate count arrays. To overcome this memory bottleneck, several advanced algorithmic optimizations were developed:</p>
+<p>The standard Apriori algorithm requires <i>k</i> full sequential disk scans (where <i>k</i> is the length of the maximum frequent itemset). Furthermore, in Iteration 2, the number of candidate pairs is |C<sub>2</sub>| = binom|L<sub>1</sub>|2. If |L<sub>1</sub>| = 10<sup>5</sup>, |C<sub>2</sub>| ≈ 5 × 10<sup>9</sup> pairs, which requires over 20 GB of memory just to store candidate count arrays. To overcome this memory bottleneck, several advanced algorithmic optimizations were developed:</p>
 
 <h3>1. The PCY (Park-Chen-Yu) Algorithm</h3>
 <p>The PCY algorithm observes that during Pass 1, while counting 1-itemsets, significant unused main memory exists. PCY exploits this idle memory by maintaining a <strong>hash table of bucket counters</strong>:</p>
 <ol>
-    <li><strong>Pass 1:</strong> For each transaction, count individual item frequencies in an array \(A\). Simultaneously, generate all pairs present in the transaction, hash each pair using hash function \(h(i, j)\) to a bucket index in range \([0, B-1]\), and increment that bucket counter:
+    <li><strong>Pass 1:</strong> For each transaction, count individual item frequencies in an array <i>A</i>. Simultaneously, generate all pairs present in the transaction, hash each pair using hash function h(i, j) to a bucket index in range [0, B-1], and increment that bucket counter:
     <pre>bucket[h(i, j)] += 1</pre></li>
-    <li><strong>Bitmap Generation:</strong> At the end of Pass 1, convert the bucket counters into a compact <strong>bitmap</strong>: if \(\text{bucket}[k] \ge \text{min\_sup}\), set \(\text{bitmap}[k] = 1\); otherwise set \(\text{bitmap}[k] = 0\). The entire bitmap requires only \(B/8\) bytes of RAM.</li>
-    <li><strong>Candidate Generation in Pass 2:</strong> A pair \(\{i, j\}\) is admitted into candidate set \(C_2\) if and only if:
+    <li><strong>Bitmap Generation:</strong> At the end of Pass 1, convert the bucket counters into a compact <strong>bitmap</strong>: if bucket[k] ≥ min\<sub>s</sub>up, set bitmap[k] = 1; otherwise set bitmap[k] = 0. The entire bitmap requires only B/8 bytes of RAM.</li>
+    <li><strong>Candidate Generation in Pass 2:</strong> A pair i, j is admitted into candidate set C<sub>2</sub> if and only if:
         <ul>
-            <li>Both individual items are frequent: \(i \in L_1\) and \(j \in L_1\), <strong>AND</strong></li>
-            <li>Its hash bucket is frequent: \(\text{bitmap}[h(i, j)] == 1\).</li>
+            <li>Both individual items are frequent: i ∈ L<sub>1</sub> and j ∈ L<sub>1</sub>, <strong>AND</strong></li>
+            <li>Its hash bucket is frequent: bitmap[h(i, j)] == 1.</li>
         </ul>
     </li>
 </ol>
@@ -261,7 +292,7 @@ T5: {A, C, E}</pre>
 
 <h3>2. Multistage and Multihash Algorithms</h3>
 <ul>
-    <li><strong>Multistage Algorithm:</strong> Adds an intermediate pass (Pass 1.5). During Pass 1.5, only pairs whose bucket was frequent in Pass 1 are hashed using a <em>second independent hash function</em> \(h_2\) into a second hash table. In Pass 2, a pair must pass both bitmap filters. This further compresses \(C_2\) at the expense of one extra disk scan.</li>
+    <li><strong>Multistage Algorithm:</strong> Adds an intermediate pass (Pass 1.5). During Pass 1.5, only pairs whose bucket was frequent in Pass 1 are hashed using a <em>second independent hash function</em> h<sub>2</sub> into a second hash table. In Pass 2, a pair must pass both bitmap filters. This further compresses C<sub>2</sub> at the expense of one extra disk scan.</li>
     <li><strong>Multihash Algorithm:</strong> Uses two or more hash tables simultaneously in Pass 1. A pair is retained only if all corresponding bucket positions in both bitmaps are 1. Requires no extra passes, but partitions available memory across multiple hash tables.</li>
 </ul>
 
@@ -279,16 +310,16 @@ T5: {A, C, E}</pre>
         <tr>
             <td><strong>Simple Sampling</strong></td>
             <td>1 pass (over sample) + 1 optional pass</td>
-            <td>Draw a random sample \(S\) of the database that fits in RAM. Run Apriori on \(S\) with scaled support threshold \(s' = s \times |S|/|\mathcal{D}|\).</td>
+            <td>Draw a random sample <i>S</i> of the database that fits in RAM. Run Apriori on <i>S</i> with scaled support threshold s' = s × |S|/|D|.</td>
             <td>Fast, but subject to false positives and false negatives due to sampling variance.</td>
         </tr>
         <tr>
             <td><strong>SON Algorithm</strong><br>(Savasere, Omiecinski, Navathe)</td>
             <td><strong>Exactly 2 Passes</strong></td>
-            <td>Partition database \(\mathcal{D}\) into \(p\) chunks that fit in RAM.
+            <td>Partition database D into <i>p</i> chunks that fit in RAM.
                 <ul>
-                    <li><em>Pass 1:</em> Mine local frequent itemsets in each chunk with threshold \(\text{min\_sup} / p\). Take the union of all local frequent sets to form candidate set \(C\). (Monotonicity theorem: any globally frequent itemset must be locally frequent in at least one partition).</li>
-                    <li><em>Pass 2:</em> Stream through full database once to compute exact global counts for candidates in \(C\).</li>
+                    <li><em>Pass 1:</em> Mine local frequent itemsets in each chunk with threshold min\<sub>s</sub>up / p. Take the union of all local frequent sets to form candidate set <i>C</i>. (Monotonicity theorem: any globally frequent itemset must be locally frequent in at least one partition).</li>
+                    <li><em>Pass 2:</em> Stream through full database once to compute exact global counts for candidates in <i>C</i>.</li>
                 </ul>
             </td>
             <td><strong>100% exact</strong> (zero false positives, zero false negatives). Ideal for distributed MapReduce and Apache Spark implementations.</td>
@@ -298,10 +329,10 @@ T5: {A, C, E}</pre>
             <td><strong>1 Pass</strong> (with high probability; 2 passes if fail)</td>
             <td>
                 <ul>
-                    <li>Mine a sample \(S\) with lower threshold \(s' = 0.8 \times s \times |S|/|\mathcal{D}|\).</li>
-                    <li>Construct the <strong>Negative Border</strong> \(NB(L_S)\): all itemsets that are not frequent in \(S\), but all of their immediate subsets are frequent.</li>
-                    <li>Scan full database once: count support of both \(L_S\) and \(NB(L_S)\).</li>
-                    <li>If no itemset in \(NB(L_S)\) turns out to be globally frequent, the results are provably exact in a single pass. If any negative border item is frequent, re-run with another pass.</li>
+                    <li>Mine a sample <i>S</i> with lower threshold s' = 0.8 × s × |S|/|D|.</li>
+                    <li>Construct the <strong>Negative Border</strong> NB(L<sub>S</sub>): all itemsets that are not frequent in <i>S</i>, but all of their immediate subsets are frequent.</li>
+                    <li>Scan full database once: count support of both L<sub>S</sub> and NB(L<sub>S</sub>).</li>
+                    <li>If no itemset in NB(L<sub>S</sub>) turns out to be globally frequent, the results are provably exact in a single pass. If any negative border item is frequent, re-run with another pass.</li>
                 </ul>
             </td>
             <td>Deterministic accuracy when successful; failure probability can be made arbitrarily small by tuning sample size and threshold buffer.</td>
@@ -312,49 +343,61 @@ T5: {A, C, E}</pre>
 <!-- ===================================================================
      4. FREQUENT ITEMSETS IN A STREAM
      =================================================================== -->
-<h2>4. Counting Frequent Itemsets in a Stream</h2>
+<h2 id="stream-itemsets">4. Counting Frequent Itemsets in a Stream</h2>
+<div class="plain-box">
+    <div class="plain-box-title">Intuition</div>
+    <p><strong>Lossy Counting</strong> finds trending items in a non-stop stream by dividing the stream into buckets of width <em>1/ε</em> and periodically throwing away low-count entries so memory stays small while never missing any truly frequent item.</p>
+    <div class="exam-keywords"><span class="exam-keywords-label">Key Terms:</span><span class="kw-chip">Lossy Counting</span><span class="kw-chip">Bucket Width ⌈1/ε⌉</span><span class="kw-chip">Zero False Negatives</span><span class="kw-chip">Bounded Error ε</span></div>
+</div>
+
 
 <h3>The Lossy Counting Algorithm (Manku &amp; Rajagopalan, 2002)</h3>
-<p>Lossy Counting computes all items (or itemsets) whose frequency in an unbounded stream of length \(N\) exceeds support threshold \(s \in (0, 1]\), with an error tolerance parameter \(\epsilon \ll s\), using only \(O(\frac{1}{\epsilon} \log(\epsilon N))\) memory.</p>
+<p>Lossy Counting computes all items (or itemsets) whose frequency in an unbounded stream of length <i>N</i> exceeds support threshold s ∈ (0, 1], with an error tolerance parameter ε ll s, using only O((1) / (ε) log(ε N)) memory.</p>
 
 <h4>Mechanism:</h4>
 <ol>
-    <li>Divide the incoming stream conceptually into buckets of width \(w = \lceil \frac{1}{\epsilon} \rceil\). The first bucket has ID 1, the second ID 2, etc. Current bucket ID is \(b_{\text{current}} = \lceil N / w \rceil\).</li>
-    <li>Maintain a data structure of entries \((e, f, \Delta)\), where \(e\) is the item/itemset, \(f\) is its estimated frequency, and \(\Delta\) is the maximum possible error in \(f\).</li>
-    <li>When an item \(e\) arrives:
+    <li>Divide the incoming stream conceptually into buckets of width w = ⌈ (1) / (ε) ⌉. The first bucket has ID 1, the second ID 2, etc. Current bucket ID is b<sub>current</sub> = ⌈ N / w ⌉.</li>
+    <li>Maintain a data structure of entries (e, f, Δ), where <i>e</i> is the item/itemset, <i>f</i> is its estimated frequency, and Δ is the maximum possible error in <i>f</i>.</li>
+    <li>When an item <i>e</i> arrives:
         <ul>
-            <li>If \(e\) exists in the data structure, increment its count: \(f \leftarrow f + 1\).</li>
-            <li>If \(e\) does not exist, insert a new entry: \((e, 1, b_{\text{current}} - 1)\).</li>
+            <li>If <i>e</i> exists in the data structure, increment its count: f ← f + 1.</li>
+            <li>If <i>e</i> does not exist, insert a new entry: (e, 1, b<sub>current</sub> - 1).</li>
         </ul>
     </li>
-    <li><strong>Pruning Step:</strong> At the boundary of each bucket (every \(w\) arrivals), prune all entries that satisfy:
-    \[ f + \Delta \le b_{\text{current}} \]
+    <li><strong>Pruning Step:</strong> At the boundary of each bucket (every <i>w</i> arrivals), prune all entries that satisfy:
+    <div class="formula-block">f + Δ ≤ b<sub>current</sub></div>
     </li>
-    <li><strong>Query Output:</strong> When queried for frequent items, output all entries satisfying \(f \ge (s - \epsilon)N\).</li>
+    <li><strong>Query Output:</strong> When queried for frequent items, output all entries satisfying f ≥ (s - ε)N.</li>
 </ol>
 
 <h4>Theoretical Guarantees:</h4>
 <ul>
-    <li><strong>No False Negatives:</strong> All items with true frequency \(f_{\text{true}} \ge sN\) are guaranteed to be output.</li>
-    <li><strong>Bounded False Positives:</strong> No item with true frequency \(f_{\text{true}} &lt; (s - \epsilon)N\) is ever output.</li>
-    <li><strong>Underestimation Bound:</strong> For any output item, \(f_{\text{true}} - \epsilon N \le f \le f_{\text{true}}\).</li>
+    <li><strong>No False Negatives:</strong> All items with true frequency f<sub>true</sub> ≥ sN are guaranteed to be output.</li>
+    <li><strong>Bounded False Positives:</strong> No item with true frequency f<sub>true</sub> &lt; (s - ε)N is ever output.</li>
+    <li><strong>Underestimation Bound:</strong> For any output item, f<sub>true</sub> - ε N ≤ f ≤ f<sub>true</sub>.</li>
 </ul>
 
 <!-- ===================================================================
      5. CLUSTERING TECHNIQUES
      =================================================================== -->
-<h2>5. Clustering Techniques</h2>
+<h2 id="clustering-techniques">5. Clustering Techniques</h2>
+<div class="plain-box">
+    <div class="plain-box-title">Intuition</div>
+    <p><strong>Clustering</strong> groups similar items without labels: <strong>K-Means</strong> picks <em>K</em> centers and repeatedly assigns points + moves centers (fast, needs K upfront); <strong>Hierarchical</strong> builds a family-tree <em>Dendrogram</em> (no K needed, slower O(n²)).</p>
+    <div class="exam-keywords"><span class="exam-keywords-label">Key Terms:</span><span class="kw-chip">K-Means Partitioning</span><span class="kw-chip">SSE / Centroid</span><span class="kw-chip">Hierarchical Agglomerative/Divisive</span><span class="kw-chip">Dendrogram</span><span class="kw-chip">Linkage Criteria</span></div>
+</div>
+
 
 <h3>Definition and Foundations</h3>
-<p><strong>Clustering</strong> is an unsupervised machine learning task that partitions an unlabeled dataset \(X = \{x_1, x_2, \dots, x_n\} \subset \mathbb{R}^d\) into \(k\) discrete groups (clusters) such that intra-cluster similarity is maximized (points within a cluster are as close to each other as possible) and inter-cluster similarity is minimized (points in different clusters are as distant as possible).</p>
+<p><strong>Clustering</strong> is an unsupervised machine learning task that partitions an unlabeled dataset X = x<sub>1</sub>, x<sub>2</sub>, …, x<sub>n</sub> ⊂ ℝ<sup>d</sup> into <i>k</i> discrete groups (clusters) such that intra-cluster similarity is maximized (points within a cluster are as close to each other as possible) and inter-cluster similarity is minimized (points in different clusters are as distant as possible).</p>
 
 <h3>Common Distance Metrics</h3>
 <ul>
-    <li><strong>Euclidean Distance (\(L_2\) norm):</strong> \(d(x, y) = \sqrt{\sum_{i=1}^d (x_i - y_i)^2}\). Standard metric for continuous, geometric Euclidean spaces.</li>
-    <li><strong>Manhattan Distance (\(L_1\) norm):</strong> \(d(x, y) = \sum_{i=1}^d |x_i - y_i|\). Robust against outliers; grid-based navigation.</li>
-    <li><strong>Minkowski Distance (\(L_p\) norm):</strong> \(d(x, y) = \left(\sum_{i=1}^d |x_i - y_i|^p\right)^{1/p}\). Generalization of \(L_1\) (\(p=1\)) and \(L_2\) (\(p=2\)).</li>
-    <li><strong>Cosine Distance:</strong> \(d_{\cos}(x, y) = 1 - \frac{x \cdot y}{\|x\|_2 \|y\|_2}\). Measures orientation rather than magnitude; standard for text documents and high-dimensional sparse TF-IDF vectors.</li>
-    <li><strong>Jaccard Distance:</strong> \(d_J(A, B) = 1 - \frac{|A \cap B|}{|A \cup B|}\). Standard for binary sets and categorical transaction overlaps.</li>
+    <li><strong>Euclidean Distance (L<sub>2</sub> norm):</strong> d(x, y) = sqrtΣ<sub>i=1</sub><sup>d</sup> (x<sub>i</sub> - y<sub>i</sub>)<sup>2</sup>. Standard metric for continuous, geometric Euclidean spaces.</li>
+    <li><strong>Manhattan Distance (L<sub>1</sub> norm):</strong> d(x, y) = Σ<sub>i=1</sub><sup>d</sup> |x<sub>i</sub> - y<sub>i</sub>|. Robust against outliers; grid-based navigation.</li>
+    <li><strong>Minkowski Distance (L<sub>p</sub> norm):</strong> d(x, y) = (Σ<sub>i=1</sub><sup>d</sup> |x<sub>i</sub> - y<sub>i</sub>|<sup>p</sup>)<sup>1/p</sup>. Generalization of L<sub>1</sub> (p=1) and L<sub>2</sub> (p=2).</li>
+    <li><strong>Cosine Distance:</strong> d<sub>cos</sub>(x, y) = 1 - (x · y) / (‖x‖<sub>2</sub> ‖y‖<sub>2</sub>). Measures orientation rather than magnitude; standard for text documents and high-dimensional sparse TF-IDF vectors.</li>
+    <li><strong>Jaccard Distance:</strong> d<sub>J</sub>(A, B) = 1 - (|A ∩ B|) / (|A ∪ B|). Standard for binary sets and categorical transaction overlaps.</li>
 </ul>
 
 <!-- ===================================================================
@@ -363,17 +406,17 @@ T5: {A, C, E}</pre>
 <h2>6. K-Means Clustering</h2>
 
 <h3>Mathematical Objective Function</h3>
-<p>K-Means seeks a partition of \(n\) points into \(k\) disjoint sets \(\{C_1, C_2, \dots, C_k\}\) with corresponding centroids \(\{\mu_1, \mu_2, \dots, \mu_k\}\) that minimizes the <strong>Within-Cluster Sum of Squares (WCSS)</strong>, also called inertia:</p>
-\[ J = \sum_{j=1}^k \sum_{x_i \in C_j} \|x_i - \mu_j\|^2 \]
+<p>K-Means seeks a partition of <i>n</i> points into <i>k</i> disjoint sets C<sub>1</sub>, C<sub>2</sub>, …, C<sub>k</sub> with corresponding centroids μ<sub>1</sub>, μ<sub>2</sub>, …, μ<sub>k</sub> that minimizes the <strong>Within-Cluster Sum of Squares (WCSS)</strong>, also called inertia:</p>
+<div class="formula-block">J = Σ<sub>j=1</sub><sup>k</sup> Σ<sub>x<sub>i</sub> ∈ C<sub>j</sub></sub> ‖x<sub>i</sub> - μ<sub>j</sub>‖<sup>2</sup></div>
 
 <h3>Lloyd's Algorithm (Standard K-Means)</h3>
 <ol>
-    <li><strong>Initialization:</strong> Choose \(k\) initial cluster centroids \(\mu_1^{(0)}, \dots, \mu_k^{(0)}\).</li>
-    <li><strong>Assignment Step:</strong> Assign each data point \(x_i\) to the cluster with the closest centroid (Voronoi partition):
-    \[ C_j^{(t)} = \{ x_i : \|x_i - \mu_j^{(t)}\|^2 \le \|x_i - \mu_l^{(t)}\|^2 \quad \forall l, 1 \le l \le k \} \]</li>
+    <li><strong>Initialization:</strong> Choose <i>k</i> initial cluster centroids μ<sub>1</sub><sup>(0)</sup>, …, μ<sub>k</sub><sup>(0)</sup>.</li>
+    <li><strong>Assignment Step:</strong> Assign each data point x<sub>i</sub> to the cluster with the closest centroid (Voronoi partition):
+    <div class="formula-block">C<sub>j</sub><sup>(t)</sup> =  x<sub>i</sub> : ‖x<sub>i</sub> - μ<sub>j</sub><sup>(t)</sup>‖<sup>2</sup> ≤ ‖x<sub>i</sub> - μ<sub>l</sub><sup>(t)</sup>‖<sup>2</sup>    ∀ l, 1 ≤ l ≤ k </div></li>
     <li><strong>Update Step:</strong> Recompute each centroid as the geometric mean of all points assigned to it:
-    \[ \mu_j^{(t+1)} = \frac{1}{|C_j^{(t)}|} \sum_{x_i \in C_j^{(t)}} x_i \]</li>
-    <li><strong>Convergence:</strong> Repeat steps 2 and 3 until centroids stabilize (\(\|\mu_j^{(t+1)} - \mu_j^{(t)}\| &lt; \epsilon\)) or assignments no longer change. Guaranteed to converge to a local optimum in a finite number of iterations because \(J\) strictly decreases at each step.</li>
+    <div class="formula-block">μ<sub>j</sub><sup>(t+1)</sup> = frac1|C<sub>j</sub><sup>(t)</sup>| Σ<sub>x<sub>i</sub> ∈ C<sub>j</sub><sup>(t)</sup></sub> x<sub>i</sub></div></li>
+    <li><strong>Convergence:</strong> Repeat steps 2 and 3 until centroids stabilize (‖μ<sub>j</sub><sup>(t+1)</sup> - μ<sub>j</sub><sup>(t)</sup>‖ &lt; ε) or assignments no longer change. Guaranteed to converge to a local optimum in a finite number of iterations because <i>J</i> strictly decreases at each step.</li>
 </ol>
 
 <div class="diagram-wrap">
@@ -432,19 +475,19 @@ T5: {A, C, E}</pre>
 <h3>K-Means++ Smart Initialization</h3>
 <p>Standard random initialization often converges to poor local minima if two centroids are placed in the same natural cluster. <strong>K-Means++</strong> (Arthur &amp; Vassilvitskii, 2007) initializes centroids with a dispersion probability guarantee:</p>
 <ol>
-    <li>Choose the first centroid \(\mu_1\) uniformly at random from dataset \(X\).</li>
-    <li>For each data point \(x\), compute \(D(x)\), the shortest distance from \(x\) to the closest existing centroid.</li>
-    <li>Choose the next centroid \(\mu_j\) from \(X\) with probability proportional to the squared distance:
-    \[ P(x \text{ is chosen}) = \frac{D(x)^2}{\sum_{x' \in X} D(x')^2} \]</li>
-    <li>Repeat steps 2 and 3 until \(k\) centroids are chosen. Guarantees an expected solution bound of \(O(\log k)\) times the optimal WCSS.</li>
+    <li>Choose the first centroid μ<sub>1</sub> uniformly at random from dataset <i>X</i>.</li>
+    <li>For each data point <i>x</i>, compute D(x), the shortest distance from <i>x</i> to the closest existing centroid.</li>
+    <li>Choose the next centroid μ<sub>j</sub> from <i>X</i> with probability proportional to the squared distance:
+    <div class="formula-block">P(x  is chosen) = fracD(x)<sup>2</sup>Σ<sub>x' ∈ X</sub> D(x')<sup>2</sup></div></li>
+    <li>Repeat steps 2 and 3 until <i>k</i> centroids are chosen. Guarantees an expected solution bound of O(log k) times the optimal WCSS.</li>
 </ol>
 
-<h3>Selecting the Optimal Value of \(k\)</h3>
+<h3>Selecting the Optimal Value of <i>k</i></h3>
 <ul>
-    <li><strong>The Elbow Method:</strong> Plot WCSS (\(J\)) against increasing values of \(k\) (\(k = 1, 2, \dots\)). As \(k\) increases, \(J\) decreases monotonically. The optimal \(k\) is the point of inflection ("elbow") where adding more clusters yields diminishing reductions in variance.</li>
-    <li><strong>Silhouette Coefficient:</strong> For each point \(i\), compute intra-cluster distance \(a(i)\) (average distance to all other points in the same cluster) and nearest-cluster distance \(b(i)\) (average distance to points in the closest neighboring cluster):
-    \[ s(i) = \frac{b(i) - a(i)}{\max(a(i), b(i))} \]
-    \(s(i) \in [-1, +1]\). A mean silhouette score near \(+1.0\) indicates well-separated, cohesive clusters; values near \(0\) indicate overlapping clusters; negative values indicate misclassification.</li>
+    <li><strong>The Elbow Method:</strong> Plot WCSS (<i>J</i>) against increasing values of <i>k</i> (k = 1, 2, …). As <i>k</i> increases, <i>J</i> decreases monotonically. The optimal <i>k</i> is the point of inflection ("elbow") where adding more clusters yields diminishing reductions in variance.</li>
+    <li><strong>Silhouette Coefficient:</strong> For each point <i>i</i>, compute intra-cluster distance a(i) (average distance to all other points in the same cluster) and nearest-cluster distance b(i) (average distance to points in the closest neighboring cluster):
+    <div class="formula-block">s(i) = (b(i) - a(i)) / (max(a(i), b(i)))</div>
+    s(i) ∈ [-1, +1]. A mean silhouette score near +1.0 indicates well-separated, cohesive clusters; values near <i>0</i> indicate overlapping clusters; negative values indicate misclassification.</li>
 </ul>
 
 <!-- ===================================================================
@@ -453,13 +496,13 @@ T5: {A, C, E}</pre>
 <h2>7. Hierarchical Clustering</h2>
 
 <h3>Agglomerative vs. Divisive Strategies</h3>
-<p>Hierarchical clustering constructs an entire hierarchy of nested clusters represented as a binary tree called a <strong>dendrogram</strong>. It requires no prior specification of \(k\):</p>
+<p>Hierarchical clustering constructs an entire hierarchy of nested clusters represented as a binary tree called a <strong>dendrogram</strong>. It requires no prior specification of <i>k</i>:</p>
 <ul>
-    <li><strong>Agglomerative (Bottom-Up):</strong> Starts with \(n\) singleton clusters. At each iteration, the two most similar (least distant) clusters are merged. Continues until all points belong to a single root cluster. Computational complexity is \(O(n^2 \log n)\) or \(O(n^3)\).</li>
+    <li><strong>Agglomerative (Bottom-Up):</strong> Starts with <i>n</i> singleton clusters. At each iteration, the two most similar (least distant) clusters are merged. Continues until all points belong to a single root cluster. Computational complexity is O(n<sup>2</sup> log n) or O(n<sup>3</sup>).</li>
     <li><strong>Divisive (Top-Down):</strong> Starts with all data points in a single mega-cluster. Recursively splits clusters using a flat clustering method (such as 2-means) until each point is an isolated singleton.</li>
 </ul>
 
-<h3>Linkage Criteria (Distance between Clusters \(A\) and \(B\))</h3>
+<h3>Linkage Criteria (Distance between Clusters <i>A</i> and <i>B</i>)</h3>
 <table>
     <thead>
         <tr>
@@ -471,22 +514,22 @@ T5: {A, C, E}</pre>
     <tbody>
         <tr>
             <td><strong>Single Linkage</strong><br>(Nearest Neighbor)</td>
-            <td>\(D(A, B) = \min_{x \in A, y \in B} d(x, y)\)</td>
+            <td>D(A, B) = min<sub>x ∈ A, y ∈ B</sub> d(x, y)</td>
             <td>Can extract arbitrary non-elliptical shapes; vulnerable to the <strong>chaining effect</strong> (elongated, straggly clusters connected by thin noise bridges).</td>
         </tr>
         <tr>
             <td><strong>Complete Linkage</strong><br>(Farthest Neighbor)</td>
-            <td>\(D(A, B) = \max_{x \in A, y \in B} d(x, y)\)</td>
+            <td>D(A, B) = max<sub>x ∈ A, y ∈ B</sub> d(x, y)</td>
             <td>Produces compact, spherical clusters of roughly equal diameter; sensitive to outliers.</td>
         </tr>
         <tr>
             <td><strong>Average Linkage</strong><br>(UPGMA)</td>
-            <td>\(D(A, B) = \frac{1}{|A||B|} \sum_{x \in A} \sum_{y \in B} d(x, y)\)</td>
+            <td>D(A, B) = (1) / (|A||B|) Σ<sub>x ∈ A</sub> Σ<sub>y ∈ B</sub> d(x, y)</td>
             <td>Intermediate behavior; compromises between single and complete linkage; robust to moderate noise.</td>
         </tr>
         <tr>
             <td><strong>Ward's Minimum Variance</strong></td>
-            <td>\(\Delta \text{ESS}_{AB} = \frac{|A||B|}{|A| + |B|} \|\mu_A - \mu_B\|^2\)</td>
+            <td>Δ ESS<sub>AB</sub> = (|A||B|) / (|A| + |B|) ‖μ<sub>A</sub> - μ<sub>B</sub>‖<sup>2</sup></td>
             <td>Merges the two clusters whose union minimizes the increase in total within-cluster sum of squares. Yields dense, well-balanced spherical clusters.</td>
         </tr>
     </tbody>
@@ -553,13 +596,19 @@ T5: {A, C, E}</pre>
 <!-- ===================================================================
      8. CLUSTERING HIGH-DIMENSIONAL DATA
      =================================================================== -->
-<h2>8. Clustering High-Dimensional Data: CLIQUE and ProCLUS</h2>
+<h2 id="high-dim-clustering">8. Clustering High-Dimensional Data: CLIQUE and ProCLUS</h2>
+<div class="plain-box">
+    <div class="plain-box-title">Intuition</div>
+    <p>In 100-column data, all points look equally far apart (<strong>Curse of Dimensionality</strong>). <strong>CLIQUE</strong> divides axes into grids and grows dense subspaces bottom-up (like Apriori); <strong>ProCLUS</strong> picks medoids and assigns each cluster its own best subset of columns.</p>
+    <div class="exam-keywords"><span class="exam-keywords-label">Key Terms:</span><span class="kw-chip">Curse of Dimensionality</span><span class="kw-chip">Subspace Clustering</span><span class="kw-chip">CLIQUE (Grid + Density)</span><span class="kw-chip">ProCLUS (Projected k-Medoids)</span></div>
+</div>
+
 
 <h3>The Curse of Dimensionality in Clustering</h3>
-<p>As feature dimensionality \(d\) increases into dozens or hundreds of dimensions, traditional clustering algorithms break down due to two geometric phenomena:</p>
+<p>As feature dimensionality <i>d</i> increases into dozens or hundreds of dimensions, traditional clustering algorithms break down due to two geometric phenomena:</p>
 <ol>
     <li><strong>Distance Concentration:</strong> The difference between the distance to the nearest neighbor and the distance to the farthest neighbor vanishes relative to the distance itself:
-    \[ \lim_{d \to \infty} \frac{d_{\max} - d_{\min}}{d_{\min}} = 0 \]
+    <div class="formula-block">lim<sub>d → ∞</sub> fracd<sub>max</sub> - d<sub>min</sub>d<sub>min</sub> = 0</div>
     Every point appears equidistant from every other point, rendering distance-based partitioning meaningless.</li>
     <li><strong>Irrelevant Subspace Dimensions:</strong> In high-dimensional datasets (e.g., genomics, customer telemetry), clusters typically exist only in specific lower-dimensional projections (subspaces). In the remaining dimensions, points are distributed randomly like background noise, which completely obscures natural clusters when computing full-dimensional distances.</li>
 </ol>
@@ -569,16 +618,16 @@ T5: {A, C, E}</pre>
 
 <h4>Key Concepts and Apriori Property:</h4>
 <ul>
-    <li><strong>Grid Discretization:</strong> Partition each dimension into \(\xi\) equal-width intervals. The intersection of intervals across any \(k\) dimensions forms a \(k\)-dimensional rectangular grid cell (unit).</li>
-    <li><strong>Dense Unit:</strong> A cell is defined as dense if the fraction of total dataset points falling inside it exceeds a user-defined density threshold parameter \(\tau\).</li>
-    <li><strong>Apriori Subspace Pruning Property:</strong> If a \(k\)-dimensional cell is dense, all of its \((k-1)\)-dimensional projection cells must also be dense. Conversely, if any \((k-1)\)-dimensional projection is not dense, the \(k\)-dimensional cell cannot be dense.</li>
+    <li><strong>Grid Discretization:</strong> Partition each dimension into ξ equal-width intervals. The intersection of intervals across any <i>k</i> dimensions forms a <i>k</i>-dimensional rectangular grid cell (unit).</li>
+    <li><strong>Dense Unit:</strong> A cell is defined as dense if the fraction of total dataset points falling inside it exceeds a user-defined density threshold parameter τ.</li>
+    <li><strong>Apriori Subspace Pruning Property:</strong> If a <i>k</i>-dimensional cell is dense, all of its (k-1)-dimensional projection cells must also be dense. Conversely, if any (k-1)-dimensional projection is not dense, the <i>k</i>-dimensional cell cannot be dense.</li>
 </ul>
 
 <h4>Algorithm Steps:</h4>
 <ol>
     <li>Find all 1-dimensional dense units by scanning each attribute independently.</li>
-    <li>Iteratively generate candidate \(k\)-dimensional units from pairs of \((k-1)\)-dimensional dense units sharing \((k-2)\) common dimensions, pruning candidates with non-dense sub-projections (Apriori principle).</li>
-    <li>Scan dataset to identify dense \(k\)-dimensional units.</li>
+    <li>Iteratively generate candidate <i>k</i>-dimensional units from pairs of (k-1)-dimensional dense units sharing (k-2) common dimensions, pruning candidates with non-dense sub-projections (Apriori principle).</li>
+    <li>Scan dataset to identify dense <i>k</i>-dimensional units.</li>
     <li>For each subspace containing dense units, connect adjacent dense units to form connected components (clusters).</li>
     <li>Generate minimal Disjunctive Normal Form (DNF) symbolic descriptions (bounding boxes) for each discovered cluster.</li>
 </ol>
@@ -649,14 +698,14 @@ T5: {A, C, E}</pre>
 <p class="diagram-caption">Figure 4: CLIQUE Subspace Clustering. Grid cells with point density exceeding threshold \tau are classified as dense units. Connected adjacent dense units form a subspace cluster, enabling detection of arbitrary shapes regardless of data distribution in unrelated dimensions.</p>
 
 <h3>ProCLUS (Projected Clustering)</h3>
-<p>While CLIQUE is grid-based, <strong>ProCLUS</strong> (Aggarwal et al., 1999) is a <strong>medoid-based projected clustering algorithm</strong>. It discovers clusters where each cluster \(C_i\) is associated with its own distinct subset of relevant dimensions \(\mathcal{D}_i \subset \{1, \dots, d\}\) (having average subspace cardinality \(l \ll d\)):</p>
+<p>While CLIQUE is grid-based, <strong>ProCLUS</strong> (Aggarwal et al., 1999) is a <strong>medoid-based projected clustering algorithm</strong>. It discovers clusters where each cluster C<sub>i</sub> is associated with its own distinct subset of relevant dimensions D<sub>i</sub> ⊂ 1, …, d (having average subspace cardinality l ll d):</p>
 <ul>
-    <li><strong>Initialization Phase:</strong> Selects a well-scattered set of \(k\) medoid candidates using greedy distance-based sampling.</li>
+    <li><strong>Initialization Phase:</strong> Selects a well-scattered set of <i>k</i> medoid candidates using greedy distance-based sampling.</li>
     <li><strong>Iterative Phase:</strong>
         <ol>
-            <li>For each current medoid \(m_i\), evaluate the variance (standard deviation) of points along every dimension. Dimensions with low intra-cluster variance \(\sigma_{ij}^2\) are assigned to \(\mathcal{D}_i\).</li>
+            <li>For each current medoid m<sub>i</sub>, evaluate the variance (standard deviation) of points along every dimension. Dimensions with low intra-cluster variance σ<sub>ij</sub><sup>2</sup> are assigned to D<sub>i</sub>.</li>
             <li>Assign each data point to its closest medoid using Manhattan distance computed <em>only over that cluster's relevant subspace dimensions</em>:
-            \[ d(x, m_i) = \frac{1}{|\mathcal{D}_i|} \sum_{j \in \mathcal{D}_i} |x_j - m_{i, j}| \]</li>
+            <div class="formula-block">d(x, m<sub>i</sub>) = frac1|D<sub>i</sub>| Σ<sub>j ∈ D<sub>i</sub></sub> |x<sub>j</sub> - m<sub>i, j</sub>|</div></li>
             <li>Evaluate clustering quality using total objective function. Bad medoids (those with small cluster size or high variance) are swapped with random candidate medoids.</li>
         </ol>
     </li>
@@ -666,38 +715,50 @@ T5: {A, C, E}</pre>
 <!-- ===================================================================
      9. CLUSTERING IN NON-EUCLIDEAN SPACE
      =================================================================== -->
-<h2>9. Clustering in Non-Euclidean Space: BFR &amp; CURE</h2>
+<h2 id="non-euclidean">9. Clustering in Non-Euclidean Space: BFR &amp; CURE</h2>
+<div class="plain-box">
+    <div class="plain-box-title">Intuition</div>
+    <p><strong>BFR</strong> handles huge disk datasets by summarizing clusters into 3 numbers (N, SUM, SUMSQ) across Discard/Compression/Retained sets. <strong>CURE</strong> picks multiple shrunken representative points per cluster so it easily finds crescent or banana-shaped clusters.</p>
+    <div class="exam-keywords"><span class="exam-keywords-label">Key Terms:</span><span class="kw-chip">BFR (DS/CS/RS)</span><span class="kw-chip">Mahalanobis Distance</span><span class="kw-chip">CURE Representatives</span><span class="kw-chip">Non-Spherical Clusters</span></div>
+</div>
+
 
 <h3>The BFR (Bradley-Fayyad-Reina) Algorithm</h3>
 <p>BFR (1998) scales K-Means to massive disk-resident datasets by assuming clusters are normally distributed around centroids in Euclidean space. Points are summarized into three in-memory memory sets:</p>
 <ol>
-    <li><strong>Discard Set (DS):</strong> Points that are sufficiently close to a cluster centroid (measured via <strong>Mahalanobis distance</strong> \(&lt; 3\sigma\)). Points are discarded from memory immediately after updating the cluster's sufficient statistics:
+    <li><strong>Discard Set (DS):</strong> Points that are sufficiently close to a cluster centroid (measured via <strong>Mahalanobis distance</strong> &lt; 3σ). Points are discarded from memory immediately after updating the cluster's sufficient statistics:
         <ul>
-            <li>\(N\): number of points.</li>
-            <li>\(\vec{SUM} = \sum x_i\): vector sum of coordinates along each dimension.</li>
-            <li>\(\vec{SUMSQ} = \sum x_i^2\): vector sum of squared coordinates.</li>
+            <li><i>N</i>: number of points.</li>
+            <li>vecSUM = Σ x<sub>i</sub>: vector sum of coordinates along each dimension.</li>
+            <li>vecSUMSQ = Σ x<sub>i</sub><sup>2</sup>: vector sum of squared coordinates.</li>
         </ul>
-        Centroid \(\mu = \vec{SUM}/N\) and variance \(\sigma^2 = (\vec{SUMSQ}/N) - \mu^2\) are calculated on-the-fly.</li>
-    <li><strong>Compression Set (CS):</strong> Mini-clusters of points that are close to each other but not close enough to any existing cluster centroid. Stored using the same \((N, \vec{SUM}, \vec{SUMSQ})\) summary.</li>
+        Centroid μ = vecSUM/N and variance σ<sup>2</sup> = (vecSUMSQ/N) - μ<sup>2</sup> are calculated on-the-fly.</li>
+    <li><strong>Compression Set (CS):</strong> Mini-clusters of points that are close to each other but not close enough to any existing cluster centroid. Stored using the same (N, vecSUM, vecSUMSQ) summary.</li>
     <li><strong>Retained Set (RS):</strong> True outlier points that cannot be assigned to any DS or CS. Kept in raw form in RAM until subsequent batches arrive.</li>
 </ol>
 
 <h3>The CURE (Clustering Using REpresentatives) Algorithm</h3>
 <p>Standard K-Means fails on non-spherical clusters (e.g., crescents, interlocking spirals), while hierarchical single linkage is vulnerable to noise chaining. <strong>CURE</strong> (Guha, Rastogi, Shim, 1998) provides a hybrid solution:</p>
 <ul>
-    <li>Instead of using a single centroid or all points, CURE represents each cluster by a fixed number \(c\) of <strong>well-scattered representative points</strong>.</li>
-    <li><strong>Shrinkage Mechanism:</strong> The \(c\) representative points are shrunk towards the cluster center of mass by a fraction \(\alpha \in [0, 1]\) (typically \(\alpha = 0.2\)):
-    \[ p_{\text{shrunk}} = p + \alpha (\mu - p) \]
+    <li>Instead of using a single centroid or all points, CURE represents each cluster by a fixed number <i>c</i> of <strong>well-scattered representative points</strong>.</li>
+    <li><strong>Shrinkage Mechanism:</strong> The <i>c</i> representative points are shrunk towards the cluster center of mass by a fraction α ∈ [0, 1] (typically α = 0.2):
+    <div class="formula-block">p<sub>shrunk</sub> = p + α (μ - p)</div>
     Shrinkage dampens the adverse effect of isolated outlier points and noise spikes while preserving the non-spherical geometric geometry of the cluster.</li>
     <li>Cluster distance is defined as the minimum Euclidean distance between any pair of shrunk representative points:
-    \[ D_{\text{CURE}}(C_1, C_2) = \min_{p \in \text{Rep}(C_1), q \in \text{Rep}(C_2)} \|p - q\| \]</li>
+    <div class="formula-block">D<sub>CURE</sub>(C<sub>1</sub>, C<sub>2</sub>) = min<sub>p ∈ Rep(C<sub>1</sub>), q ∈ Rep(C<sub>2</sub>)</sub> ‖p - q‖</div></li>
     <li>Handles arbitrary geometric shapes, complex non-convex boundaries, and scales to large datasets using random sampling and spatial partitioning (KD-trees).</li>
 </ul>
 
 <!-- ===================================================================
      10. CLUSTERING FOR STREAMS AND PARALLELISM
      =================================================================== -->
-<h2>10. Clustering for Streams and Parallelism</h2>
+<h2 id="stream-parallel-clustering">10. Clustering for Streams and Parallelism</h2>
+<div class="plain-box">
+    <div class="plain-box-title">Intuition</div>
+    <p>To cluster live streams, <strong>CluStream</strong> splits work in two: a fast <em>Online</em> phase maintains tiny micro-clusters in RAM, and an <em>Offline</em> phase runs K-Means on them whenever asked. <strong>Parallel Clustering</strong> distributes distance calculations across MapReduce/Spark workers.</p>
+    <div class="exam-keywords"><span class="exam-keywords-label">Key Terms:</span><span class="kw-chip">CluStream (Online/Offline)</span><span class="kw-chip">Micro-Clusters</span><span class="kw-chip">Pyramidal Time Frame</span><span class="kw-chip">MapReduce Parallel K-Means</span></div>
+</div>
+
 
 <h3>Stream Clustering: CluStream</h3>
 <p>Traditional clustering algorithms require multiple passes over the dataset. Over an unbounded stream, multi-pass algorithms are impossible. The <strong>CluStream</strong> algorithm (Aggarwal et al., 2003) introduces a two-phase stream clustering architecture:</p>
@@ -705,16 +766,16 @@ T5: {A, C, E}</pre>
 <ol>
     <li><strong>Online Micro-Clustering Phase:</strong>
         <ul>
-            <li>Maintains \(q\) statistical <strong>micro-clusters</strong> in real-time memory (where \(q \gg k\)).</li>
-            <li>Each micro-cluster is stored as a <strong>Cluster Feature (CF) tuple</strong> containing: \((N, \vec{LS}, \vec{SS}, \text{LST}, \text{SST})\), where \(N\) is point count, \(\vec{LS}\) is linear sum of points, \(\vec{SS}\) is sum of squares, \(\text{LST}\) is linear sum of timestamps, and \(\text{SST}\) is sum of squared timestamps.</li>
-            <li>When a new stream point arrives, it is absorbed into its nearest micro-cluster if within maximum boundary distance; otherwise, a new micro-cluster is initialized and the oldest inactive micro-cluster is merged or evicted. Operation takes \(O(1)\) time.</li>
+            <li>Maintains <i>q</i> statistical <strong>micro-clusters</strong> in real-time memory (where q gg k).</li>
+            <li>Each micro-cluster is stored as a <strong>Cluster Feature (CF) tuple</strong> containing: (N, vecLS, vecSS, LST, SST), where <i>N</i> is point count, vecLS is linear sum of points, vecSS is sum of squares, LST is linear sum of timestamps, and SST is sum of squared timestamps.</li>
+            <li>When a new stream point arrives, it is absorbed into its nearest micro-cluster if within maximum boundary distance; otherwise, a new micro-cluster is initialized and the oldest inactive micro-cluster is merged or evicted. Operation takes O(1) time.</li>
         </ul>
     </li>
     <li><strong>Offline Macro-Clustering Phase:</strong>
         <ul>
-            <li>Operates on-demand when an analyst submits a query for time horizon \(h\).</li>
-            <li>Extracts the difference between current micro-clusters and historical snapshot micro-clusters stored \(h\) time units ago (exploiting the additive property of CF vectors).</li>
-            <li>Executes a modified weighted K-Means on the extracted micro-clusters to output the final \(k\) macro-clusters.</li>
+            <li>Operates on-demand when an analyst submits a query for time horizon <i>h</i>.</li>
+            <li>Extracts the difference between current micro-clusters and historical snapshot micro-clusters stored <i>h</i> time units ago (exploiting the additive property of CF vectors).</li>
+            <li>Executes a modified weighted K-Means on the extracted micro-clusters to output the final <i>k</i> macro-clusters.</li>
         </ul>
     </li>
 </ol>
@@ -724,9 +785,9 @@ T5: {A, C, E}</pre>
 <ul>
     <li><strong>Distributed K-Means on MapReduce:</strong>
         <ul>
-            <li><strong>Map Phase:</strong> Each mapper reads a shard of the dataset and current broadcast centroids. For every point, it finds the nearest centroid and outputs \((j, (x_i, 1))\), where \(j\) is the centroid index.</li>
+            <li><strong>Map Phase:</strong> Each mapper reads a shard of the dataset and current broadcast centroids. For every point, it finds the nearest centroid and outputs (j, (x<sub>i</sub>, 1)), where <i>j</i> is the centroid index.</li>
             <li><strong>Combine Phase:</strong> Locally aggregates points per centroid into local vector sum and count.</li>
-            <li><strong>Reduce Phase:</strong> Aggregates sums and counts from all mappers, divides \(\sum x_i / \sum 1\) to compute new global centroids, and tests for convergence.</li>
+            <li><strong>Reduce Phase:</strong> Aggregates sums and counts from all mappers, divides Σ x<sub>i</sub> / Σ 1 to compute new global centroids, and tests for convergence.</li>
         </ul>
     </li>
     <li><strong>Apache Spark MLLib:</strong> Caches data partitions in distributed cluster RAM (Resilient Distributed Datasets / DataFrames), eliminating MapReduce disk I/O bottlenecks and executing iterative K-Means 20–50x faster.</li>
@@ -752,7 +813,7 @@ T5: {A, C, E}</pre>
         <tr>
             <td><strong>K-Means / K-Means++</strong></td>
             <td>Partitioning (Centroid)</td>
-            <td>\(O(n \cdot k \cdot d \cdot i)\)</td>
+            <td>O(n · k · d · i)</td>
             <td>No (assumes spherical clusters)</td>
             <td>High (squared distances amplify outliers)</td>
             <td>High (parallelizes easily)</td>
@@ -760,15 +821,15 @@ T5: {A, C, E}</pre>
         <tr>
             <td><strong>Agglomerative Hierarchical</strong></td>
             <td>Hierarchical (Bottom-Up)</td>
-            <td>\(O(n^2 \log n)\) to \(O(n^3)\)</td>
+            <td>O(n<sup>2</sup> log n) to O(n<sup>3</sup>)</td>
             <td>Single: Yes; Complete/Ward: No</td>
             <td>Low (Single linkage); High (Complete)</td>
-            <td>Very Poor (\(O(n^2)\) space; max \(\approx 50,000\) points)</td>
+            <td>Very Poor (O(n<sup>2</sup>) space; max ≈ 50,000 points)</td>
         </tr>
         <tr>
             <td><strong>CLIQUE</strong></td>
             <td>Grid &amp; Density Subspace</td>
-            <td>\(O(c^k + n \cdot k)\)</td>
+            <td>O(c<sup>k</sup> + n · k)</td>
             <td>Yes (connected dense units)</td>
             <td>Very Low (sparse cells ignored)</td>
             <td>High for high dimensions; poor if dense units explode</td>
@@ -776,7 +837,7 @@ T5: {A, C, E}</pre>
         <tr>
             <td><strong>ProCLUS</strong></td>
             <td>Medoid Projected Subspace</td>
-            <td>\(O(n \cdot k \cdot l \cdot i)\)</td>
+            <td>O(n · k · l · i)</td>
             <td>No (hyper-ellipsoidal in subspace)</td>
             <td>Moderate (medoids more robust than means)</td>
             <td>Moderate to high</td>
@@ -784,7 +845,7 @@ T5: {A, C, E}</pre>
         <tr>
             <td><strong>BFR Algorithm</strong></td>
             <td>Partitioning (Summary Sets)</td>
-            <td>\(O(n \cdot k \cdot d)\)</td>
+            <td>O(n · k · d)</td>
             <td>No (assumes Gaussian clusters)</td>
             <td>Low (outliers relegated to Retained Set)</td>
             <td>Extremely High (disk-resident data)</td>
@@ -792,7 +853,7 @@ T5: {A, C, E}</pre>
         <tr>
             <td><strong>CURE</strong></td>
             <td>Representative Points + Shrinkage</td>
-            <td>\(O(n^2 \log n)\) (sample: \(O(n))\)</td>
+            <td>O(n<sup>2</sup> log n) (sample: O(n))</td>
             <td><strong>Yes</strong> (crescents, rings, complex curves)</td>
             <td><strong>Very Low</strong> (shrinkage neutralizes outliers)</td>
             <td>High via random sampling and KD-trees</td>
@@ -800,7 +861,7 @@ T5: {A, C, E}</pre>
         <tr>
             <td><strong>CluStream</strong></td>
             <td>Two-phase Streaming (Micro/Macro)</td>
-            <td>Online: \(O(1)\); Offline: \(O(q \cdot k)\)</td>
+            <td>Online: O(1); Offline: O(q · k)</td>
             <td>Macro level determines shape</td>
             <td>Low (outliers isolated into inactive micro-clusters)</td>
             <td><strong>Infinite stream scalability</strong></td>

@@ -25,16 +25,19 @@
 
 <main id="top">
 <header class="page-header chapter-intro">
-    <p class="chapter-kicker">ST-1 Question Bank · Units I &amp; II</p>
-    <h1>Long Answer Questions (7 Marks)</h1>
-    <p class="chapter-summary">Explore 33 comprehensive 7-mark model answers with step-by-step mathematical derivations, comparison tables, architectures, and SVG diagrams. Choose a unit, then jump to a question from its index.</p>
+    <p class="chapter-kicker">AKTU Finals Question Bank · All 5 Units (CO1–CO5)</p>
+    <h1>Long Answer Questions &amp; Numericals (7/10 Marks · 64 Answers)</h1>
+    <p class="chapter-summary">Complete Section B &amp; C model answers across <strong>Units I–V</strong>, covering AKTU Jan 2023, 2023–24, Jan 2025, and Jan 2026 papers. Includes step-by-step solved numericals (<strong>PCA, AMS F₂, DGIM, Apriori, K-Means</strong>) and concise intuitive summaries.</p>
     <nav class="chapter-map" aria-label="Jump to a unit">
         <ul>
-            <li><a href="#unit1-questions">Unit I · Analytics foundations (15 Questions)</a></li>
-            <li><a href="#unit2-questions">Unit II · Analytic methods (19 Questions)</a></li>
+            <li><a href="#unit1-questions">Unit I · Foundations (19 Qs)</a></li>
+            <li><a href="#unit2-questions">Unit II · Analysis Methods (22 Qs)</a></li>
+            <li><a href="#unit3-questions">Unit III · Data Streams (8 Qs)</a></li>
+            <li><a href="#unit4-questions">Unit IV · Itemsets &amp; Clustering (8 Qs)</a></li>
+            <li><a href="#unit5-questions">Unit V · Visualization (7 Qs)</a></li>
         </ul>
     </nav>
-    <p class="chapter-links">Need a quick 2-mark definition? <a href="short-answers.html">Browse the short answers (17 Questions)</a>. Q5 (lifecycle) is on this page.</p>
+    <p class="chapter-links">Need quick 2-mark definitions? <a href="short-answers.html">Short Answers (44 Qs) →</a> · <a href="pyq.html">AKTU Past Papers →</a></p>
 </header>
 
 <!-- =================== UNIT I =================== -->
@@ -58,6 +61,10 @@
         <li><a href="#q42">Q42 · Real-world industry applications</a></li>
         <li><a href="#q43">Q43 · Multi-source sales pipeline</a></li>
         <li><a href="#q44">Q44 · Discovery &amp; operationalization</a></li>
+        <li><a href="#q78">Q78 · HDFS architecture &amp; commands (2023)</a></li>
+        <li><a href="#q79">Q79 · MapReduce vs Apache Pig (2023)</a></li>
+        <li><a href="#q80">Q80 · IoT &amp; real-time analytics evolution (2025)</a></li>
+        <li><a href="#q81">Q81 · Analytic lifecycle &amp; stakeholder roles (2025)</a></li>
     </ul>
 </nav>
 
@@ -742,6 +749,103 @@
             </li>
             <li><strong>Automated CI/CD Retraining Loops:</strong> Establishes automated data pipelines that ingest fresh production logs, test validation benchmarks against the champion model, and automatically deploy updated challenger models without downtime.</li>
         </ul>
+    </div>
+</div>
+
+
+<!-- ===== Q78 ===== -->
+<div class="qa-block" id="q78">
+    <div class="question-label">Q78 — Unit I <span class="pyq-badge">AKTU 2023 Q7a</span></div>
+    <div class="question-text">Define HDFS. Discuss the HDFS architecture and HDFS commands in brief.</div>
+    <div class="answer-body">
+        <div class="plain-box"><div class="plain-box-title">Intuition</div><p>HDFS is a giant distributed hard drive made of many cheap computers. One <strong>NameNode</strong> keeps the map of where files live, while hundreds of <strong>DataNodes</strong> store 3 backup copies of every 128 MB file chunk so nothing is ever lost if a machine crashes.</p></div>
+        <h3>Definition</h3>
+        <p><strong>Hadoop Distributed File System (HDFS)</strong> is the primary distributed, fault-tolerant storage layer of Apache Hadoop. Designed on a <em>Write-Once, Read-Many</em> model, HDFS splits massive files (GBs to PBs) into fixed-size blocks (default <strong>128 MB</strong>) and replicates them across clusters of commodity hardware.</p>
+        <h3>Master–Slave Architecture</h3>
+        <ul>
+            <li><strong>NameNode (Master):</strong> Stores filesystem metadata in RAM (directory tree, file-to-block mapping, block locations) using <code>FsImage</code> and <code>EditLog</code>. Does <em>not</em> store actual file bytes.</li>
+            <li><strong>DataNodes (Slaves):</strong> Store and retrieve actual 128 MB data blocks on local disks; send periodic <strong>Heartbeats</strong> (every 3 sec) and <strong>Block Reports</strong> to the NameNode.</li>
+            <li><strong>Secondary NameNode:</strong> Periodically merges <code>FsImage</code> and <code>EditLog</code> to prevent NameNode startup delays (checkpointing).</li>
+            <li><strong>Rack Awareness &amp; Replication (Default RF = 3):</strong> Replica 1 on local rack, Replica 2 on a different rack, Replica 3 on another node in that second rack — protecting against both node and rack failures.</li>
+        </ul>
+        <h3>Essential HDFS Shell Commands</h3>
+        <table>
+            <thead><tr><th>Command</th><th>Purpose</th></tr></thead>
+            <tbody>
+                <tr><td><code>hdfs dfs -mkdir /data</code></td><td>Create a new directory in HDFS</td></tr>
+                <tr><td><code>hdfs dfs -ls /data</code></td><td>List files and directories with permissions &amp; sizes</td></tr>
+                <tr><td><code>hdfs dfs -put sales.csv /data/</code></td><td>Upload a file from local filesystem to HDFS</td></tr>
+                <tr><td><code>hdfs dfs -get /data/sales.csv ./</code></td><td>Download a file from HDFS to local disk</td></tr>
+                <tr><td><code>hdfs dfs -cat /data/sales.csv</code></td><td>Display contents of an HDFS file on stdout</td></tr>
+                <tr><td><code>hdfs dfs -cp /a /b</code> / <code>-mv /a /b</code></td><td>Copy or move files inside HDFS</td></tr>
+                <tr><td><code>hdfs dfs -rm -r /data/old</code></td><td>Recursively delete files or directories</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- ===== Q79 ===== -->
+<div class="qa-block" id="q79">
+    <div class="question-label">Q79 — Unit I <span class="pyq-badge">AKTU 2023 Q7b</span></div>
+    <div class="question-text">Differentiate between MapReduce and Apache Pig.</div>
+    <div class="answer-body">
+        <div class="plain-box"><div class="plain-box-title">Intuition</div><p>Writing raw <strong>MapReduce</strong> is like building furniture by hand with Java code (200 lines); <strong>Apache Pig</strong> is a power-tool scripting language (10 lines of Pig Latin) that automatically turns your script into MapReduce jobs behind the scenes.</p></div>
+        <table>
+            <thead><tr><th>Criterion</th><th>Hadoop MapReduce</th><th>Apache Pig (Pig Latin)</th></tr></thead>
+            <tbody>
+                <tr><td><strong>Abstraction Level</strong></td><td>Low-level procedural programming model (Java/Python)</td><td>High-level data-flow scripting platform built on top of Hadoop</td></tr>
+                <tr><td><strong>Development Effort</strong></td><td>Verbose (~150–200 lines of Java for joins &amp; aggregations)</td><td>Concise (~10 lines of Pig Latin; up to 10× faster coding)</td></tr>
+                <tr><td><strong>Compilation</strong></td><td>Compiled directly to bytecode and executed by YARN</td><td>Pig Engine automatically compiles scripts into a DAG of MapReduce/Tez jobs</td></tr>
+                <tr><td><strong>Built-in Operators</strong></td><td>Only raw <code>Map()</code> and <code>Reduce()</code>; joins coded manually</td><td>Rich relational operators: <code>LOAD</code>, <code>FILTER</code>, <code>JOIN</code>, <code>GROUP</code>, <code>FOREACH</code>, <code>STORE</code></td></tr>
+                <tr><td><strong>Schema Flexibility</strong></td><td>Explicit key-value parsing required in code</td><td>Supports schema-on-read, nested bags/tuples, semi-structured &amp; unstructured logs</td></tr>
+                <tr><td><strong>Optimization</strong></td><td>Manual developer optimization</td><td>Automatic query optimizer pushes filters early and merges passes</td></tr>
+                <tr><td><strong>Ideal Use Case</strong></td><td>Custom distributed algorithms needing fine-grained control</td><td>ETL pipelines, log cleaning, rapid ad-hoc data transformations</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- ===== Q80 ===== -->
+<div class="qa-block" id="q80">
+    <div class="question-label">Q80 — Unit I <span class="pyq-badge">AKTU 2025 Q3a</span></div>
+    <div class="question-text">How has the need for data analytics evolved with the advent of IoT and real-time systems? Provide relevant examples.</div>
+    <div class="answer-body">
+        <div class="plain-box"><div class="plain-box-title">Intuition</div><p>Earlier, companies checked sales spreadsheets once a month (<strong>batch</strong>). Today, smartwatches, connected cars, and factory sensors stream millions of signals every second — so analytics had to evolve into <strong>instant real-time &amp; edge decision-making</strong>.</p></div>
+        <h3>Shift from Retrospective Batch to Real-Time IoT Analytics</h3>
+        <ol>
+            <li><strong>Batch to Streaming Ingestion:</strong> Traditional EDWs ran overnight ETL jobs. IoT devices emit continuous high-velocity telemetry requiring event-streaming brokers (Apache Kafka) and stream processors (Spark Streaming, Flink).</li>
+            <li><strong>Cloud-Only to Edge Analytics:</strong> Transmitting petabytes of raw sensor video/vibration to the cloud is slow and costly. Analytics now runs directly on edge gateways for sub-10ms responses.</li>
+            <li><strong>Descriptive to Predictive &amp; Prescriptive Automation:</strong> Instead of humans reading reports after a machine fails, real-time analytics predicts failure hours ahead and automatically schedules maintenance or shuts down faulty hardware.</li>
+        </ol>
+        <h3>Real-World Examples</h3>
+        <ul>
+            <li><strong>Industrial Predictive Maintenance (GE / Siemens):</strong> Jet-engine and turbine vibration/temperature sensors stream telemetry to detect bearing anomalies before catastrophic failure, cutting unplanned downtime by 30–50%.</li>
+            <li><strong>Smart Healthcare (Wearable ICU Monitors):</strong> ECG and SpO₂ IoT patches analyze patient vitals in real time, alerting doctors minutes before cardiac arrhythmia or sepsis onset.</li>
+            <li><strong>Connected Vehicles &amp; Smart Traffic:</strong> GPS and LiDAR feeds optimize live traffic signals, reroute delivery fleets dynamically, and enable collision-avoidance braking in milliseconds.</li>
+        </ul>
+    </div>
+</div>
+
+<!-- ===== Q81 ===== -->
+<div class="qa-block" id="q81">
+    <div class="question-label">Q81 — Unit I <span class="pyq-badge">AKTU 2025 Q3b</span></div>
+    <div class="question-text">Define the term 'analytic lifecycle.' How do the roles of stakeholders vary across its different phases?</div>
+    <div class="answer-body">
+        <div class="plain-box"><div class="plain-box-title">Intuition</div><p>The <strong>Analytic Lifecycle</strong> is the 6-step recipe for running a data project without failing. Different team members take the steering wheel at different stages — Sponsors &amp; Business Users lead Phase 1 &amp; 5, Data Engineers lead Phase 2 &amp; 6, and Data Scientists lead Phase 3 &amp; 4.</p></div>
+        <h3>Definition</h3>
+        <p>The <strong>Data Analytics Lifecycle</strong> is an iterative, six-phase engineering methodology (Discovery, Data Preparation, Model Planning, Model Building, Communicating Results, Operationalization) that aligns technical modeling with measurable business outcomes and governance.</p>
+        <h3>Stakeholder Roles Across All Six Phases</h3>
+        <table>
+            <thead><tr><th>Lifecycle Phase</th><th>Primary Lead Roles</th><th>Key Responsibilities</th></tr></thead>
+            <tbody>
+                <tr><td><strong>1. Discovery</strong></td><td>Project Sponsor, Business User, Project Manager</td><td>Define business goal, secure budget, frame analytical hypotheses, assess data availability</td></tr>
+                <tr><td><strong>2. Data Preparation</strong></td><td>Data Engineer, DBA, BI Analyst</td><td>Provision analytics sandbox, run ETL pipelines, clean/impute data, perform initial EDA</td></tr>
+                <tr><td><strong>3. Model Planning</strong></td><td>Data Scientist, BI Analyst</td><td>Select candidate algorithms, engineer features, define validation metrics (AUC/RMSE)</td></tr>
+                <tr><td><strong>4. Model Building</strong></td><td>Data Scientist, Data Engineer</td><td>Train &amp; tune models, run cross-validation, evaluate generalization on holdout test set</td></tr>
+                <tr><td><strong>5. Communicating Results</strong></td><td>Data Scientist, BI Analyst, Project Sponsor</td><td>Translate statistical findings into business ROI, dashboards, and go/no-go decision</td></tr>
+                <tr><td><strong>6. Operationalization</strong></td><td>Data Engineer, DBA, Business User</td><td>Deploy model to production API/pipeline, monitor drift, train end users, schedule retraining</td></tr>
+            </tbody>
+        </table>
     </div>
 </div>
 
@@ -1964,10 +2068,751 @@ IF age &gt;= 60 AND debt_ratio &gt; 0.5 THEN credit_risk = HIGH (accuracy: 91%, 
     </div>
 </div>
 
+
+<!-- ===== Q82 (PCA NUMERICAL) ===== -->
+<div class="qa-block" id="q82">
+    <div class="question-label">Q82 — Unit II <span class="pyq-badge">AKTU 2023 Q4a</span> <span class="pyq-badge pyq-badge-num">Solved Numerical</span></div>
+    <div class="question-text">Describe PCA algorithm. Compute the principal component using PCA algorithm on given data: Class 1: X = 2, 3, 4; Y = 1, 5, 3 and Class 2: X = 5, 6, 7; Y = 6, 7, 8.</div>
+    <div class="answer-body">
+        <div class="plain-box"><div class="plain-box-title">Intuition</div><p>PCA finds the single best tilted axis through our 6 points so we can squash 2D (X, Y) down to 1D while keeping <strong>95.6% of all information</strong>. Notice how the final 1D scores cleanly separate Class 1 (all negative) from Class 2 (all positive)!</p></div>
+
+        <h3>PCA Algorithm Steps</h3>
+        <ol>
+            <li>Combine observations into data matrix and compute the mean vector (X̄, Ȳ).</li>
+            <li>Mean-center the data: x′ = X − X̄, y′ = Y − Ȳ.</li>
+            <li>Compute the 2×2 sample covariance matrix Σ = [Cov(X,X), Cov(X,Y); Cov(X,Y), Cov(Y,Y)].</li>
+            <li>Find eigenvalues λ₁, λ₂ by solving det(Σ − λI) = 0 and select the largest λ₁.</li>
+            <li>Find the unit eigenvector u₁ corresponding to λ₁ and project centered points: z = x′u₁<sub>x</sub> + y′u₁<sub>y</sub>.</li>
+        </ol>
+
+        <h3>Step-by-Step Numerical Solution (N = 6 Pooled Points)</h3>
+        <p><strong>Step 1 — Compute Means:</strong></p>
+        <div class="formula-block">X̄ = (2 + 3 + 4 + 5 + 6 + 7) / 6 = 27 / 6 = <strong>4.5</strong> &nbsp;&nbsp;|&nbsp;&nbsp; Ȳ = (1 + 5 + 3 + 6 + 7 + 8) / 6 = 30 / 6 = <strong>5.0</strong></div>
+
+        <p><strong>Step 2 — Mean-Centered Data Table:</strong></p>
+        <table>
+            <thead><tr><th>Point</th><th>Class</th><th>X</th><th>Y</th><th>x′ = X − 4.5</th><th>y′ = Y − 5.0</th><th>x′²</th><th>y′²</th><th>x′y′</th></tr></thead>
+            <tbody>
+                <tr><td>P1</td><td>C1</td><td>2</td><td>1</td><td>−2.5</td><td>−4.0</td><td>6.25</td><td>16.00</td><td>10.00</td></tr>
+                <tr><td>P2</td><td>C1</td><td>3</td><td>5</td><td>−1.5</td><td>0.0</td><td>2.25</td><td>0.00</td><td>0.00</td></tr>
+                <tr><td>P3</td><td>C1</td><td>4</td><td>3</td><td>−0.5</td><td>−2.0</td><td>0.25</td><td>4.00</td><td>1.00</td></tr>
+                <tr><td>P4</td><td>C2</td><td>5</td><td>6</td><td>+0.5</td><td>+1.0</td><td>0.25</td><td>1.00</td><td>0.50</td></tr>
+                <tr><td>P5</td><td>C2</td><td>6</td><td>7</td><td>+1.5</td><td>+2.0</td><td>2.25</td><td>4.00</td><td>3.00</td></tr>
+                <tr><td>P6</td><td>C2</td><td>7</td><td>8</td><td>+2.5</td><td>+3.0</td><td>6.25</td><td>9.00</td><td>7.50</td></tr>
+                <tr><td colspan="6"><strong>Totals (Σ)</strong></td><td><strong>17.50</strong></td><td><strong>34.00</strong></td><td><strong>22.00</strong></td></tr>
+            </tbody>
+        </table>
+
+        <p><strong>Step 3 — Sample Covariance Matrix (dividing by N − 1 = 5):</strong></p>
+        <div class="formula-block">Cov(X,X) = 17.5 / 5 = <strong>3.5</strong> &nbsp;|&nbsp; Cov(Y,Y) = 34.0 / 5 = <strong>6.8</strong> &nbsp;|&nbsp; Cov(X,Y) = 22.0 / 5 = <strong>4.4</strong></div>
+        <div class="formula-block">Σ = [ [ 3.5, 4.4 ], [ 4.4, 6.8 ] ]</div>
+
+        <p><strong>Step 4 — Eigenvalues from Characteristic Equation det(Σ − λI) = 0:</strong></p>
+        <div class="formula-block">(3.5 − λ)(6.8 − λ) − (4.4)² = 0 &nbsp;⇒&nbsp; λ² − 10.3λ + (23.8 − 19.36) = 0 &nbsp;⇒&nbsp; λ² − 10.3λ + 4.44 = 0</div>
+        <div class="formula-block">λ = [10.3 ± √(106.09 − 17.76)] / 2 = [10.3 ± √88.33] / 2 = [10.3 ± 9.398] / 2</div>
+        <div class="formula-block"><strong>λ₁ = 9.849</strong> (captures 9.849 / 10.3 = <strong>95.6%</strong> variance) &nbsp;&nbsp;|&nbsp;&nbsp; <strong>λ₂ = 0.451</strong> (4.4% variance)</div>
+
+        <p><strong>Step 5 — Principal Eigenvector for λ₁ = 9.849:</strong></p>
+        <p>From <code>(3.5 − 9.849)v₁ + 4.4v₂ = 0 ⇒ −6.349v₁ + 4.4v₂ = 0 ⇒ v₂ = 1.443v₁</code>. Setting v₁ = 1 gives v = [1, 1.443]. Normalizing by √(1² + 1.443²) = 1.7556:</p>
+        <div class="formula-block">First Principal Component Unit Eigenvector: <strong>u₁ = [ 0.570, 0.822 ]ᵀ</strong></div>
+
+        <p><strong>Step 6 — 1D Principal Component Projections (z = 0.570 x′ + 0.822 y′):</strong></p>
+        <ul>
+            <li><strong>Class 1:</strong> P1 = <strong>−4.71</strong>, P2 = <strong>−0.85</strong>, P3 = <strong>−1.93</strong> (all negative!)</li>
+            <li><strong>Class 2:</strong> P4 = <strong>+1.11</strong>, P5 = <strong>+2.50</strong>, P6 = <strong>+3.89</strong> (all positive!)</li>
+        </ul>
+    </div>
+</div>
+
+<!-- ===== Q83 ===== -->
+<div class="qa-block" id="q83">
+    <div class="question-label">Q83 — Unit II <span class="pyq-badge">AKTU 2023 Q2b</span></div>
+    <div class="question-text">Describe the grid-based fuzzy model in detail.</div>
+    <div class="answer-body">
+        <div class="plain-box"><div class="plain-box-title">Intuition</div><p>Divide each input (like Temperature and Humidity) into simple buckets (Low, Medium, High) to form a neat <strong>chessboard grid</strong>. Every square on that chessboard becomes one fuzzy IF-THEN rule!</p></div>
+        <h3>Concept &amp; Grid Partitioning</h3>
+        <p>A <strong>Grid-Based Fuzzy Model</strong> partitions every input variable's domain independently into <em>m</em> overlapping fuzzy linguistic sets (e.g., <em>Low, Medium, High</em> using triangular or Gaussian membership functions). Taking the Cartesian product across <em>d</em> inputs divides the input space into a regular multidimensional grid of <strong>m<sup>d</sup> fuzzy cells</strong>, where each cell represents one fuzzy rule:</p>
+        <div class="formula-block">Rule R<sub>ij</sub>: IF x₁ is A<sub>1i</sub> AND x₂ is A<sub>2j</sub> THEN y = f<sub>ij</sub>(x₁, x₂)</div>
+        <h3>Construction Steps (Wang-Mendel / Grid ANFIS Approach)</h3>
+        <ol>
+            <li><strong>Domain Partitioning:</strong> Divide each input variable x<sub>k</sub> into <em>m<sub>k</sub></em> overlapping fuzzy sets covering [min, max].</li>
+            <li><strong>Rule Generation from Data:</strong> For each training pair (x₁, x₂ → y), find the fuzzy set with maximum membership degree for each input and create the corresponding cell rule.</li>
+            <li><strong>Conflict Resolution:</strong> When multiple data points land in the same grid cell with different outputs, assign a rule degree <code>D(R) = μ(x₁)·μ(x₂)·μ(y)</code> and retain the highest-degree rule (or average consequents in Sugeno/ANFIS).</li>
+            <li><strong>Inference &amp; Defuzzification:</strong> Evaluate firing strengths for new inputs and compute crisp output via weighted average (TSK) or Centroid (Mamdani).</li>
+        </ol>
+        <h3>Advantages vs. Limitations</h3>
+        <ul>
+            <li><strong>Advantages:</strong> Complete domain coverage, transparent linguistic interpretability, fast single-pass rule extraction from numerical data.</li>
+            <li><strong>Limitation (Curse of Dimensionality / Rule Explosion):</strong> Total rules grow exponentially as <strong>m<sup>d</sup></strong> (e.g., 6 inputs × 5 fuzzy sets = 15,625 rules), many of which have empty data cells. For high-dimensional data, clustering-based fuzzy models (Fuzzy C-Means / Subtractive Clustering) are preferred.</li>
+        </ul>
+    </div>
+</div>
+
+<!-- ===== Q84 ===== -->
+<div class="qa-block" id="q84">
+    <div class="question-label">Q84 — Unit II <span class="pyq-badge">AKTU 2025 Q4a</span></div>
+    <div class="question-text">Critically analyze the challenges of multivariate analysis in high-dimensional datasets. How can these challenges be addressed?</div>
+    <div class="answer-body">
+        <div class="plain-box"><div class="plain-box-title">Intuition</div><p>When a table has 500 columns (like DNA genes or text words), data points become super lonely in giant empty space (<strong>Curse of Dimensionality</strong>), distances stop making sense, and models memorize noise. Fix it using <strong>PCA</strong>, <strong>Lasso/Ridge</strong>, and <strong>Feature Selection</strong>.</p></div>
+        <h3>Five Core Challenges in High-Dimensional Data (p ≫ n)</h3>
+        <ol>
+            <li><strong>Curse of Dimensionality &amp; Data Sparsity:</strong> Volume grows exponentially with dimension <em>p</em>, making available samples extremely sparse and unreliable for density estimation.</li>
+            <li><strong>Distance Concentration:</strong> As <em>p → ∞</em>, Euclidean distances between the nearest and farthest neighbors converge to the same value, breaking KNN, K-Means, and distance-based outlier detection.</li>
+            <li><strong>Severe Multicollinearity &amp; Singular Covariance:</strong> When <em>p &gt; n</em>, the matrix X<sup>T</sup>X is rank-deficient (non-invertible), causing OLS regression and standard MANOVA to break down.</li>
+            <li><strong>Overfitting &amp; Spurious Correlations:</strong> With hundreds of variables, random noise produces false high correlations by sheer chance, inflating training accuracy while hurting test generalization.</li>
+            <li><strong>Computational &amp; Visualization Bottlenecks:</strong> Covariance matrix inversion scales as O(p³), and humans cannot directly visualize spaces beyond 3D.</li>
+        </ol>
+        <h3>Proven Mitigation Strategies</h3>
+        <ul>
+            <li><strong>Dimensionality Reduction:</strong> Apply <strong>PCA</strong>, Factor Analysis, t-SNE, or Autoencoders to project correlated features onto compact orthogonal subspaces.</li>
+            <li><strong>Regularization:</strong> Use <strong>Lasso (L1)</strong> to shrink irrelevant feature weights to exact zero (embedded feature selection) and <strong>Ridge (L2)</strong> to stabilize singular X<sup>T</sup>X inversions.</li>
+            <li><strong>Feature Selection:</strong> Filter methods (Mutual Information, Chi-Square), Wrapper methods (RFE, Genetic Algorithms), or tree-based feature importance.</li>
+            <li><strong>Subspace &amp; Cosine Metrics:</strong> Replace Euclidean distance with Cosine similarity (for text) or use subspace clustering algorithms (<strong>CLIQUE, ProCLUS</strong>).</li>
+        </ul>
+    </div>
+</div>
+
+<!-- ===== Q85 ===== -->
+<div class="qa-block" id="q85">
+    <div class="question-label">Q85 — Unit II <span class="pyq-badge">AKTU 2026 Q2b &amp; Q4b</span></div>
+    <div class="question-text">Compare regression modeling and Bayesian modeling. Also discuss the limitations of regression modeling.</div>
+    <div class="answer-body">
+        <div class="plain-box"><div class="plain-box-title">Intuition</div><p><strong>Regression</strong> gives you one crisp predicted number ("House = ₹72 Lakhs") using a best-fit equation; <strong>Bayesian Modeling</strong> gives you a full probability belief ("70% chance of ₹70–75L") that smartly updates as new clues arrive.</p></div>
+        <h3>Comparison: Regression Modeling vs. Bayesian Modeling</h3>
+        <table>
+            <thead><tr><th>Dimension</th><th>Regression Modeling (Frequentist / OLS)</th><th>Bayesian Modeling (Bayes' Rule / Networks)</th></tr></thead>
+            <tbody>
+                <tr><td><strong>Core Philosophy</strong></td><td>Finds fixed point-estimate parameters (β̂) minimizing squared error</td><td>Treats parameters θ as random variables with probability distributions</td></tr>
+                <tr><td><strong>Prior Knowledge</strong></td><td>Does not natively incorporate expert prior beliefs</td><td>Explicitly combines Prior P(θ) with Likelihood P(D|θ) → Posterior P(θ|D)</td></tr>
+                <tr><td><strong>Output Type</strong></td><td>Single point prediction (e.g., Ŷ = 72.4) + confidence interval</td><td>Full posterior probability distribution quantifying uncertainty</td></tr>
+                <tr><td><strong>Small / Noisy Data</strong></td><td>Prone to high variance and overfitting when samples are small</td><td>Regularized naturally by informative priors; robust on small datasets</td></tr>
+                <tr><td><strong>Missing Data &amp; Causality</strong></td><td>Struggles with missing inputs; captures correlation only</td><td>Bayesian Networks handle missing evidence cleanly &amp; model causal DAGs</td></tr>
+                <tr><td><strong>Typical Applications</strong></td><td>Price prediction, sales forecasting, trend quantification</td><td>Medical diagnosis, spam filtering, fault diagnosis, A/B risk modeling</td></tr>
+            </tbody>
+        </table>
+        <h3>Key Limitations of Regression Modeling (AKTU 2026 Q2b)</h3>
+        <ol>
+            <li><strong>Linearity Assumption:</strong> Linear regression fails to capture curved or complex nonlinear interactions unless transformed manually.</li>
+            <li><strong>Sensitivity to Outliers:</strong> Because OLS minimizes <em>squared</em> errors, a single extreme outlier pulls the entire regression line off course.</li>
+            <li><strong>Multicollinearity Distortion:</strong> Correlated predictors produce unstable, wildly swinging β coefficients.</li>
+            <li><strong>Correlation ≠ Causation &amp; Extrapolation Risk:</strong> Predictions outside the observed input range often fail dramatically.</li>
+        </ol>
+    </div>
+</div>
+
+</section>
+
+<!-- =================== UNIT III =================== -->
+<section id="unit3-questions" aria-labelledby="unit3-heading">
+<h2 id="unit3-heading">Unit III — Long Answers (Mining Data Streams)</h2>
+<p class="chapter-links">Review the theory in <a href="unit3.html">Unit III: Mining Data Streams</a>.</p>
+<nav class="question-index" aria-label="Unit III long answer index">
+    <ul>
+        <li><a href="#q86">Q86 · Stream data model &amp; DSMS architecture (2023/2026)</a></li>
+        <li><a href="#q87">Q87 · Sampling &amp; filtering in data streams (2026)</a></li>
+        <li><a href="#q88">Q88 · [NUMERICAL] AMS algorithm for F₂ (2023)</a></li>
+        <li><a href="#q89">Q89 · Counting oneness in a window: DGIM (2023)</a></li>
+        <li><a href="#q90">Q90 · Decaying windows in stream analytics (2025)</a></li>
+        <li><a href="#q91">Q91 · Real-Time Analytics Platforms (RTAP) + case study (2025)</a></li>
+        <li><a href="#q92">Q92 · Real-time stock market prediction system (2025)</a></li>
+        <li><a href="#q93">Q93 · Challenges in mining high-speed data streams (2026)</a></li>
+    </ul>
+</nav>
+
+<!-- ===== Q86 ===== -->
+<div class="qa-block" id="q86">
+    <div class="question-label">Q86 — Unit III <span class="pyq-badge">AKTU 2023 Q5a</span> <span class="pyq-badge">AKTU 2026 Q2c</span></div>
+    <div class="question-text">Describe the stream data model and architecture of a Data Stream Management System (DSMS) with a neat diagram.</div>
+    <div class="answer-body">
+        <div class="plain-box"><div class="plain-box-title">Intuition</div><p>A <strong>DSMS</strong> is like an air-traffic control tower for fast live data: streams flow straight into a <strong>Stream Processor</strong> backed by tiny ultra-fast <strong>Working Memory (RAM)</strong> for live windows, while a huge <strong>Archival Store (Disk)</strong> logs history in the background.</p></div>
+        <h3>Stream Data Model</h3>
+        <p>Unlike a DBMS that operates on static, bounded tables, a stream data model represents data as one or more continuous, unbounded sequences of timestamped tuples <code>S = {(e₁, t₁), (e₂, t₂), …}</code>. Elements arrive at unpredictable high rates, cannot be rewound, and are queried using <strong>standing (continuous) queries</strong> alongside occasional <strong>ad-hoc queries</strong>.</p>
+        <h3>DSMS Architecture Diagram</h3>
+        <div class="diagram-wrap">
+            <svg width="680" height="250" viewBox="0 0 680 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="DSMS Architecture Diagram">
+                <rect x="10" y="30" width="140" height="44" rx="5" fill="#f6ebe9" stroke="#7b1f2e" stroke-width="1.5"/>
+                <text x="80" y="56" text-anchor="middle" font-family="system-ui" font-size="12" font-weight="700" fill="#222">Input Streams</text>
+                <rect x="10" y="95" width="140" height="44" rx="5" fill="#f6ebe9" stroke="#7b1f2e" stroke-width="1.5"/>
+                <text x="80" y="121" text-anchor="middle" font-family="system-ui" font-size="12" font-weight="700" fill="#222">Ad-Hoc Queries</text>
+                <rect x="210" y="45" width="210" height="100" rx="8" fill="#fffefa" stroke="#222" stroke-width="2"/>
+                <text x="315" y="88" text-anchor="middle" font-family="system-ui" font-size="14" font-weight="700" fill="#7b1f2e">Stream Processor</text>
+                <text x="315" y="110" text-anchor="middle" font-family="system-ui" font-size="11" fill="#555">(Standing Queries &amp; Windows)</text>
+                <rect x="490" y="65" width="175" height="60" rx="6" fill="#edf7f5" stroke="#175c52" stroke-width="1.5"/>
+                <text x="577" y="92" text-anchor="middle" font-family="system-ui" font-size="12" font-weight="700" fill="#175c52">Output Streams</text>
+                <text x="577" y="110" text-anchor="middle" font-family="system-ui" font-size="10.5" fill="#444">(Alerts / Live Dashboards)</text>
+                <rect x="150" y="185" width="165" height="50" rx="5" fill="#fdf4e3" stroke="#8a5600" stroke-width="1.5"/>
+                <text x="232" y="207" text-anchor="middle" font-family="system-ui" font-size="12" font-weight="700" fill="#8a5600">Working Storage</text>
+                <text x="232" y="224" text-anchor="middle" font-family="system-ui" font-size="10" fill="#555">(Limited RAM / Synopses)</text>
+                <rect x="345" y="185" width="185" height="50" rx="5" fill="#f0ece3" stroke="#5d6359" stroke-width="1.5"/>
+                <text x="437" y="207" text-anchor="middle" font-family="system-ui" font-size="12" font-weight="700" fill="#222">Archival Storage</text>
+                <text x="437" y="224" text-anchor="middle" font-family="system-ui" font-size="10" fill="#555">(Large Disk / Historical Logs)</text>
+                <line x1="150" y1="52" x2="208" y2="75" stroke="#7b1f2e" stroke-width="1.8"/>
+                <line x1="150" y1="117" x2="208" y2="110" stroke="#7b1f2e" stroke-width="1.8"/>
+                <line x1="420" y1="95" x2="488" y2="95" stroke="#175c52" stroke-width="2"/>
+                <line x1="260" y1="145" x2="240" y2="184" stroke="#8a5600" stroke-width="1.8"/>
+                <line x1="365" y1="145" x2="410" y2="184" stroke="#5d6359" stroke-width="1.8"/>
+            </svg>
+            <figcaption>Figure: Data Stream Management System (DSMS) Architecture separating fast Working Storage from Archival Storage.</figcaption>
+        </div>
+        <h3>Core Components</h3>
+        <ul>
+            <li><strong>Input Stream Buffer:</strong> Absorbs bursty arrival rates and handles load shedding if inflow exceeds CPU capacity.</li>
+            <li><strong>Stream Processor:</strong> Executes continuous standing queries (e.g., rolling 5-minute fraud average) and ad-hoc queries in a single pass.</li>
+            <li><strong>Working Storage (Main Memory / RAM):</strong> Fast, bounded storage holding active sliding windows and sublinear synopsis structures (Bloom filters, DGIM buckets, reservoirs).</li>
+            <li><strong>Archival Storage (Disk / Data Lake):</strong> Massive, slower storage for long-term compliance and offline batch retraining; not accessed during real-time sub-millisecond query evaluation.</li>
+        </ul>
+    </div>
+</div>
+
+<!-- ===== Q87 ===== -->
+<div class="qa-block" id="q87">
+    <div class="question-label">Q87 — Unit III <span class="pyq-badge">AKTU 2026 Q5a</span></div>
+    <div class="question-text">Explain sampling and filtering techniques in data streams.</div>
+    <div class="answer-body">
+        <div class="plain-box"><div class="plain-box-title">Intuition</div><p><strong>Sampling (Reservoir Sampling)</strong> keeps a fair, tiny random slice of an endless stream in RAM. <strong>Filtering (Bloom Filter)</strong> acts like a lightning-fast bouncer that blocks unwanted items using a compact bit array and <em>k</em> hash functions.</p></div>
+        <h3>1. Sampling Data in a Stream: Reservoir Sampling (Vitter's Algorithm R)</h3>
+        <p>When stream length <em>N</em> is unknown and unbounded, we maintain a uniform random sample (reservoir) of fixed size <em>k</em>:</p>
+        <ol>
+            <li>Store the first <em>k</em> arriving elements directly into the reservoir array <code>R[1…k]</code>.</li>
+            <li>For each subsequent <em>n</em>-th arriving element (<code>n &gt; k</code>): generate a random integer <code>j ∈ [1, n]</code>.</li>
+            <li>If <code>j ≤ k</code>, replace <code>R[j]</code> with the new element; otherwise discard it.</li>
+        </ol>
+        <p><strong>Proof of Uniformity:</strong> Every element seen so far has exact probability <strong>k / n</strong> of residing in the reservoir, using only <strong>O(k)</strong> memory. <em>(Note: For key-based queries like "avg clicks per user," hash the user ID into buckets rather than sampling individual events randomly.)</em></p>
+        <h3>2. Filtering Streams: Bloom Filters</h3>
+        <p>A <strong>Bloom Filter</strong> tests whether an incoming stream item belongs to a large known set <em>S</em> (e.g., 1 billion malicious URLs) using an <em>m</em>-bit array (initialized to all 0s) and <em>k</em> independent hash functions h₁, …, h<sub>k</sub>:</p>
+        <ul>
+            <li><strong>Insertion:</strong> For each x ∈ S, set bits <code>B[h₁(x)] = B[h₂(x)] = … = B[hₖ(x)] = 1</code>.</li>
+            <li><strong>Stream Filtering Query:</strong> For an arriving item <em>y</em>, check all <em>k</em> bit positions. If <em>any</em> bit is 0 → <strong>definitely NOT in S</strong> (Zero False Negatives!). If <em>all</em> bits are 1 → <strong>probably in S</strong> (pass through, with small tunable false-positive probability <code>(1 − e<sup>−kn/m</sup>)<sup>k</sup></code>).</li>
+            <li><strong>Optimal Hash Count:</strong> <code>k = (m / n) · ln 2</code>.</li>
+        </ul>
+    </div>
+</div>
+
+<!-- ===== Q88 (AMS NUMERICAL) ===== -->
+<div class="qa-block" id="q88">
+    <div class="question-label">Q88 — Unit III <span class="pyq-badge">AKTU 2023 Q2c</span> <span class="pyq-badge pyq-badge-num">Solved Numerical</span></div>
+    <div class="question-text">Explain Alon-Matias-Szegedy (AMS) Algorithm for second moments on the given stream {a, b, c, b, d, a, c, d, a, b, d, c, a, a, b}.</div>
+    <div class="answer-body">
+        <div class="plain-box"><div class="plain-box-title">Intuition</div><p>The <strong>2nd Moment (F₂ / Surprise Number)</strong> measures how uneven a stream is (sum of squared counts). Instead of counting every item in huge RAM, <strong>AMS</strong> picks a few random positions, counts how many times that letter appears from that spot onward (<em>c</em>), plugs into <strong>n·(2c − 1)</strong>, and averages them!</p></div>
+        <h3>AMS Algorithm Formula</h3>
+        <p>For a stream of length <em>n</em> where item <em>i</em> appears m<sub>i</sub> times, the <em>k</em>-th frequency moment is <code>Fₖ = Σ mᵢ<sup>k</sup></code>. For the second moment (k = 2), pick random starting positions; for each variable <em>X</em> storing <code>(X.el, X.val)</code> where <code>X.val</code> counts occurrences of <code>X.el</code> from its chosen position to the end of the stream:</p>
+        <div class="formula-block">AMS Estimate for F₂: &nbsp; <strong>E(X) = n · (2 · X.val − 1)</strong></div>
+
+        <h3>Step-by-Step Worked Solution</h3>
+        <p>Given stream (length <strong>n = 15</strong>) indexed 1 to 15:</p>
+        <div class="formula-block">1:a, 2:b, 3:<strong>c</strong>, 4:b, 5:d, 6:a, 7:c, 8:<strong>d</strong>, 9:a, 10:b, 11:d, 12:c, 13:<strong>a</strong>, 14:a, 15:b</div>
+        <p><strong>1. Exact Second Moment (Ground Truth for Verification):</strong></p>
+        <ul>
+            <li>Frequencies: <code>m<sub>a</sub> = 5</code>, <code>m<sub>b</sub> = 4</code>, <code>m<sub>c</sub> = 3</code>, <code>m<sub>d</sub> = 3</code>.</li>
+            <li>Exact <strong>F₂ = 5² + 4² + 3² + 3² = 25 + 16 + 9 + 9 = 59</strong>.</li>
+        </ul>
+        <p><strong>2. AMS Estimation using 3 Random Variables (Positions 3, 8, and 13):</strong></p>
+        <table>
+            <thead><tr><th>Variable</th><th>Chosen Position</th><th>X.el</th><th>Occurrences from pos to 15 (X.val)</th><th>Estimate = 15 × (2·X.val − 1)</th></tr></thead>
+            <tbody>
+                <tr><td><strong>X₁</strong></td><td>Position 3</td><td><code>c</code></td><td>Positions 3, 7, 12 → <strong>3</strong></td><td>15 × (2×3 − 1) = 15 × 5 = <strong>75</strong></td></tr>
+                <tr><td><strong>X₂</strong></td><td>Position 8</td><td><code>d</code></td><td>Positions 8, 11 → <strong>2</strong></td><td>15 × (2×2 − 1) = 15 × 3 = <strong>45</strong></td></tr>
+                <tr><td><strong>X₃</strong></td><td>Position 13</td><td><code>a</code></td><td>Positions 13, 14 → <strong>2</strong></td><td>15 × (2×2 − 1) = 15 × 3 = <strong>45</strong></td></tr>
+            </tbody>
+        </table>
+        <div class="formula-block">Combined AMS Estimate = (75 + 45 + 45) / 3 = 165 / 3 = <strong>55</strong> &nbsp;&nbsp;(Very close to exact F₂ = 59!)</div>
+    </div>
+</div>
+
+<!-- ===== Q89 ===== -->
+<div class="qa-block" id="q89">
+    <div class="question-label">Q89 — Unit III <span class="pyq-badge">AKTU 2023 Q5b</span> <span class="pyq-badge pyq-badge-num">Worked Example</span></div>
+    <div class="question-text">Explain any one algorithm for counting oneness (1s) in a window (DGIM Algorithm).</div>
+    <div class="answer-body">
+        <div class="plain-box"><div class="plain-box-title">Intuition</div><p><strong>DGIM</strong> groups 1-bits into power-of-2 buckets (size 1, 2, 4, 8…) with <em>at most two buckets of each size</em>. Whenever a third bucket of the same size appears, merge the two oldest into one double-sized bucket. To answer a query, sum full buckets + <strong>half of the oldest bucket</strong>!</p></div>
+        <h3>Problem &amp; DGIM Bucket Rules</h3>
+        <p>Given a binary stream of 0s and 1s, we want to count how many 1s occurred in the last <em>k ≤ N</em> bits using only <strong>O(log²N)</strong> memory instead of O(N). DGIM partitions 1s into timestamped buckets obeying 6 rules:</p>
+        <ol>
+            <li>Every bucket's right end (most recent bit) is always a <code>1</code>; its <strong>timestamp</strong> is the arrival time of that rightmost 1 (stored modulo N in log₂N bits).</li>
+            <li>Every bucket's size (number of 1s inside) is a <strong>power of 2</strong>: 1, 2, 4, 8, 16…</li>
+            <li>Bucket sizes do not decrease as we move backward in time (leftward).</li>
+            <li>There are <strong>at least 1 and at most 2 buckets</strong> of each size (except possibly the largest).</li>
+            <li>When a new <code>1</code> arrives, create a size-1 bucket with current timestamp; if that creates <strong>three</strong> buckets of size 1, merge the two oldest into one size-2 bucket (keeping the newer timestamp) and cascade leftward if needed.</li>
+            <li>Drop any bucket whose timestamp falls older than the window boundary <code>t_now − N</code>.</li>
+        </ol>
+        <h3>Answering Queries &amp; Error Bound</h3>
+        <p>To estimate 1s in the last <em>k</em> bits: sum the sizes of all buckets completely inside the window, plus <strong>half (½)</strong> the size of the oldest bucket partially overlapping the boundary. Because the maximum error is at most half of the largest bucket (which is ≤ sum of all newer buckets), DGIM guarantees a worst-case relative error of <strong>≤ 50%</strong>.</p>
+    </div>
+</div>
+
+<!-- ===== Q90 ===== -->
+<div class="qa-block" id="q90">
+    <div class="question-label">Q90 — Unit III <span class="pyq-badge">AKTU 2025 Q2c</span></div>
+    <div class="question-text">Describe the concept of decaying windows in stream analytics. How does it help in managing memory and computational resources?</div>
+    <div class="answer-body">
+        <div class="plain-box"><div class="plain-box-title">Intuition</div><p>Instead of remembering every single click from the past hour and suddenly deleting them at minute 61, a <strong>Decaying Window</strong> keeps <em>just one running number per item</em> and multiplies it by <code>(1 − c)</code> every tick — tiny RAM and instant O(1) updates!</p></div>
+        <h3>Exponentially Decaying Window Model</h3>
+        <p>Given a stream of elements <code>a₁, a₂, …, aₜ</code> and a tiny decay constant <code>c</code> (e.g., 10⁻⁶), the exponentially decaying window score at time <em>t</em> is:</p>
+        <div class="formula-block">W(t) = Σ<sub>i=0</sub><sup>t−1</sup> a<sub>t−i</sub> · (1 − c)<sup>i</sup> &nbsp;&nbsp;⇒&nbsp;&nbsp; Incremental update: <strong>W(t) = W(t − 1)·(1 − c) + a<sub>t</sub></strong></div>
+        <h3>How It Optimizes Memory &amp; Compute</h3>
+        <ul>
+            <li><strong>Constant O(1) Memory per Tracked Item:</strong> Unlike fixed sliding windows that must buffer all <em>N</em> past events to know which item expires next, a decaying window stores only a single floating-point score per active item.</li>
+            <li><strong>O(1) Time Complexity:</strong> Each arrival requires just one multiplication and one addition (plus periodic pruning of items whose decayed score falls below a small threshold like ½).</li>
+            <li><strong>Bounded Active Item Count:</strong> Since total summed weight across all items is bounded by <code>1 / c</code>, at most <code>2 / c</code> items can ever hold score ≥ ½ — mathematically capping RAM usage!</li>
+            <li><strong>Smooth Trend Detection:</strong> Naturally emphasizes recent viral topics (e.g., trending Amazon products or Twitter hashtags) without abrupt "cliff-edge" drops.</li>
+        </ul>
+    </div>
+</div>
+
+<!-- ===== Q91 ===== -->
+<div class="qa-block" id="q91">
+    <div class="question-label">Q91 — Unit III <span class="pyq-badge">AKTU 2025 Q5a</span></div>
+    <div class="question-text">Discuss the role of Real-Time Analytics Platforms (RTAP) in modern enterprises. Provide a case study to support your explanation.</div>
+    <div class="answer-body">
+        <div class="plain-box"><div class="plain-box-title">Intuition</div><p>An <strong>RTAP</strong> is the high-speed nervous system of modern apps (Uber, UPI, Netflix) — it ingests millions of live events through <strong>Kafka</strong>, analyzes them in milliseconds via <strong>Flink/Spark Streaming</strong>, and triggers instant actions.</p></div>
+        <h3>Role &amp; Architectural Paradigms of RTAP</h3>
+        <p>A <strong>Real-Time Analytics Platform (RTAP)</strong> ingests, processes, enriches, and visualizes streaming data with sub-second latency, allowing enterprises to act while events are still unfolding. Core requirements include horizontal scalability, fault tolerance (exactly-once semantics), low latency (&lt;100 ms), and seamless ML scoring.</p>
+        <ul>
+            <li><strong>Lambda Architecture:</strong> Splits incoming data into a <em>Batch Layer</em> (Hadoop/Spark for exact historical views) and a <em>Speed Layer</em> (Flink/Storm for low-latency live views), merged in a <em>Serving Layer</em>.</li>
+            <li><strong>Kappa Architecture:</strong> Eliminates dual-codebase complexity by treating all data as an immutable append-only event stream (Apache Kafka + Flink), replaying the log whenever logic changes.</li>
+        </ul>
+        <h3>Enterprise Case Study: Real-Time Credit Card Fraud Detection</h3>
+        <ol>
+            <li><strong>Ingestion:</strong> Every card swipe (50,000 TPS) is published as a JSON event to an <strong>Apache Kafka</strong> topic.</li>
+            <li><strong>Stateful Stream Processing:</strong> <strong>Apache Flink</strong> computes sliding-window features in &lt;20 ms (velocity of swipes in last 5 min, impossible travel distance from last city, deviation from user's historical average).</li>
+            <li><strong>Online ML Inference:</strong> An embedded Gradient Boosted Tree / Neural Net scores fraud probability in real time.</li>
+            <li><strong>Automated Action:</strong> Transactions with risk &gt; 0.85 are blocked instantly and trigger an OTP/SMS alert to the cardholder — preventing losses before settlement.</li>
+        </ol>
+    </div>
+</div>
+
+<!-- ===== Q92 ===== -->
+<div class="qa-block" id="q92">
+    <div class="question-label">Q92 — Unit III <span class="pyq-badge">AKTU 2025 Q5b</span></div>
+    <div class="question-text">Describe the steps involved in building a real-time stock market prediction system using stream analytics. What are the key considerations?</div>
+    <div class="answer-body">
+        <div class="plain-box"><div class="plain-box-title">Intuition</div><p>Combine two live rivers — <strong>exchange price ticks</strong> + <strong>breaking news/tweet sentiment</strong> — compute moving averages on sliding windows in Flink, score with an online ML model, and execute trades while strictly controlling latency and risk.</p></div>
+        <h3>6-Step Architecture for Real-Time Stock Prediction</h3>
+        <ol>
+            <li><strong>Multi-Source Stream Ingestion:</strong> Connect ultra-low-latency market data feeds (NSE/NYSE FIX protocol tick prices, order-book depth) alongside live financial news and social media sentiment streams via <strong>Apache Kafka</strong>.</li>
+            <li><strong>Data Cleaning &amp; Time Alignment:</strong> Filter malformed ticks, deduplicate feeds, and synchronize event timestamps using watermarks to handle out-of-order network packets.</li>
+            <li><strong>Real-Time Feature Engineering (Windowing):</strong> Compute sliding-window technical indicators in <strong>Apache Flink / Spark Streaming</strong>: VWAP (Volume-Weighted Average Price), Exponential Moving Averages (EMA via decaying windows), RSI, order-book imbalance, and rolling news sentiment polarity.</li>
+            <li><strong>Online Predictive Modeling:</strong> Feed engineered feature vectors into low-latency models (LSTM/Transformer time-series models, Online Gradient Boosting, or ARIMA+GARCH volatility estimators) to forecast short-horizon price direction.</li>
+            <li><strong>Signal Generation &amp; Risk Gate:</strong> Apply stop-loss limits, position-size caps, and liquidity checks before emitting Buy/Sell/Hold signals to the execution engine.</li>
+            <li><strong>Live Monitoring &amp; Drift Retraining:</strong> Continuously track prediction slippage, PnL, and market regime shifts (concept drift) on real-time dashboards.</li>
+        </ol>
+        <h3>Key Considerations</h3>
+        <ul>
+            <li><strong>Ultra-Low Latency &amp; Throughput:</strong> Microsecond-to-millisecond processing budgets during market open/close volume spikes.</li>
+            <li><strong>Non-Stationarity &amp; Concept Drift:</strong> Sudden macroeconomic shocks invalidate historical correlations; models must adapt continuously.</li>
+            <li><strong>Data Quality &amp; Fake News Filtering:</strong> Bot-driven social media rumors can trigger false trades if veracity filtering is weak.</li>
+            <li><strong>Regulatory Compliance &amp; Fault Tolerance:</strong> Complete audit logging and circuit breakers to prevent flash-crash runaway algorithms.</li>
+        </ul>
+    </div>
+</div>
+
+<!-- ===== Q93 ===== -->
+<div class="qa-block" id="q93">
+    <div class="question-label">Q93 — Unit III <span class="pyq-badge">AKTU 2026 Q5b</span></div>
+    <div class="question-text">Analyze the challenges in mining high-speed data streams.</div>
+    <div class="answer-body">
+        <div class="plain-box"><div class="plain-box-title">Intuition</div><p>Mining a high-speed stream is like reading a book whose pages flip at 100 pages per second: you have <strong>tiny RAM</strong>, <strong>only one glance</strong>, <strong>changing rules (concept drift)</strong>, and <strong>out-of-order noisy packets</strong>.</p></div>
+        <h3>Six Core Challenges in High-Speed Stream Mining</h3>
+        <ol>
+            <li><strong>Bounded Memory vs. Unbounded Volume:</strong> Streams are potentially infinite, making full disk storage impossible; algorithms must use sublinear synopses (O(log N) or O(1/ε)) like Bloom filters, FM, AMS, and DGIM.</li>
+            <li><strong>Strict Single-Pass &amp; Low-Latency Constraint:</strong> Each tuple can be inspected only once within microseconds; multi-pass iterative algorithms (standard Apriori, standard K-Means) fail without redesign.</li>
+            <li><strong>Concept Drift (Non-Stationarity):</strong> Underlying data distributions evolve over time (seasonal shifts, sudden trends), causing static models to decay unless windowing or decaying weights are used.</li>
+            <li><strong>Bursty Traffic &amp; Load Shedding:</strong> Arrival rates spike unpredictably (e.g., IPL finals or flash sales), forcing systems to gracefully drop or sample packets without crashing.</li>
+            <li><strong>Out-of-Order &amp; Missing Arrivals:</strong> Network delays cause late-arriving timestamps, requiring watermark mechanisms to balance accuracy against latency.</li>
+            <li><strong>Accuracy vs. Space Trade-off:</strong> Exact answers are mathematically impossible in sublinear space, requiring probabilistic guarantees (ε-approximation, false-positive bounds).</li>
+        </ol>
+    </div>
+</div>
+</section>
+
+<!-- =================== UNIT IV =================== -->
+<section id="unit4-questions" aria-labelledby="unit4-heading">
+<h2 id="unit4-heading">Unit IV — Long Answers (Frequent Itemsets &amp; Clustering)</h2>
+<p class="chapter-links">Review the theory in <a href="unit4.html">Unit IV: Frequent Itemsets &amp; Clustering</a>.</p>
+<nav class="question-index" aria-label="Unit IV long answer index">
+    <ul>
+        <li><a href="#q94">Q94 · [NUMERICAL] Apriori on T1–T9 (2023/2026)</a></li>
+        <li><a href="#q95">Q95 · Market Basket Analysis with example (2023)</a></li>
+        <li><a href="#q96">Q96 · [NUMERICAL] K-Means clustering algorithm &amp; example (2023/2026)</a></li>
+        <li><a href="#q97">Q97 · Hierarchical vs K-Means &amp; clustering techniques (2025/2026)</a></li>
+        <li><a href="#q98">Q98 · High-dimensional clustering: CLIQUE &amp; ProCLUS (2024/2025)</a></li>
+        <li><a href="#q99">Q99 · Parallelism in clustering algorithms (2025)</a></li>
+        <li><a href="#q100">Q100 · Clustering streaming data: CluStream (2025)</a></li>
+        <li><a href="#q101">Q101 · PCY, SON, Toivonen, Lossy Counting &amp; BFR/CURE</a></li>
+    </ul>
+</nav>
+
+<!-- ===== Q94 (APRIORI NUMERICAL) ===== -->
+<div class="qa-block" id="q94">
+    <div class="question-label">Q94 — Unit IV <span class="pyq-badge">AKTU 2023 Q6a</span> <span class="pyq-badge">AKTU 2026 Q2d</span> <span class="pyq-badge pyq-badge-num">Solved Numerical</span></div>
+    <div class="question-text">Explain the Apriori algorithm and find frequent itemsets and association rules for the given data (T1–T9) with Minimum Support = 2 and Minimum Confidence = 50%.</div>
+    <div class="answer-body">
+        <div class="plain-box"><div class="plain-box-title">Intuition</div><p>Apriori works level by level: count 1-item sets (throw away anything &lt; 2), pair up the survivors into 2-item sets (throw away &lt; 2), combine into 3-item sets, then check which IF→THEN rules hit ≥ 50% confidence!</p></div>
+        <h3>Given Transaction Database (N = 9, Min Support = 2, Min Confidence = 50%)</h3>
+        <p>T1:{A,B} · T2:{B,D} · T3:{B,C} · T4:{A,B,D} · T5:{A,C} · T6:{B,C} · T7:{A,C} · T8:{A,B,C,E} · T9:{A,B,C}</p>
+
+        <h3>Step 1: Generate C₁ and Prune to L₁ (Support ≥ 2)</h3>
+        <table>
+            <thead><tr><th>1-Itemset (C₁)</th><th>Support Count</th><th>Status (≥ 2)</th></tr></thead>
+            <tbody>
+                <tr><td>{A}</td><td>6</td><td>Keep → L₁</td></tr>
+                <tr><td>{B}</td><td>7</td><td>Keep → L₁</td></tr>
+                <tr><td>{C}</td><td>6</td><td>Keep → L₁</td></tr>
+                <tr><td>{D}</td><td>2</td><td>Keep → L₁</td></tr>
+                <tr><td>{E}</td><td>1</td><td><strong>Pruned</strong> (&lt; 2)</td></tr>
+            </tbody>
+        </table>
+
+        <h3>Step 2: Generate C₂ (from L₁ × L₁) and Prune to L₂</h3>
+        <table>
+            <thead><tr><th>2-Itemset (C₂)</th><th>Transactions Containing Pair</th><th>Support Count</th><th>Status (≥ 2)</th></tr></thead>
+            <tbody>
+                <tr><td>{A, B}</td><td>T1, T4, T8, T9</td><td>4</td><td>Keep → L₂</td></tr>
+                <tr><td>{A, C}</td><td>T5, T7, T8, T9</td><td>4</td><td>Keep → L₂</td></tr>
+                <tr><td>{A, D}</td><td>T4</td><td>1</td><td><strong>Pruned</strong></td></tr>
+                <tr><td>{B, C}</td><td>T3, T6, T8, T9</td><td>4</td><td>Keep → L₂</td></tr>
+                <tr><td>{B, D}</td><td>T2, T4</td><td>2</td><td>Keep → L₂</td></tr>
+                <tr><td>{C, D}</td><td>None</td><td>0</td><td><strong>Pruned</strong></td></tr>
+            </tbody>
+        </table>
+
+        <h3>Step 3: Generate C₃ (from L₂ × L₂) and Prune to L₃</h3>
+        <p>Candidate 3-itemsets: <code>{A, B, C}</code> (all 2-subsets {A,B}, {A,C}, {B,C} are in L₂ → valid) and <code>{A, B, D}</code> (subset {A,D} ∉ L₂ → <strong>pruned immediately by Apriori property!</strong>).</p>
+        <p>Counting <code>{A, B, C}</code>: appears in T8 and T9 → Support = <strong>2 ≥ 2</strong>. Thus <strong>L₃ = { {A, B, C} : 2 }</strong>. No 4-itemset possible, so Apriori terminates.</p>
+
+        <h3>Step 4: Generate Strong Association Rules from L₃ = {A, B, C} (Min Confidence = 50%)</h3>
+        <table>
+            <thead><tr><th>Candidate Rule</th><th>Formula: Sup(A∪B∪C) / Sup(Antecedent)</th><th>Confidence</th><th>Decision (≥ 50%)</th></tr></thead>
+            <tbody>
+                <tr><td>{A, B} → {C}</td><td>2 / 4</td><td><strong>50.0%</strong></td><td><strong>Strong Rule</strong></td></tr>
+                <tr><td>{A, C} → {B}</td><td>2 / 4</td><td><strong>50.0%</strong></td><td><strong>Strong Rule</strong></td></tr>
+                <tr><td>{B, C} → {A}</td><td>2 / 4</td><td><strong>50.0%</strong></td><td><strong>Strong Rule</strong></td></tr>
+                <tr><td>{A} → {B, C}</td><td>2 / 6</td><td>33.3%</td><td>Rejected</td></tr>
+                <tr><td>{B} → {A, C}</td><td>2 / 7</td><td>28.6%</td><td>Rejected</td></tr>
+                <tr><td>{C} → {A, B}</td><td>2 / 6</td><td>33.3%</td><td>Rejected</td></tr>
+            </tbody>
+        </table>
+        <p><em>(Bonus strong 2-item rules from L₂: {D}→{B} = 2/2 = 100%, {A}→{B} = 4/6 = 66.7%, {A}→{C} = 66.7%, {C}→{A} = 66.7%, {C}→{B} = 66.7%, {B}→{A} = 4/7 = 57.1%, {B}→{C} = 57.1%.)</em></p>
+    </div>
+</div>
+
+<!-- ===== Q95 ===== -->
+<div class="qa-block" id="q95">
+    <div class="question-label">Q95 — Unit IV <span class="pyq-badge">AKTU 2023 Q2d</span></div>
+    <div class="question-text">Explain Market Basket Analysis with a suitable example.</div>
+    <div class="answer-body">
+        <div class="plain-box"><div class="plain-box-title">Intuition</div><p><strong>Market Basket Analysis</strong> scans checkout receipts to find "combo habits" (like Bread → Butter). Use <strong>Support</strong> (popularity), <strong>Confidence</strong> (conditional probability), and <strong>Lift &gt; 1</strong> (proves they genuinely boost each other).</p></div>
+        <h3>Core Concept &amp; Three Evaluation Metrics</h3>
+        <p>In the Market Basket Model, a universe of items <em>I</em> appears across a large set of baskets (transactions) <em>T</em>. We mine association rules of the form <code>X → Y</code> (where X ∩ Y = ∅) using:</p>
+        <div class="formula-block">Support(X → Y) = P(X ∪ Y) &nbsp;|&nbsp; Confidence(X → Y) = Support(X ∪ Y) / Support(X) &nbsp;|&nbsp; Lift(X → Y) = Confidence(X → Y) / Support(Y)</div>
+        <h3>Worked Supermarket Example (100 Transactions)</h3>
+        <ul>
+            <li>Suppose <strong>Bread</strong> appears in 60 baskets, <strong>Butter</strong> in 40 baskets, and <strong>{Bread, Butter}</strong> together in 30 baskets.</li>
+            <li><strong>Support({Bread, Butter})</strong> = 30 / 100 = <strong>30%</strong> (frequent combination).</li>
+            <li><strong>Confidence(Bread → Butter)</strong> = 30 / 60 = <strong>50%</strong> (half of bread buyers also buy butter).</li>
+            <li><strong>Lift(Bread → Butter)</strong> = 0.50 / 0.40 = <strong>1.25 (&gt; 1)</strong> → positive correlation! Buying bread increases the likelihood of buying butter by 25%.</li>
+        </ul>
+        <h3>Business Applications</h3>
+        <p>Retail shelf placement (cross-merchandising), e-commerce "Frequently Bought Together" recommendations, telecom bundle pricing, and medical co-prescription analysis.</p>
+    </div>
+</div>
+
+<!-- ===== Q96 (K-MEANS NUMERICAL) ===== -->
+<div class="qa-block" id="q96">
+    <div class="question-label">Q96 — Unit IV <span class="pyq-badge">AKTU 2023 Q6b</span> <span class="pyq-badge">AKTU 2026 Q6b</span> <span class="pyq-badge pyq-badge-num">Worked Example</span></div>
+    <div class="question-text">What do you mean by K-Means clustering? Write the K-Means partitioning algorithm and analyze its working with a step-by-step example.</div>
+    <div class="answer-body">
+        <div class="plain-box"><div class="plain-box-title">Intuition</div><p>Pick <em>K</em> starting centers, assign every point to its nearest center, slide each center to the average of its group, and repeat until nobody switches teams!</p></div>
+        <h3>Definition &amp; Objective Function</h3>
+        <p><strong>K-Means</strong> is an unsupervised partitioning algorithm that divides <em>n</em> data points into <em>K</em> disjoint clusters by minimizing the within-cluster <strong>Sum of Squared Errors (SSE)</strong>:</p>
+        <div class="formula-block">SSE = Σ<sub>j=1</sub><sup>K</sup> Σ<sub>x ∈ C<sub>j</sub></sub> ‖x − μ<sub>j</sub>‖²</div>
+        <h3>K-Means Partitioning Algorithm</h3>
+        <ol>
+            <li><strong>Initialize:</strong> Choose <em>K</em> initial centroids μ₁, …, μ<sub>K</sub> (randomly or via K-Means++).</li>
+            <li><strong>Assignment Step:</strong> Assign every point <em>x<sub>i</sub></em> to the cluster whose centroid has minimum Euclidean distance.</li>
+            <li><strong>Update Step:</strong> Recompute each centroid μ<sub>j</sub> as the arithmetic mean of all points currently assigned to cluster C<sub>j</sub>.</li>
+            <li><strong>Convergence:</strong> Repeat Steps 2–3 until cluster assignments no longer change (or centroids move less than ε).</li>
+        </ol>
+        <h3>Step-by-Step Worked Example (1D Data, K = 2)</h3>
+        <p>Dataset: <code>{2, 4, 10, 12, 3, 20, 30, 11, 25}</code>. Choose initial centroids <strong>μ₁ = 2</strong>, <strong>μ₂ = 4</strong>.</p>
+        <ul>
+            <li><strong>Iteration 1:</strong> Closer to 2: <code>C₁ = {2, 3}</code>; Closer to 4: <code>C₂ = {4, 10, 12, 20, 30, 11, 25}</code>. New means: <strong>μ₁ = 2.5</strong>, <strong>μ₂ = 16.0</strong>.</li>
+            <li><strong>Iteration 2:</strong> Reassign (midpoint = 9.25): <code>C₁ = {2, 3, 4}</code>, <code>C₂ = {10, 11, 12, 20, 25, 30}</code>. New means: <strong>μ₁ = 3.0</strong>, <strong>μ₂ = 18.0</strong>.</li>
+            <li><strong>Iteration 3:</strong> Reassign (midpoint = 10.5): <code>C₁ = {2, 3, 4, 10}</code>, <code>C₂ = {11, 12, 20, 25, 30}</code>. New means: <strong>μ₁ = 4.75</strong>, <strong>μ₂ = 19.6</strong>.</li>
+            <li><strong>Iteration 4:</strong> Reassign (midpoint = 12.17): <code>C₁ = {2, 3, 4, 10, 11, 12}</code> (mean = <strong>7.0</strong>), <code>C₂ = {20, 25, 30}</code> (mean = <strong>25.0</strong>).</li>
+            <li><strong>Iteration 5:</strong> Midpoint = 16.0 → exact same clusters! <strong>Algorithm converges.</strong></li>
+        </ul>
+    </div>
+</div>
+
+<!-- ===== Q97 ===== -->
+<div class="qa-block" id="q97">
+    <div class="question-label">Q97 — Unit IV <span class="pyq-badge">AKTU 2025 Q2d</span> <span class="pyq-badge">AKTU 2026 Q6a</span></div>
+    <div class="question-text">Compare and contrast Hierarchical clustering and K-Means clustering. Discuss their advantages, disadvantages, and clustering taxonomy.</div>
+    <div class="answer-body">
+        <div class="plain-box"><div class="plain-box-title">Intuition</div><p><strong>K-Means</strong> is super fast for big data but forces you to guess <em>K</em> upfront; <strong>Hierarchical</strong> builds a complete family tree (dendrogram) so you pick <em>K</em> later, but gets very slow on large datasets.</p></div>
+        <table>
+            <thead><tr><th>Dimension</th><th>K-Means Clustering</th><th>Hierarchical Clustering</th></tr></thead>
+            <tbody>
+                <tr><td><strong>Pre-specified K</strong></td><td>Must specify number of clusters <em>K</em> upfront</td><td>Not required; cut the dendrogram at any height</td></tr>
+                <tr><td><strong>Time Complexity</strong></td><td>Fast: <strong>O(n · K · t · d)</strong> — linear in <em>n</em></td><td>Slow: <strong>O(n² log n)</strong> to <strong>O(n³)</strong> — impractical for huge <em>n</em></td></tr>
+                <tr><td><strong>Determinism</strong></td><td>Non-deterministic (sensitive to random initial centroids)</td><td>Deterministic (same linkage always yields same tree)</td></tr>
+                <tr><td><strong>Cluster Shape</strong></td><td>Assumes spherical, equal-variance clusters</td><td>Can capture arbitrary shapes (especially Single Linkage)</td></tr>
+                <tr><td><strong>Reversibility</strong></td><td>Points can switch clusters across iterations</td><td>Greedy — once merged or split, decisions cannot be undone</td></tr>
+                <tr><td><strong>Advantages</strong></td><td>Scalable, simple, low memory, easy to parallelize</td><td>Rich visual dendrogram, no upfront K, works with any distance matrix</td></tr>
+                <tr><td><strong>Disadvantages</strong></td><td>Sensitive to outliers, initial centroids, and non-convex shapes</td><td>High O(n²) memory/time cost; sensitive to chaining noise</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- ===== Q98 ===== -->
+<div class="qa-block" id="q98">
+    <div class="question-label">Q98 — Unit IV <span class="pyq-badge">AKTU 2024</span> <span class="pyq-badge">AKTU 2025 Q1f</span></div>
+    <div class="question-text">Explain clustering of high-dimensional data using CLIQUE and ProCLUS algorithms.</div>
+    <div class="answer-body">
+        <div class="plain-box"><div class="plain-box-title">Intuition</div><p>When data has 50+ columns, clusters hide in small 2–4 column slices. <strong>CLIQUE</strong> chops axes into grids and grows dense cubes bottom-up (like Apriori); <strong>ProCLUS</strong> picks medoids and shrinks each cluster down to its own tightest columns.</p></div>
+        <h3>1. CLIQUE (CLustering In QUEst) — Bottom-Up Grid/Density Subspace Clustering</h3>
+        <ol>
+            <li><strong>1D Grid Partitioning:</strong> Divide every dimension into ξ equal-width intervals; identify dense 1D units (point count ≥ τ).</li>
+            <li><strong>Apriori Subspace Generation:</strong> Use the monotonicity property — a <em>k</em>-dimensional unit can only be dense if all its (<em>k</em>−1)-dimensional projections are dense. Iteratively join dense units to discover dense higher-dimensional subspaces.</li>
+            <li><strong>Cluster Formation &amp; Minimal Descriptions:</strong> Group connected dense cells into clusters and output human-readable DNF bounding-box rules.</li>
+        </ol>
+        <h3>2. ProCLUS (Projected Clustering) — Top-Down k-Medoid Projected Clustering</h3>
+        <ol>
+            <li><strong>Initialization:</strong> Greedily select a well-scattered set of candidate medoids <em>M</em>, then pick <em>k</em> medoids.</li>
+            <li><strong>Dimension Selection:</strong> For each medoid m<sub>i</sub>, compute average distance to its local neighborhood along each dimension; pick the dimensions with the smallest normalized spread (most negative Z-score) so average dimensions per cluster = <em>l</em>.</li>
+            <li><strong>Point Assignment &amp; Iterative Refinement:</strong> Assign points to the nearest medoid using <em>only</em> that cluster's selected subspace dimensions (Manhattan segmental distance), replace poor medoids, and remove outliers.</li>
+        </ol>
+    </div>
+</div>
+
+<!-- ===== Q99 ===== -->
+<div class="qa-block" id="q99">
+    <div class="question-label">Q99 — Unit IV <span class="pyq-badge">AKTU 2025 Q6a</span></div>
+    <div class="question-text">What is parallelism in clustering algorithms? How does it improve performance in handling large datasets?</div>
+    <div class="answer-body">
+        <div class="plain-box"><div class="plain-box-title">Intuition</div><p>Instead of one computer measuring distances for 100 million points, <strong>Parallel Clustering</strong> splits the points across 50 worker servers (MapReduce / Spark), lets every worker compute local partial sums simultaneously, and merges only the tiny summaries!</p></div>
+        <h3>Parallel Clustering Architecture (MapReduce / Spark K-Means)</h3>
+        <p><strong>Parallelism in clustering</strong> decomposes distance calculations and centroid updates across a distributed cluster of worker nodes using data parallelism:</p>
+        <ul>
+            <li><strong>Broadcast:</strong> Master node broadcasts the tiny list of <em>K</em> current centroids to all workers.</li>
+            <li><strong>Map Phase (Parallel Assignment):</strong> Each worker scans its local HDFS data shard, assigns each point <em>x</em> to nearest centroid <em>c</em>, and emits <code>(cluster_id, (x, 1))</code>.</li>
+            <li><strong>Combiner Phase (Local Pre-Aggregation):</strong> Crucially sums all points per cluster <em>locally on each worker</em> before network shuffle — slashing network traffic by 1000×!</li>
+            <li><strong>Reduce Phase (Global Centroid Update):</strong> Aggregates partial sums and counts across workers to compute exact new global centroids <code>μ = Σx / Σcount</code>.</li>
+        </ul>
+        <h3>Performance Benefits on Large Datasets</h3>
+        <p>Achieves near-linear horizontal speedup (T<sub>p</sub> ≈ T₁ / P), eliminates single-machine RAM bottlenecks by processing disk-sharded terabyte datasets, and in Apache Spark caches partitioned datasets in distributed RAM to run iterative clustering 10–100× faster than disk-based Hadoop MapReduce.</p>
+    </div>
+</div>
+
+<!-- ===== Q100 ===== -->
+<div class="qa-block" id="q100">
+    <div class="question-label">Q100 — Unit IV <span class="pyq-badge">AKTU 2025 Q6b</span></div>
+    <div class="question-text">How is clustering applied to streaming data? Discuss the modifications needed in traditional clustering algorithms for stream analytics.</div>
+    <div class="answer-body">
+        <div class="plain-box"><div class="plain-box-title">Intuition</div><p>Normal K-Means needs multiple passes over stored data — impossible on a live stream! <strong>CluStream</strong> fixes this by splitting into a fast <strong>Online</strong> loop that updates tiny micro-clusters in RAM and an <strong>Offline</strong> step that merges them on demand.</p></div>
+        <h3>Required Modifications to Traditional Clustering</h3>
+        <ol>
+            <li><strong>Single-Pass Processing:</strong> Replace multi-pass iterative loops with incremental one-pass updates using additive summary statistics (Cluster Feature vectors: <code>CF = (N, LS, SS)</code> — count, linear sum, squared sum).</li>
+            <li><strong>Bounded Sublinear Memory:</strong> Store compact <em>micro-clusters</em> instead of raw points.</li>
+            <li><strong>Temporal Decay &amp; Concept Drift Handling:</strong> Track timestamps (sum of t and t²) so stale clusters age out and newly emerging clusters form dynamically.</li>
+            <li><strong>Outlier Buffering:</strong> Absorb isolated noise points into temporary buffers before promoting them to new clusters.</li>
+        </ol>
+        <h3>CluStream Two-Phase Framework</h3>
+        <ul>
+            <li><strong>Online Micro-Clustering Component:</strong> As each point arrives, either absorb it into the nearest micro-cluster (if within its RMS radius boundary) or start a new micro-cluster by deleting the oldest stale micro-cluster or merging the two closest ones. Snapshots are saved at exponentially spaced intervals using a <strong>Pyramidal Time Frame</strong>.</li>
+            <li><strong>Offline Macro-Clustering Component:</strong> Whenever an analyst asks for clusters over any time horizon <code>[t₁, t₂]</code>, subtract the two saved pyramidal snapshots and run weighted K-Means on the resulting micro-clusters in milliseconds!</li>
+        </ul>
+    </div>
+</div>
+
+<!-- ===== Q101 ===== -->
+<div class="qa-block" id="q101">
+    <div class="question-label">Q101 — Unit IV</div>
+    <div class="question-text">Explain handling large datasets in main memory (PCY, SON, Toivonen, Lossy Counting) and clustering in non-Euclidean space (BFR &amp; CURE).</div>
+    <div class="answer-body">
+        <div class="plain-box"><div class="plain-box-title">Intuition</div><p><strong>PCY, SON, Toivonen &amp; Lossy Counting</strong> solve Apriori's RAM bottleneck on huge/streaming data. <strong>BFR</strong> compresses massive spherical clusters into 3 summary stats, while <strong>CURE</strong> handles weird non-circular shapes using shrunken representative points.</p></div>
+        <h3>1. Limited-Pass &amp; Stream Frequent Itemset Algorithms</h3>
+        <ul>
+            <li><strong>PCY (Park-Chen-Yu):</strong> Uses idle Pass-1 RAM to hash every pair into buckets. Before Pass 2, converts bucket counts into a compact <strong>bitmap</strong> (1 = frequent bucket). A pair is counted in Pass 2 only if both items are frequent AND its bucket bit is 1.</li>
+            <li><strong>SON (Savasere-Omiecinski-Navathe):</strong> Splits dataset into RAM-sized chunks; Pass 1 finds local frequent itemsets per chunk (threshold <code>p·s</code>); Pass 2 verifies true global counts across the full file — ideal for 2-pass MapReduce.</li>
+            <li><strong>Toivonen's Algorithm:</strong> Mines a random sample at a lower threshold and builds a <em>Negative Border</em>; verifies exact counts in Pass 2 (restarts only if any negative-border item turns out frequent).</li>
+            <li><strong>Lossy Counting:</strong> Mines frequent items in a single stream pass using bucket width <code>w = ⌈1/ε⌉</code>, pruning low-frequency entries at bucket boundaries with zero false negatives.</li>
+        </ul>
+        <h3>2. BFR &amp; CURE Clustering Algorithms</h3>
+        <ul>
+            <li><strong>BFR (Bradley-Fayyad-Reina):</strong> Disk-scalable K-Means assuming axis-aligned Gaussian clusters; partitions points into <em>Discard Set (DS)</em> (compressed as N, SUM, SUMSQ), <em>Compression Set (CS)</em> (tight mini-clusters), and <em>Retained Set (RS)</em> (outliers) using Mahalanobis distance.</li>
+            <li><strong>CURE (Clustering Using REpresentatives):</strong> Handles non-spherical/non-Euclidean clusters by sampling data, selecting <em>c</em> well-scattered representative points per cluster, and shrinking them toward the centroid by fraction α (e.g., 20%) to suppress outliers.</li>
+        </ul>
+    </div>
+</div>
+</section>
+
+<!-- =================== UNIT V =================== -->
+<section id="unit5-questions" aria-labelledby="unit5-heading">
+<h2 id="unit5-heading">Unit V — Long Answers (Data Visualization &amp; Human Vision)</h2>
+<p class="chapter-links">Review the theory in <a href="unit5.html">Unit V: Data Visualization</a>.</p>
+<nav class="question-index" aria-label="Unit V long answer index">
+    <ul>
+        <li><a href="#q102">Q102 · Stages of data visualization &amp; pipeline (2026)</a></li>
+        <li><a href="#q103">Q103 · Classification of visualization techniques (2023)</a></li>
+        <li><a href="#q104">Q104 · Challenges in effective data visualization (2026)</a></li>
+        <li><a href="#q105">Q105 · Human vision &amp; space/time limitations (2025/2026)</a></li>
+        <li><a href="#q106">Q106 · Navigation links in data visualization (2025)</a></li>
+        <li><a href="#q107">Q107 · Importance of figure captions in visual interfaces (2025)</a></li>
+        <li><a href="#q108">Q108 · Complex spaces, 2D vs 3D, narrative &amp; gestures</a></li>
+    </ul>
+</nav>
+
+<!-- ===== Q102 ===== -->
+<div class="qa-block" id="q102">
+    <div class="question-label">Q102 — Unit V <span class="pyq-badge">AKTU 2026 Q7a</span></div>
+    <div class="question-text">Explain the stages of data visualization and the Visualization Reference Model pipeline.</div>
+    <div class="answer-body">
+        <div class="plain-box"><div class="plain-box-title">Intuition</div><p>Turning raw numbers into an interactive chart follows 4 neat stages: <strong>Raw Data → Cleaned Data Tables → Visual Marks &amp; Colors → Rendered Interactive Views</strong>, with the human user steering every stage!</p></div>
+        <h3>The Four Stages (Card, Mackinlay &amp; Shneiderman Reference Model)</h3>
+        <div class="formula-block">Raw Data &nbsp;→[1. Data Transform]→&nbsp; Data Tables &nbsp;→[2. Visual Mapping]→&nbsp; Visual Structures &nbsp;→[3. View Transform]→&nbsp; Rendered Views &nbsp;→[4. Human Perception]→&nbsp; Insight</div>
+        <ol>
+            <li><strong>Stage 1 — Data Acquisition &amp; Transformation:</strong> Collect heterogeneous raw inputs, clean missing/noisy values, normalize scales, aggregate, and structure into relational Data Tables with explicit metadata (nominal, ordinal, quantitative).</li>
+            <li><strong>Stage 2 — Visual Mapping (Encoding):</strong> The most critical stage — map data objects onto <em>geometric marks</em> (points, lines, areas) and data attributes onto <em>visual channels</em> (spatial position, length, color hue, size, orientation) following Cleveland-McGill perceptual effectiveness.</li>
+            <li><strong>Stage 3 — View Transformation &amp; Rendering:</strong> Project visual structures onto the 2D/3D viewport using SVG, Canvas, or WebGL; apply zoom, pan, clipping, axes, gridlines, legends, and layout algorithms.</li>
+            <li><strong>Stage 4 — Human Perception &amp; Interactive Exploration:</strong> Users inspect the rendered view, spot pre-attentive patterns, and interactively feed back into earlier stages (filtering tables, changing encodings, or zooming views) per Shneiderman's mantra.</li>
+        </ol>
+    </div>
+</div>
+
+<!-- ===== Q103 ===== -->
+<div class="qa-block" id="q103">
+    <div class="question-label">Q103 — Unit V <span class="pyq-badge">AKTU 2023 Q2e</span></div>
+    <div class="question-text">Discuss various classifications of data visualization techniques with suitable examples.</div>
+    <div class="answer-body">
+        <div class="plain-box"><div class="plain-box-title">Intuition</div><p>Pick the chart family that matches your data shape: <strong>Comparison/1D-2D</strong> (bar, scatter), <strong>Time</strong> (line), <strong>Multi-column</strong> (parallel coordinates, heatmap), <strong>Tree/Hierarchy</strong> (treemap), <strong>Network</strong> (node-link), and <strong>Spatial/Map</strong> (choropleth).</p></div>
+        <h3>Classification by Data Type &amp; Structure (Shneiderman Taxonomy)</h3>
+        <table>
+            <thead><tr><th>Category</th><th>Data Structure</th><th>Representative Techniques</th><th>Ideal Use Case</th></tr></thead>
+            <tbody>
+                <tr><td><strong>1. 1D / 2D Quantitative</strong></td><td>Single or paired numeric variables</td><td>Bar chart, Histogram, Box plot, Scatter plot</td><td>Comparing categories, distributions, correlations</td></tr>
+                <tr><td><strong>2. Temporal / Time-Series</strong></td><td>Chronologically ordered data</td><td>Line chart, Area chart, Streamgraph, Gantt chart</td><td>Stock trends, sales seasonality, project timelines</td></tr>
+                <tr><td><strong>3. Multidimensional (&gt;3 vars)</strong></td><td>High-dimensional tabular records</td><td>Parallel Coordinates, Scatterplot Matrix (SPLOM), Radar chart, Heatmap</td><td>Comparing 5–15 attributes simultaneously</td></tr>
+                <tr><td><strong>4. Hierarchical (Tree)</strong></td><td>Parent–child nested structures</td><td>Treemap, Sunburst chart, Dendrogram, Icicle plot</td><td>Disk usage, org charts, budget breakdowns</td></tr>
+                <tr><td><strong>5. Network / Graph</strong></td><td>Nodes and edges/relationships</td><td>Force-directed Node-Link diagram, Adjacency Matrix, Sankey diagram</td><td>Social networks, traffic flows, supply chains</td></tr>
+                <tr><td><strong>6. Geospatial / Spatial</strong></td><td>Latitude, longitude, regions</td><td>Choropleth map, Cartogram, Dot-density map</td><td>Election results, disease spread, store density</td></tr>
+            </tbody>
+        </table>
+        <p><strong>Secondary Classification by Interactivity:</strong> <em>Static Visualizations</em> (print/reports) vs. <em>Dynamic/Interactive Visualizations</em> (live filtering, brushing-and-linking, animated transitions).</p>
+    </div>
+</div>
+
+<!-- ===== Q104 ===== -->
+<div class="qa-block" id="q104">
+    <div class="question-label">Q104 — Unit V <span class="pyq-badge">AKTU 2026 Q2e</span></div>
+    <div class="question-text">Explain the challenges involved in effective data visualization.</div>
+    <div class="answer-body">
+        <div class="plain-box"><div class="plain-box-title">Intuition</div><p>Good charts are harder than they look: too many points create an unreadable blob (<strong>overplotting</strong>), bad axes lie (<strong>Lie Factor</strong>), poor colors exclude color-blind users, and slow rendering breaks user flow.</p></div>
+        <h3>Seven Core Challenges in Effective Visualization</h3>
+        <ol>
+            <li><strong>Data Scale &amp; Overplotting:</strong> Plotting millions of points on a finite 1920×1080 screen causes massive visual overlap; requires aggregation, hexbinning, alpha-blending, or WebGL.</li>
+            <li><strong>High Dimensionality:</strong> Flat 2D displays struggle to show 10+ variables without cognitive overload, requiring PCA, Parallel Coordinates, or small multiples.</li>
+            <li><strong>Visual Distortion &amp; Misrepresentation:</strong> Truncated Y-axes, 3D perspective skew, and dual axes inflate <strong>Tufte's Lie Factor</strong> (deviating from 1.0) and mislead decision-makers.</li>
+            <li><strong>Chartjunk &amp; Low Data-Ink Ratio:</strong> Heavy gridlines, decorative 3D shadows, and cluttered legends bury the actual signal.</li>
+            <li><strong>Perceptual &amp; Accessibility Barriers:</strong> Rainbow colormaps create false visual boundaries, and red-green palettes fail for ~8% of males with Color Vision Deficiency (CVD).</li>
+            <li><strong>Rendering Latency &amp; Computational Limits:</strong> Interactive queries exceeding 100–1000 ms break the user's train of thought.</li>
+            <li><strong>Data Quality &amp; Uncertainty:</strong> Missing values, outliers, and confidence intervals are easily hidden unless explicitly encoded (e.g., error bars, faded marks).</li>
+        </ol>
+    </div>
+</div>
+
+<!-- ===== Q105 ===== -->
+<div class="qa-block" id="q105">
+    <div class="question-label">Q105 — Unit V <span class="pyq-badge">AKTU 2025 Q7b</span> <span class="pyq-badge">AKTU 2026 Q7b</span></div>
+    <div class="question-text">Explain the role of human vision in designing effective data visualizations. Evaluate how space and time limitations influence this process.</div>
+    <div class="answer-body">
+        <div class="plain-box"><div class="plain-box-title">Intuition</div><p>Design charts <em>for the human brain, not the computer</em>: use <strong>Pre-attentive pop-out</strong> and <strong>Gestalt grouping</strong>, respect <strong>Space Limits</strong> (narrow sharp fovea + finite screen pixels), and respect <strong>Time Limits</strong> (tiny working memory + change blindness).</p></div>
+        <h3>1. Role of Human Vision Principles in Visualization Design</h3>
+        <ul>
+            <li><strong>Pre-attentive Processing (&lt;250 ms):</strong> Human vision detects single attributes (color hue, length, size, orientation) instantaneously in parallel. Use one accent color to make anomalies pop out immediately without serial scanning.</li>
+            <li><strong>Cleveland–McGill Perceptual Hierarchy:</strong> Eyes judge <em>Position on a common scale</em> and <em>Length</em> (bar charts) far more accurately than <em>Angle</em> (pie charts), <em>Area</em> (bubbles), or <em>Color saturation</em>.</li>
+            <li><strong>Gestalt Laws of Perceptual Organization:</strong> Leverage <em>Proximity</em> (group related bars), <em>Similarity</em> (consistent series colors), <em>Enclosure</em> (KPI cards), and <em>Continuity</em> (smooth trend lines) so structure is perceived effortlessly.</li>
+            <li><strong>Color Theory:</strong> Use perceptually uniform sequential palettes (Viridis) for continuous data, diverging palettes for ± values, and color-blind-safe qualitative palettes.</li>
+        </ul>
+        <h3>2. Impact of Space Limitations (Foveal &amp; Display Space)</h3>
+        <ul>
+            <li><strong>Narrow Foveal Acuity:</strong> Only the central ~2° of human vision sees sharp detail; peripheral vision only senses motion and coarse color. Therefore, related values must be placed close together (small multiples, direct labels instead of far-away legends) to minimize eye travel.</li>
+            <li><strong>Finite Screen Pixels:</strong> Overcrowding causes occlusion and clutter; solved via overview+detail layouts, semantic zoom, and progressive disclosure.</li>
+        </ul>
+        <h3>3. Impact of Time Limitations (Working Memory &amp; Latency)</h3>
+        <ul>
+            <li><strong>Limited Visual Working Memory (~4–7 chunks) &amp; Change Blindness:</strong> Humans forget chart A while switching tabs to chart B. Use side-by-side coordinated views and smooth animated transitions (~300 ms) so eyes track moving objects continuously.</li>
+            <li><strong>Cognitive Latency Thresholds:</strong> Hover/filter feedback must respond within <strong>&lt;100 ms</strong> (feels instant) and complex queries within <strong>&lt;1 second</strong> to preserve analytical flow.</li>
+        </ul>
+    </div>
+</div>
+
+<!-- ===== Q106 ===== -->
+<div class="qa-block" id="q106">
+    <div class="question-label">Q106 — Unit V <span class="pyq-badge">AKTU 2025 Q7a</span></div>
+    <div class="question-text">Explain the concept of navigation links in data visualization. How do they improve user interaction with complex datasets?</div>
+    <div class="answer-body">
+        <div class="plain-box"><div class="plain-box-title">Intuition</div><p><strong>Navigation Links</strong> are the interactive bridges connecting charts and zoom levels — click "North India" on a map and the sales chart, product table, and trend line all instantly filter to North India!</p></div>
+        <h3>Concept of Navigation Links</h3>
+        <p><strong>Navigation links</strong> are interactive structural pathways that connect multiple views, abstraction levels, or related data objects inside a visual interface. Because complex multidimensional datasets cannot fit into a single static screen, navigation links operationalize Shneiderman's mantra (<em>Overview → Zoom &amp; Filter → Details-on-Demand</em>).</p>
+        <h3>Key Types of Navigation Mechanisms</h3>
+        <ul>
+            <li><strong>Brushing and Linking (Coordinated Multiple Views):</strong> Selecting ("brushing") a subset of points in one chart automatically highlights or filters the corresponding records across all linked charts in real time.</li>
+            <li><strong>Hierarchical Drill-Down &amp; Roll-Up:</strong> Clicking an aggregated summary mark (e.g., Country → State → City → Store) navigates smoothly down or up data hierarchies.</li>
+            <li><strong>Overview + Detail &amp; Focus + Context:</strong> A persistent minimap or scrollbar shows global position while the main viewport magnifies local details (e.g., fisheye lens or range slider).</li>
+            <li><strong>Semantic Zoom &amp; Hyperlinked Breadcrumbs:</strong> Zooming in dynamically reveals richer representations (dot → label → sparkline), while breadcrumbs prevent users from getting lost in deep information spaces.</li>
+        </ul>
+        <h3>How They Improve Interaction</h3>
+        <p>Eliminate cognitive disorientation ("lost in hyperspace"), bypass finite display-space limits, reveal cross-variable correlations effortlessly, and speed up root-cause hypothesis testing.</p>
+    </div>
+</div>
+
+<!-- ===== Q107 ===== -->
+<div class="qa-block" id="q107">
+    <div class="question-label">Q107 — Unit V <span class="pyq-badge">AKTU 2025 Q2e</span></div>
+    <div class="question-text">Discuss the importance of figure captions in visual interfaces. How do they enhance the interpretability of data visualizations?</div>
+    <div class="answer-body">
+        <div class="plain-box"><div class="plain-box-title">Intuition</div><p>A chart without a caption is like a photo without context — readers might guess the wrong conclusion. A crisp <strong>Figure Caption</strong> acts as a guidepost telling the viewer the units, scope, and exact takeaway in one glance.</p></div>
+        <h3>Role of Figure Captions (Cognitive Scaffolding)</h3>
+        <p>In visual interfaces and scientific/business dashboards, <strong>figure captions</strong> combine structured titles, subtitles, axis annotations, and summary notes that anchor graphical marks to domain meaning.</p>
+        <h3>Five Ways Figure Captions Enhance Interpretability</h3>
+        <ol>
+            <li><strong>Eliminate Ambiguity &amp; Misreading:</strong> Explicitly state measurement units (₹ Lakhs vs. Millions), sample size (n = 12,400), time window, and whether axes are log-scaled or truncated.</li>
+            <li><strong>Highlight Key Takeaways (Visual-Text Synergy):</strong> Eye-tracking studies show readers look at titles/captions first; stating the main insight ("Q4 revenue grew 18% driven by mobile orders") directs visual attention immediately to the relevant pattern.</li>
+            <li><strong>Reduce Cognitive Load:</strong> Readers do not have to hunt through body text or external legends to decode symbols, colors, or statistical error bars.</li>
+            <li><strong>Build Trust &amp; Provenance:</strong> Citing data source, collection date, and methodology (e.g., "7-day moving average") establishes credibility.</li>
+            <li><strong>Accessibility &amp; Screen-Reader Support:</strong> Descriptive captions and ARIA summaries make complex visual interfaces usable for visually impaired readers and searchable in reports.</li>
+        </ol>
+    </div>
+</div>
+
+<!-- ===== Q108 ===== -->
+<div class="qa-block" id="q108">
+    <div class="question-label">Q108 — Unit V</div>
+    <div class="question-text">Explain exploration of complex information spaces (Parallel Coordinates, SPLOM, Treemaps), 2D vs. 3D space perception, narrative visualization, and gestures for explanation.</div>
+    <div class="answer-body">
+        <div class="plain-box"><div class="plain-box-title">Intuition</div><p>Explore 10-column data using <strong>Parallel Coordinates</strong>, <strong>SPLOM</strong>, and <strong>Treemaps</strong>; stick to <strong>2D</strong> for charts (3D distorts bar heights!); and tell clear stories using <strong>Martini-Glass narratives</strong> and intuitive <strong>touch/hover gestures</strong>.</p></div>
+        <h3>1. Exploring Complex Information Spaces</h3>
+        <ul>
+            <li><strong>Parallel Coordinates:</strong> Draws <em>p</em> parallel vertical axes (one per variable); each record is a polyline crossing all axes, instantly revealing positive/negative correlations (parallel vs. crossing X-patterns) and clusters.</li>
+            <li><strong>Scatterplot Matrix (SPLOM):</strong> A <em>p × p</em> grid of pairwise 2D scatter plots allowing simultaneous inspection of all bivariate relationships.</li>
+            <li><strong>Treemaps:</strong> Space-filling nested rectangles where area encodes magnitude and color encodes a second metric — ideal for deep hierarchies.</li>
+        </ul>
+        <h3>2. Space Perception: 2D vs. 3D Visualization</h3>
+        <p>For abstract tabular data, <strong>2D is strongly preferred</strong> because 3D introduces <em>occlusion</em> (front bars hide back bars), <em>perspective foreshortening</em> (distant bars look artificially shorter), and awkward camera navigation. <strong>3D is legitimate only for inherently spatial physical data</strong> (MRI medical scans, molecular protein structures, CAD engineering, topographic terrain).</p>
+        <h3>3. Narrative Visualization &amp; Gestures for Explanation</h3>
+        <ul>
+            <li><strong>Narrative Genres (Segel &amp; Heer):</strong> Magazine style, annotated charts, partitioned posters, comic strips, slide shows, and the <strong>Martini Glass Structure</strong> (author-driven guided story first → opens into reader-driven free exploration at the end).</li>
+            <li><strong>Gestures &amp; Natural User Interfaces (NUI):</strong> Pinch-to-zoom, swipe-to-scrub timelines, hover tooltips, and lasso-brushing lower interaction friction and serve as physical pointing aids during live presentations.</li>
+        </ul>
+    </div>
+</div>
 </section>
 
 <footer class="chapter-footer">
-    <p>Keep studying: <a href="short-answers.html">Short answers (17 questions: Q1–Q4, Q6–Q17, Q45)</a> · <a href="#unit1-questions">Unit I index</a> · <a href="#unit2-questions">Unit II index</a></p>
+    <p>Keep studying: <a href="short-answers.html">Short answers (44 Qs · Units I–V)</a> · <a href="pyq.html">AKTU Past Papers (2023–2026)</a> · <a href="glossary.html">Glossary</a></p>
 </footer>
 </main>
 

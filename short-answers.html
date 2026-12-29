@@ -25,16 +25,19 @@
 
 <main id="top">
 <header class="page-header chapter-intro">
-    <p class="chapter-kicker">ST-1 Question Bank · Units I &amp; II</p>
-    <h1>Short Answer Questions (2 Marks)</h1>
-    <p class="chapter-summary">Find all 17 short answers by unit. Use the question indexes to jump straight to an answer, or read the matching theory first.</p>
+    <p class="chapter-kicker">AKTU Finals Question Bank · All 5 Units (CO1–CO5)</p>
+    <h1>Short Answer Questions (2 Marks · 44 Answers)</h1>
+    <p class="chapter-summary">Complete Section A exam-ready answers for <strong>Units I–V</strong>, covering all 4 AKTU past papers (Jan 2023, 2023–24, Jan 2025, Jan 2026) plus high-yield syllabus definitions. Every new answer includes a concise intuitive summary.</p>
     <nav class="chapter-map" aria-label="Jump to a unit">
         <ul>
-            <li><a href="#unit1-questions">Unit I · Analytics foundations (6 Questions)</a></li>
-            <li><a href="#unit2-questions">Unit II · Analytic methods (11 Questions)</a></li>
+            <li><a href="#unit1-questions">Unit I · Foundations (10 Qs)</a></li>
+            <li><a href="#unit2-questions">Unit II · Analysis Methods (16 Qs)</a></li>
+            <li><a href="#unit3-questions">Unit III · Data Streams (6 Qs)</a></li>
+            <li><a href="#unit4-questions">Unit IV · Itemsets &amp; Clustering (6 Qs)</a></li>
+            <li><a href="#unit5-questions">Unit V · Visualization (6 Qs)</a></li>
         </ul>
     </nav>
-    <p class="chapter-links">Looking for the lifecycle question? <a href="long-answers.html#q5">Q5 is a long answer</a>.</p>
+    <p class="chapter-links">Looking for full 7/10-mark answers &amp; solved numericals? <a href="long-answers.html">Open Long Answers →</a> · <a href="pyq.html">View AKTU Past Papers →</a></p>
 </header>
 
 <!-- =================== UNIT I =================== -->
@@ -49,6 +52,10 @@
         <li><a href="#q4">Q4 · Big Data platform</a></li>
         <li><a href="#q6">Q6 · Why analytics matters</a></li>
         <li><a href="#q7">Q7 · Data sources</a></li>
+        <li><a href="#q51">Q51 · Scaling analytics challenges (2025)</a></li>
+        <li><a href="#q52">Q52 · Modern tools: analysis vs reporting (2025)</a></li>
+        <li><a href="#q53">Q53 · Sharding &amp; database shard (2023)</a></li>
+        <li><a href="#q54">Q54 · Apache Pig vs SQL (2024)</a></li>
     </ul>
 </nav>
 
@@ -111,6 +118,44 @@
     </div>
 </div>
 
+<div class="qa-block" id="q51">
+    <div class="question-label">Q51 — Analyze <span class="pyq-badge">AKTU 2025 Q1a</span></div>
+    <div class="question-text">What are the challenges and solutions associated with scaling analytics in modern organizations?</div>
+    <div class="answer-body">
+        <p><strong>Challenges:</strong> (1) Massive data volume &amp; velocity overwhelming single-server RDBMS; (2) Data silos and inconsistent quality across departments; (3) High infrastructure costs and shortage of skilled talent.</p>
+        <p><strong>Solutions:</strong> (1) Adopt horizontal <strong>scale-out</strong> distributed platforms (Hadoop, Apache Spark) and elastic cloud warehouses (Snowflake, BigQuery); (2) Automate ETL pipelines and data governance; (3) Use MLOps and self-service BI tools for enterprise-wide adoption.</p>
+        <div class="plain-box"><div class="plain-box-title">Intuition</div><p>One big server chokes as company data explodes — the fix is spreading work across many cloud servers (scale-out) and automating cleanup pipelines.</p></div>
+    </div>
+</div>
+
+<div class="qa-block" id="q52">
+    <div class="question-label">Q52 — Explain <span class="pyq-badge">AKTU 2025 Q1b</span></div>
+    <div class="question-text">How do modern tools bridge the gap between analysis and reporting?</div>
+    <div class="answer-body">
+        <p>Modern analytics platforms (such as Power BI, Tableau, Looker, and Databricks) combine automated <strong>descriptive reporting</strong> with interactive <strong>self-service analysis</strong> in a single workspace. They allow business users to drill down from static KPI dashboards into root-cause diagnostics, run embedded Python/R predictive models, and ask natural-language queries on live streaming data — turning passive reports into proactive decision engines.</p>
+        <div class="plain-box"><div class="plain-box-title">Intuition</div><p>Old tools only printed static monthly PDFs; modern tools like Tableau &amp; Power BI let you click inside a report to filter, drill down, and even run ML forecasts live.</p></div>
+    </div>
+</div>
+
+<div class="qa-block" id="q53">
+    <div class="question-label">Q53 — Define <span class="pyq-badge">AKTU 2023 Q1i</span></div>
+    <div class="question-text">Define sharding and database shard.</div>
+    <div class="answer-body">
+        <p><strong>Sharding</strong> is a horizontal database partitioning technique that splits a very large table row-wise across multiple independent database servers (nodes) based on a shard key (e.g., Customer ID hash or geographic region) to improve scalability and query throughput.</p>
+        <p>A <strong>database shard</strong> is a single, self-contained horizontal partition residing on one physical server that holds a distinct subset of the total dataset (for example, Shard 1 holds users A–M and Shard 2 holds users N–Z).</p>
+        <div class="plain-box"><div class="plain-box-title">Intuition</div><p>Instead of cramming 100 million user rows into one overloaded computer, sharding slices the table into smaller chunks (shards) and puts each chunk on its own server.</p></div>
+    </div>
+</div>
+
+<div class="qa-block" id="q54">
+    <div class="question-label">Q54 — Differentiate <span class="pyq-badge">AKTU 2024 Q1i</span></div>
+    <div class="question-text">Differentiate between Apache Pig and SQL.</div>
+    <div class="answer-body">
+        <p><strong>Apache Pig (Pig Latin)</strong> is a <em>procedural data-flow scripting language</em> built on Hadoop that processes structured, semi-structured, and unstructured data without requiring a rigid upfront schema; scripts compile into parallel MapReduce jobs. <strong>SQL</strong> is a <em>declarative query language</em> designed for structured relational tables (RDBMS) with strict predefined schemas and ACID transactions, best suited for OLTP and structured querying.</p>
+        <div class="plain-box"><div class="plain-box-title">Intuition</div><p>SQL tells a neat relational database <em>what</em> rows you want; Pig Latin tells Hadoop step-by-step <em>how</em> to clean and transform messy big-data files.</p></div>
+    </div>
+</div>
+
 </section>
 
 <!-- =================== UNIT II =================== -->
@@ -129,7 +174,12 @@
         <li><a href="#q15">Q15 · Stochastic search</a></li>
         <li><a href="#q16">Q16 · Bayesian networks</a></li>
         <li><a href="#q17">Q17 · Regression</a></li>
-        <li><a href="#q45">Q45 · Stochastic vs deterministic</a></li>
+        <li><a href="#q45">Q45 · Stochastic vs deterministic (2025)</a></li>
+        <li><a href="#q55">Q55 · Bayesian vs neural networks (2025)</a></li>
+        <li><a href="#q56">Q56 · Linear vs nonlinear dynamics (2025)</a></li>
+        <li><a href="#q57">Q57 · Components of time series (2023)</a></li>
+        <li><a href="#q58">Q58 · Decision tree (2024)</a></li>
+        <li><a href="#q59">Q59 · Learning rate (2024)</a></li>
     </ul>
 </nav>
 
@@ -240,9 +290,275 @@
         </div>
     </div>
 </div>
+<div class="qa-block" id="q55">
+    <div class="question-label">Q55 — Compare <span class="pyq-badge">AKTU 2025 Q1c</span></div>
+    <div class="question-text">Compare and contrast Bayesian modeling with neural networks in terms of their applications.</div>
+    <div class="answer-body">
+        <p><strong>Bayesian Modeling</strong> explicitly quantifies uncertainty using prior knowledge and probability distributions; it excels in <em>small-to-medium datasets</em> where interpretability and risk estimation are critical (e.g., medical diagnosis, spam filtering, fault diagnosis, credit risk). <strong>Neural Networks</strong> learn complex nonlinear feature hierarchies automatically; they excel on <em>massive unstructured datasets</em> where raw predictive accuracy matters most (e.g., image recognition, speech processing, NLP, autonomous driving).</p>
+        <div class="plain-box"><div class="plain-box-title">Intuition</div><p>Use Bayesian models when data is small and you need transparent probabilities (medical/risk); use Neural Nets when you have huge messy data like images or text.</p></div>
+    </div>
+</div>
+
+<div class="qa-block" id="q56">
+    <div class="question-label">Q56 — Explain <span class="pyq-badge">AKTU 2025 Q1d</span></div>
+    <div class="question-text">How do linear and nonlinear dynamics influence the accuracy of predictions?</div>
+    <div class="answer-body">
+        <p><strong>Linear dynamics</strong> (e.g., AR, ARIMA) assume proportionality and superposition — outputs respond smoothly to past values, yielding accurate, stable forecasts when series are stationary and regular, but failing during abrupt regime shifts. <strong>Nonlinear dynamics</strong> (e.g., chaotic attractors, TAR, neural networks) capture asymmetric cycles, thresholds, and sensitivity to initial conditions (positive Lyapunov exponent): they significantly improve short-term accuracy on complex real-world systems (weather, financial volatility), though long-term chaotic prediction remains inherently bounded.</p>
+        <div class="plain-box"><div class="plain-box-title">Intuition</div><p>Linear models work great for steady patterns (like monthly utility bills), while nonlinear models capture sudden jumps and chaotic swings (like stock crashes or storms).</p></div>
+    </div>
+</div>
+
+<div class="qa-block" id="q57">
+    <div class="question-label">Q57 — List <span class="pyq-badge">AKTU 2023 Q1c</span></div>
+    <div class="question-text">What are the components of a time series?</div>
+    <div class="answer-body">
+        <p>A time series Y<sub>t</sub> decomposes into four core components: (1) <strong>Trend (T<sub>t</sub>)</strong> — long-term upward or downward movement; (2) <strong>Seasonality (S<sub>t</sub>)</strong> — repeating periodic fluctuations at fixed intervals (daily, monthly, quarterly); (3) <strong>Cyclical Variation (C<sub>t</sub>)</strong> — multi-year waves tied to economic/business cycles without a fixed period; and (4) <strong>Irregular / Noise (I<sub>t</sub>)</strong> — unpredictable random residual fluctuations. Combined additively (Y<sub>t</sub> = T + S + C + I) or multiplicatively (Y<sub>t</sub> = T × S × C × I).</p>
+        <div class="plain-box"><div class="plain-box-title">Intuition</div><p>Remember <strong>T-S-C-I</strong>: long-term slope (Trend), every-summer spike (Seasonality), multi-year recession waves (Cycle), and random hiccups (Irregular noise).</p></div>
+    </div>
+</div>
+
+<div class="qa-block" id="q58">
+    <div class="question-label">Q58 — Define <span class="pyq-badge">AKTU 2024 Q1b</span></div>
+    <div class="question-text">What is a Decision Tree?</div>
+    <div class="answer-body">
+        <p>A <strong>Decision Tree</strong> is a supervised, non-parametric machine learning model used for classification and regression that represents decisions as a hierarchical flowchart tree. Each <em>internal node</em> tests an attribute (chosen using Entropy/Information Gain or Gini Impurity), each <em>branch</em> represents a test outcome, and each <em>leaf node</em> assigns a final class label or predicted value.</p>
+        <div class="plain-box"><div class="plain-box-title">Intuition</div><p>It's a game of "20 Questions" drawn as a tree: each yes/no question splits the data until you reach a clear answer at the bottom leaf.</p></div>
+    </div>
+</div>
+
+<div class="qa-block" id="q59">
+    <div class="question-label">Q59 — Define <span class="pyq-badge">AKTU 2024 Q1d</span></div>
+    <div class="question-text">What do you mean by Learning Rate in neural networks?</div>
+    <div class="answer-body">
+        <p>The <strong>Learning Rate (η)</strong> is a positive scalar hyperparameter in gradient descent (<code>w ← w − η · ∂L/∂w</code>) that controls the step size by which network weights are updated during each training iteration. If η is <em>too high</em>, training overshoots the minimum and diverges; if η is <em>too low</em>, convergence is painfully slow or gets stuck in poor local minima.</p>
+        <div class="plain-box"><div class="plain-box-title">Intuition</div><p>Walking downhill blindfolded to find the lowest valley: Learning Rate is the size of each stride — too huge and you jump over the valley, too tiny and it takes forever.</p></div>
+    </div>
+</div>
+</section>
+
+<!-- =================== UNIT III =================== -->
+<section id="unit3-questions" aria-labelledby="unit3-heading">
+<h2 id="unit3-heading">Unit III — Short Answers (Mining Data Streams)</h2>
+<p class="chapter-links">Review the theory in <a href="unit3.html">Unit III: Mining Data Streams</a>.</p>
+<nav class="question-index" aria-label="Unit III short answer index">
+    <ul>
+        <li><a href="#q60">Q60 · Data streams &amp; example (2026)</a></li>
+        <li><a href="#q61">Q61 · Real-time analysis (2024)</a></li>
+        <li><a href="#q62">Q62 · Sentiment analysis (2023/2024)</a></li>
+        <li><a href="#q63">Q63 · Real-time sentiment challenges (2025)</a></li>
+        <li><a href="#q64">Q64 · Problems in Flajolet-Martin (2023)</a></li>
+        <li><a href="#q65">Q65 · Stream data model &amp; decaying window (2024)</a></li>
+    </ul>
+</nav>
+
+<div class="qa-block" id="q60">
+    <div class="question-label">Q60 — Define <span class="pyq-badge">AKTU 2026 Q1e</span></div>
+    <div class="question-text">Define data streams with one real-time example.</div>
+    <div class="answer-body">
+        <p>A <strong>data stream</strong> is a continuous, unbounded, high-velocity, and time-ordered sequence of data elements arriving in real time that cannot be stored entirely in memory and must be processed online in a single pass.</p>
+        <p><strong>Real-time example:</strong> Live credit-card transaction feeds processed by a bank's fraud-detection engine (thousands of swipes per second checked instantaneously for anomalous spending).</p>
+        <div class="plain-box"><div class="plain-box-title">Intuition</div><p>Unlike a static Excel sheet, a data stream is a non-stop live conveyor belt of data (like live stock prices or UPI payments) that you must inspect on the fly.</p></div>
+    </div>
+</div>
+
+<div class="qa-block" id="q61">
+    <div class="question-label">Q61 — Define <span class="pyq-badge">AKTU 2024 Q1e</span></div>
+    <div class="question-text">What is real-time analysis?</div>
+    <div class="answer-body">
+        <p><strong>Real-time analysis</strong> is the immediate ingestion, processing, and querying of streaming data within milliseconds to seconds of generation so systems can trigger automated decisions or alerts instantly (e.g., blocking fraudulent payments, dynamic surge pricing, or live network intrusion detection).</p>
+        <div class="plain-box"><div class="plain-box-title">Intuition</div><p>Analyzing events <em>the exact second they happen</em> instead of waiting until midnight to run a batch report.</p></div>
+    </div>
+</div>
+
+<div class="qa-block" id="q62">
+    <div class="question-label">Q62 — Define <span class="pyq-badge">AKTU 2023 Q1e</span> <span class="pyq-badge">AKTU 2024 Q1g</span></div>
+    <div class="question-text">What is sentiment analysis?</div>
+    <div class="answer-body">
+        <p><strong>Sentiment analysis</strong> (opinion mining) is a Natural Language Processing (NLP) and text-analytics technique that automatically classifies the emotional polarity of subjective text — such as tweets, product reviews, or news headlines — as <strong>positive, negative, or neutral</strong> to gauge public opinion and brand perception.</p>
+        <div class="plain-box"><div class="plain-box-title">Intuition</div><p>Teaching a computer to read customer reviews or tweets and automatically score whether people are happy, angry, or neutral.</p></div>
+    </div>
+</div>
+
+<div class="qa-block" id="q63">
+    <div class="question-label">Q63 — Analyze <span class="pyq-badge">AKTU 2025 Q1e</span></div>
+    <div class="question-text">Analyze the challenges of real-time sentiment analysis.</div>
+    <div class="answer-body">
+        <p>Key challenges include: (1) <strong>Sarcasm, slang, emojis, and code-mixing</strong> that fool lexicon or simple ML classifiers; (2) <strong>High velocity &amp; bursty spikes</strong> (e.g., live sports/breaking news) requiring low-latency stream processing; (3) <strong>Concept drift</strong> as trending hashtags and vocabulary shift rapidly; and (4) <strong>Noisy, multilingual text</strong> with bots and spam.</p>
+        <div class="plain-box"><div class="plain-box-title">Intuition</div><p>Computers struggle when live tweets use sarcasm ("Great, another crash!"), Hinglish slang, emojis, and sudden viral spikes at 10,000 posts per second.</p></div>
+    </div>
+</div>
+
+<div class="qa-block" id="q64">
+    <div class="question-label">Q64 — Explain <span class="pyq-badge">AKTU 2023 Q1f</span></div>
+    <div class="question-text">What are the problems in the Flajolet-Martin (FM) algorithm?</div>
+    <div class="answer-body">
+        <p>The Flajolet-Martin algorithm estimates distinct elements as <code>2<sup>R</sup></code> (where R is the maximum trailing zeros of hashed values), but suffers from: (1) <strong>High variance</strong> — a single lucky hash with many trailing zeros doubles or quadruples the estimate; (2) <strong>Overestimation bias</strong> (expected value is biased by factor φ ≈ 0.77351); and (3) <strong>Dependence on uniform hash quality</strong>. These are mitigated using multiple hash functions with the <em>median-of-means</em> technique.</p>
+        <div class="plain-box"><div class="plain-box-title">Intuition</div><p>Because FM estimates in jumps of 2<sup>R</sup> (2, 4, 8, 16…), one lucky hash ruins the guess — so we run many hashes, average them in groups, and take the median.</p></div>
+    </div>
+</div>
+
+<div class="qa-block" id="q65">
+    <div class="question-label">Q65 — Define <span class="pyq-badge">AKTU 2024 Q1f</span></div>
+    <div class="question-text">Define a stream data model and a decaying window.</div>
+    <div class="answer-body">
+        <p>A <strong>stream data model</strong> represents incoming data as continuous, timestamped tuple streams processed by standing queries over bounded working storage (RAM) and archival storage (disk). A <strong>decaying window</strong> weights elements exponentially by age — multiplying the existing sum by <code>(1 − c)</code> at each arrival — so recent items have high influence while older items smoothly fade away in O(1) memory.</p>
+        <div class="plain-box"><div class="plain-box-title">Intuition</div><p>A decaying window acts like human memory: today's trending songs count heavily, while last week's songs gradually fade out instead of disappearing abruptly.</p></div>
+    </div>
+</div>
+</section>
+
+<!-- =================== UNIT IV =================== -->
+<section id="unit4-questions" aria-labelledby="unit4-heading">
+<h2 id="unit4-heading">Unit IV — Short Answers (Frequent Itemsets &amp; Clustering)</h2>
+<p class="chapter-links">Review the theory in <a href="unit4.html">Unit IV: Frequent Itemsets &amp; Clustering</a>.</p>
+<nav class="question-index" aria-label="Unit IV short answer index">
+    <ul>
+        <li><a href="#q66">Q66 · Market Basket Analysis (2023)</a></li>
+        <li><a href="#q67">Q67 · Frequent itemset mining (2026)</a></li>
+        <li><a href="#q68">Q68 · Hierarchical clustering (2023)</a></li>
+        <li><a href="#q69">Q69 · Methods of clustering (2024)</a></li>
+        <li><a href="#q70">Q70 · CLIQUE &amp; ProCLUS (2025)</a></li>
+        <li><a href="#q71">Q71 · Apriori property (anti-monotonicity)</a></li>
+    </ul>
+</nav>
+
+<div class="qa-block" id="q66">
+    <div class="question-label">Q66 — Define <span class="pyq-badge">AKTU 2023 Q1g</span></div>
+    <div class="question-text">What is Market Basket Analysis?</div>
+    <div class="answer-body">
+        <p><strong>Market Basket Analysis (MBA)</strong> is a data-mining association technique that discovers combinations of items frequently purchased together in customer transactions (baskets). Using rules like <code>{Bread, Butter} → {Milk}</code> evaluated by Support, Confidence, and Lift, retailers optimize shelf placement, cross-selling, and bundle promotions.</p>
+        <div class="plain-box"><div class="plain-box-title">Intuition</div><p>Checking millions of supermarket receipts to discover "people who buy chips almost always buy soda too," so stores place them side by side.</p></div>
+    </div>
+</div>
+
+<div class="qa-block" id="q67">
+    <div class="question-label">Q67 — Define <span class="pyq-badge">AKTU 2026 Q1f</span></div>
+    <div class="question-text">What is frequent itemset mining?</div>
+    <div class="answer-body">
+        <p><strong>Frequent itemset mining</strong> is the process of identifying all subsets of items whose occurrence frequency (<strong>support</strong>) across a transaction database meets or exceeds a user-defined minimum support threshold (<code>min_sup</code>). It is the foundational first step of association rule mining (implemented via Apriori, PCY, or FP-Growth).</p>
+        <div class="plain-box"><div class="plain-box-title">Intuition</div><p>Finding every popular combo of items that shows up in shopping carts at least <em>X</em> times.</p></div>
+    </div>
+</div>
+
+<div class="qa-block" id="q68">
+    <div class="question-label">Q68 — Explain <span class="pyq-badge">AKTU 2023 Q1h</span></div>
+    <div class="question-text">Explain the hierarchical method of clustering.</div>
+    <div class="answer-body">
+        <p><strong>Hierarchical clustering</strong> builds a multi-level nested tree of clusters called a <strong>dendrogram</strong> without needing the number of clusters <em>K</em> beforehand. It operates in two ways: (1) <strong>Agglomerative (bottom-up)</strong> — starts with each point as its own cluster and iteratively merges the closest pair using Single, Complete, or Average linkage; (2) <strong>Divisive (top-down)</strong> — starts with all points in one cluster and recursively splits them.</p>
+        <div class="plain-box"><div class="plain-box-title">Intuition</div><p>It builds a family-tree diagram of your data; you simply draw a horizontal cut across the tree at whatever level gives the number of groups you want.</p></div>
+    </div>
+</div>
+
+<div class="qa-block" id="q69">
+    <div class="question-label">Q69 — List <span class="pyq-badge">AKTU 2024 Q1h</span></div>
+    <div class="question-text">List various methods/types of clustering.</div>
+    <div class="answer-body">
+        <ol>
+            <li><strong>Partitioning Methods:</strong> Divide data into <em>K</em> disjoint groups (e.g., K-Means, K-Medoids / PAM).</li>
+            <li><strong>Hierarchical Methods:</strong> Build a nested dendrogram (Agglomerative, Divisive, CURE).</li>
+            <li><strong>Density-Based Methods:</strong> Group dense regions separated by sparse noise (e.g., DBSCAN, OPTICS).</li>
+            <li><strong>Grid-Based &amp; Subspace Methods:</strong> Quantize space into cells or subspaces (e.g., CLIQUE, ProCLUS, STING).</li>
+            <li><strong>Stream &amp; Model-Based Methods:</strong> CluStream, BFR, Gaussian Mixture Models (GMM).</li>
+        </ol>
+        <div class="plain-box"><div class="plain-box-title">Intuition</div><p>Remember 4 big families: <strong>Partition</strong> (K-Means), <strong>Tree</strong> (Hierarchical), <strong>Density</strong> (DBSCAN), and <strong>Grid/Subspace</strong> (CLIQUE).</p></div>
+    </div>
+</div>
+
+<div class="qa-block" id="q70">
+    <div class="question-label">Q70 — Explain <span class="pyq-badge">AKTU 2025 Q1f</span></div>
+    <div class="question-text">How do methods like CLIQUE and ProCLUS overcome traditional clustering limitations?</div>
+    <div class="answer-body">
+        <p>Traditional algorithms like K-Means compute distances across <em>all</em> dimensions, which fails in high-dimensional data due to the <strong>curse of dimensionality</strong> (distances become uniform and irrelevant attributes mask clusters). <strong>CLIQUE</strong> (bottom-up grid/density) and <strong>ProCLUS</strong> (top-down projected k-medoids) perform <strong>subspace clustering</strong> — automatically discovering clusters hidden in specific lower-dimensional subsets of attributes while ignoring noisy dimensions.</p>
+        <div class="plain-box"><div class="plain-box-title">Intuition</div><p>Instead of comparing customers on all 100 columns at once (which fails), CLIQUE and ProCLUS zoom in on only the 3–4 columns where a real group actually exists.</p></div>
+    </div>
+</div>
+
+<div class="qa-block" id="q71">
+    <div class="question-label">Q71 — State</div>
+    <div class="question-text">State the Apriori property (anti-monotonicity principle).</div>
+    <div class="answer-body">
+        <p>The <strong>Apriori property (anti-monotonicity)</strong> states that <em>all non-empty subsets of a frequent itemset must also be frequent</em>. Equivalently, if an itemset is infrequent (below minimum support), none of its supersets can ever be frequent — allowing the Apriori algorithm to prune huge branches of candidate combinations without scanning the database.</p>
+        <div class="plain-box"><div class="plain-box-title">Intuition</div><p>If "Truffle Oil" is barely bought on its own, then "{Truffle Oil, Pasta}" can NEVER be a bestseller — so don't even bother counting it!</p></div>
+    </div>
+</div>
+</section>
+
+<!-- =================== UNIT V =================== -->
+<section id="unit5-questions" aria-labelledby="unit5-heading">
+<h2 id="unit5-heading">Unit V — Short Answers (Data Visualization &amp; Human Vision)</h2>
+<p class="chapter-links">Review the theory in <a href="unit5.html">Unit V: Data Visualization</a>.</p>
+<nav class="question-index" aria-label="Unit V short answer index">
+    <ul>
+        <li><a href="#q72">Q72 · Two principles of human vision (2026)</a></li>
+        <li><a href="#q73">Q73 · Static vs dynamic visualizations (2025)</a></li>
+        <li><a href="#q74">Q74 · Pre-attentive processing</a></li>
+        <li><a href="#q75">Q75 · Tufte's Lie Factor</a></li>
+        <li><a href="#q76">Q76 · Visual objects vs data objects</a></li>
+        <li><a href="#q77">Q77 · Stages of data visualization (2026)</a></li>
+    </ul>
+</nav>
+
+<div class="qa-block" id="q72">
+    <div class="question-label">Q72 — State <span class="pyq-badge">AKTU 2026 Q1g</span></div>
+    <div class="question-text">State two principles of human vision used in data visualization.</div>
+    <div class="answer-body">
+        <ol>
+            <li><strong>Pre-attentive Processing:</strong> Low-level visual features such as color hue, length, size, and orientation are detected automatically in parallel by the human eye in under 250 milliseconds — used to make outliers or KPIs pop out immediately.</li>
+            <li><strong>Gestalt Principles of Perceptual Organization:</strong> The brain instinctively groups visual elements by <em>Proximity</em> (nearness), <em>Similarity</em> (matching color/shape), <em>Enclosure</em> (borders), and <em>Continuity</em> — guiding clean chart layout and visual grouping.</li>
+        </ol>
+        <div class="plain-box"><div class="plain-box-title">Intuition</div><p>Write these two golden terms: <strong>Pre-attentive Processing</strong> (instant pop-out in &lt;0.25s) and <strong>Gestalt Principles</strong> (brain auto-grouping nearby/similar shapes).</p></div>
+    </div>
+</div>
+
+<div class="qa-block" id="q73">
+    <div class="question-label">Q73 — Compare <span class="pyq-badge">AKTU 2025 Q1g</span></div>
+    <div class="question-text">What are the trade-offs between static and dynamic visualizations?</div>
+    <div class="answer-body">
+        <p><strong>Static visualizations</strong> (printed charts, PDFs, PNGs) are lightweight, portable, easy to annotate for storytelling, and require zero compute — but they cannot filter, zoom, or handle massive high-dimensional datasets. <strong>Dynamic (interactive) visualizations</strong> (Tableau, D3.js, Power BI) allow live filtering, drill-down, tooltips, and real-time streaming updates — but require higher rendering compute, browser/software support, and can overwhelm users if poorly designed.</p>
+        <div class="plain-box"><div class="plain-box-title">Intuition</div><p>Static = fixed photo (easy to print and tell one clear story); Dynamic = interactive map (lets you zoom and explore huge data, but heavier to build and run).</p></div>
+    </div>
+</div>
+
+<div class="qa-block" id="q74">
+    <div class="question-label">Q74 — Define</div>
+    <div class="question-text">What is pre-attentive processing in visual perception?</div>
+    <div class="answer-body">
+        <p><strong>Pre-attentive processing</strong> is the rapid, subconscious detection of elementary visual attributes (such as color hue, bar length, spatial position, enclosure, or orientation) by the human visual cortex in <strong>under 200–250 milliseconds</strong>, prior to conscious eye scanning. Designers use it to highlight critical anomalies without forcing readers to read every number.</p>
+        <div class="plain-box"><div class="plain-box-title">Intuition</div><p>Spotting one bright red dot among 100 grey dots instantly — your eye catches it before your brain even starts counting.</p></div>
+    </div>
+</div>
+
+<div class="qa-block" id="q75">
+    <div class="question-label">Q75 — Define</div>
+    <div class="question-text">What is Tufte's Lie Factor in data visualization?</div>
+    <div class="answer-body">
+        <p><strong>Tufte's Lie Factor</strong> quantifies graphical integrity by comparing the visual change shown in a chart to the actual numerical change in the data: <code>Lie Factor = (Size of effect shown in graphic) / (Size of effect in data)</code>. An honest chart has a Lie Factor between <strong>0.95 and 1.05</strong>; values far from 1.0 (e.g., from truncated Y-axes or 3D scaling) indicate visual distortion.</p>
+        <div class="plain-box"><div class="plain-box-title">Intuition</div><p>A chart's "honesty meter": if sales grew 2× but the bar looks 6× taller, Lie Factor = 3 (deceptive!). Honest charts stay close to 1.0.</p></div>
+    </div>
+</div>
+
+<div class="qa-block" id="q76">
+    <div class="question-label">Q76 — Differentiate</div>
+    <div class="question-text">Differentiate between visual objects and data objects.</div>
+    <div class="answer-body">
+        <p>A <strong>data object</strong> is an abstract record or entity in a dataset with raw attribute values (e.g., <code>{City: "Lucknow", Sales: 45L, Growth: +12%}</code>). A <strong>visual object</strong> is the concrete graphical mark rendered on screen (e.g., a green bar of height 45 px) created by mapping data object attributes onto visual channels (position, length, color).</p>
+        <div class="plain-box"><div class="plain-box-title">Intuition</div><p>Data object = the raw row in Excel; Visual object = the bar, dot, or slice drawn on screen to represent that row.</p></div>
+    </div>
+</div>
+
+<div class="qa-block" id="q77">
+    <div class="question-label">Q77 — List <span class="pyq-badge">AKTU 2026 Q7a</span></div>
+    <div class="question-text">List the stages of data visualization in brief.</div>
+    <div class="answer-body">
+        <p>According to Card, Mackinlay &amp; Shneiderman's Visualization Reference Model, the four stages are: (1) <strong>Data Acquisition &amp; Preprocessing</strong> (cleaning raw data into structured tables); (2) <strong>Visual Mapping</strong> (encoding attributes into marks &amp; channels); (3) <strong>View Transformation / Rendering</strong> (drawing geometry, layout, and axes on screen); and (4) <strong>Human Interaction &amp; Perception</strong> (zooming, filtering, and deriving insight).</p>
+        <div class="plain-box"><div class="plain-box-title">Intuition</div><p>4 steps: <strong>Clean Data → Map to Shapes/Colors → Draw on Screen → Interact &amp; Understand</strong>.</p></div>
+    </div>
+</div>
 </section>
 
 <footer class="chapter-footer">
+    <p>Keep studying: <a href="long-answers.html">Long answers &amp; numericals (64 Qs)</a> · <a href="pyq.html">AKTU Past Papers</a> · <a href="glossary.html">Glossary</a></p>
+</footer>
     <p>Keep studying: <a href="long-answers.html">Long answers (Q5, Q18–Q40)</a> · <a href="#unit1-questions">Unit I index</a> · <a href="#unit2-questions">Unit II index</a></p>
 </footer>
 </main>

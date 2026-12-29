@@ -55,6 +55,12 @@
      1. REGRESSION MODELS
      ===================================================================== -->
 <h2 id="regression">1. Regression Models</h2>
+<div class="plain-box">
+    <div class="plain-box-title">Intuition</div>
+    <p><strong>Regression predicts a continuous number</strong> (like house price or exam score) by fitting the best line/curve through past data. <em>OLS</em> finds the line with the smallest squared errors; <em>R²</em> tells what % of the price variation your model explains; <em>Logistic Regression</em> uses an S-curve (sigmoid) to predict Yes/No probabilities.</p>
+    <div class="exam-keywords"><span class="exam-keywords-label">Key Terms:</span><span class="kw-chip">OLS</span><span class="kw-chip">Gauss-Markov (BLUE)</span><span class="kw-chip">Homoscedasticity</span><span class="kw-chip">Multicollinearity (VIF)</span><span class="kw-chip">R² & Adjusted R²</span><span class="kw-chip">Logistic Regression</span></div>
+</div>
+
 <p class="section-intro">Use regression to predict a numerical outcome or quantify conditional associations; logistic regression instead predicts a class probability.</p>
 <p class="chapter-links">Practice: <a href="short-answers.html#q17">Q17 · definition and uses</a> · <a href="long-answers.html#q22">Q22 · model types</a> · <a href="long-answers.html#q27">Q27 · multiple predictors</a>.</p>
 
@@ -195,6 +201,12 @@
      2. MULTIVARIATE ANALYSIS
      ===================================================================== -->
 <h2 id="multivariate">2. Multivariate Analysis</h2>
+<div class="plain-box">
+    <div class="plain-box-title">Intuition</div>
+    <p><em>Univariate</em> looks at 1 column (e.g., just salary). <em>Bivariate</em> checks 2 columns (experience vs. salary). <em>Multivariate</em> analyzes 3+ columns together at once so you don't miss hidden interactions — though too many columns trigger the <strong>Curse of Dimensionality</strong>.</p>
+    <div class="exam-keywords"><span class="exam-keywords-label">Key Terms:</span><span class="kw-chip">Univariate vs Bivariate vs Multivariate</span><span class="kw-chip">Covariance Matrix</span><span class="kw-chip">Curse of Dimensionality</span><span class="kw-chip">MANOVA / PCA</span></div>
+</div>
+
 <p class="section-intro">Study variables jointly instead of one at a time: correlations, multiple predictors and latent factors reveal different kinds of structure.</p>
 <p class="chapter-links">Practice: <a href="short-answers.html#q9">Q9 · why it matters</a> · <a href="long-answers.html#q32">Q32 · univariate vs multivariate</a> · <a href="long-answers.html#q33">Q33 · mixed-method design</a>.</p>
 
@@ -288,7 +300,17 @@
 <!-- =====================================================================
      3. BAYESIAN MODELING AND NETWORKS
      ===================================================================== -->
+
+<h3 id="high-dim-multivariate">Challenges of Multivariate Analysis in High-Dimensional Datasets (AKTU 2025 Q4a)</h3>
+<p>When the number of variables <em>p</em> approaches or exceeds sample size <em>n</em>, multivariate analysis suffers from the <strong>Curse of Dimensionality</strong>: (1) <strong>Data Sparsity</strong> — points spread far apart in volume, requiring exponentially more samples; (2) <strong>Distance Concentration</strong> — Euclidean distances between nearest and farthest points converge; (3) <strong>Severe Multicollinearity</strong> — singular covariance matrices (X<sup>T</sup>X becomes non-invertible); (4) <strong>Overfitting &amp; Spurious Correlations</strong>; and (5) <strong>O(p³) Computational Cost</strong>. Solutions include <strong>PCA / Factor Analysis</strong>, <strong>L1 (Lasso) &amp; L2 (Ridge) Regularization</strong>, <strong>Feature Selection</strong>, and <strong>Subspace Clustering (CLIQUE/ProCLUS)</strong>.</p>
+
 <h2 id="bayesian">3. Bayesian Modeling and Bayesian Networks</h2>
+<div class="plain-box">
+    <div class="plain-box-title">Intuition</div>
+    <p><strong>Bayesian thinking = updating your belief when new clues arrive.</strong> Start with a <em>Prior</em> guess, multiply by how likely the clue is (<em>Likelihood</em>), and get an updated <em>Posterior</em> probability. A <strong>Bayesian Network</strong> draws these cause-and-effect links as a one-way arrow graph (DAG) with mini probability tables (CPTs).</p>
+    <div class="exam-keywords"><span class="exam-keywords-label">Key Terms:</span><span class="kw-chip">Prior / Likelihood / Posterior</span><span class="kw-chip">Naive Bayes</span><span class="kw-chip">DAG</span><span class="kw-chip">Conditional Probability Table (CPT)</span><span class="kw-chip">d-Separation</span></div>
+</div>
+
 <p class="section-intro">Bayesian inference updates a prior with evidence; a Bayesian network organizes the joint distribution using a directed acyclic graph.</p>
 <p class="chapter-links">Practice: <a href="short-answers.html#q16">Q16 · network components</a> · <a href="long-answers.html#q25">Q25 · Bayesian modeling</a>.</p>
 
@@ -392,6 +414,12 @@
      4. SUPPORT VECTOR MACHINE (SVM)
      ===================================================================== -->
 <h2 id="svm">4. Support Vector Machine (SVM) and Kernel Methods</h2>
+<div class="plain-box">
+    <div class="plain-box-title">Intuition</div>
+    <p>Imagine separating red and blue marbles on a table with the <strong>widest possible ruler (maximum margin)</strong>. Only the few marbles touching the ruler's edge matter — those are <strong>Support Vectors</strong>. If marbles are tangled in circles, the <strong>Kernel Trick</strong> (like RBF) lifts them into 3D so a flat sheet slices them cleanly!</p>
+    <div class="exam-keywords"><span class="exam-keywords-label">Key Terms:</span><span class="kw-chip">Optimal Hyperplane</span><span class="kw-chip">Geometric Margin</span><span class="kw-chip">Support Vectors</span><span class="kw-chip">Slack Variables (C)</span><span class="kw-chip">Kernel Trick</span><span class="kw-chip">RBF / Polynomial</span><span class="kw-chip">Mercer's Condition</span></div>
+</div>
+
 <p class="section-intro">First understand the linear maximum-margin boundary; then see how kernels produce nonlinear boundaries in input space.</p>
 <p class="chapter-links">Practice: <a href="short-answers.html#q14">Q14 · nonlinear classification</a> · <a href="long-answers.html#q29">Q29 · kernel functions</a> · <a href="long-answers.html#q39">Q39 · SVM and kernels</a>.</p>
 
@@ -561,6 +589,12 @@
      5. TIME SERIES ANALYSIS
      ===================================================================== -->
 <h2 id="time-series">5. Time Series Analysis</h2>
+<div class="plain-box">
+    <div class="plain-box-title">Intuition</div>
+    <p>Time series data is ordered by clock/calendar (stock prices, daily temperature). Split it into 4 pieces: <strong>Trend</strong> (long-term direction), <strong>Seasonality</strong> (repeating yearly/weekly pattern), <strong>Cycle</strong> (economic waves), and <strong>Noise</strong>. Make it flat/steady (<em>Stationary</em>) via differencing before applying <strong>ARIMA</strong>; for chaotic systems (weather), use nonlinear phase-space &amp; <em>Lyapunov exponents</em>.</p>
+    <div class="exam-keywords"><span class="exam-keywords-label">Key Terms:</span><span class="kw-chip">Trend / Seasonality / Cycle / Noise</span><span class="kw-chip">Stationarity (ADF)</span><span class="kw-chip">ACF / PACF</span><span class="kw-chip">ARIMA(p,d,q)</span><span class="kw-chip">Takens' Embedding</span><span class="kw-chip">Lyapunov Exponent</span></div>
+</div>
+
 <p class="section-intro">Time order matters: identify trend and seasonality, then distinguish linear dependence on past values from state-dependent nonlinear dynamics.</p>
 <p class="chapter-links">Practice: <a href="short-answers.html#q12">Q12 · time-dependent data</a> · <a href="long-answers.html#q26">Q26 · linear vs nonlinear</a> · <a href="long-answers.html#q33">Q33 · method selection</a>.</p>
 
@@ -691,6 +725,12 @@
      6. RULE INDUCTION
      ===================================================================== -->
 <h2 id="rule-induction">6. Rule Induction</h2>
+<div class="plain-box">
+    <div class="plain-box-title">Intuition</div>
+    <p>Instead of a "black box," Rule Induction learns human-readable <strong>IF-THEN rules</strong> (e.g., <em>IF Income &gt; 50k AND Credit = Good THEN Loan = Approved</em>) using <strong>Sequential Covering</strong>: learn one accurate rule, remove the rows it covers, and repeat on the rest.</p>
+    <div class="exam-keywords"><span class="exam-keywords-label">Key Terms:</span><span class="kw-chip">IF-THEN Antecedent/Consequent</span><span class="kw-chip">Sequential Covering</span><span class="kw-chip">Coverage & Accuracy</span><span class="kw-chip">PRISM & RIPPER</span></div>
+</div>
+
 <p class="section-intro">Turn data into readable IF–THEN conditions; check both how often a rule applies and how often its conclusion is correct.</p>
 <p class="chapter-links">Practice: <a href="short-answers.html#q13">Q13 · rule example</a> · <a href="long-answers.html#q30">Q30 · concepts and types</a>.</p>
 
@@ -730,6 +770,12 @@ OTHERWISE THEN credit_risk = MEDIUM</pre>
      7. NEURAL NETWORKS
      ===================================================================== -->
 <h2 id="neural-networks">7. Neural Networks</h2>
+<div class="plain-box">
+    <div class="plain-box-title">Intuition</div>
+    <p>A neural network is layers of simple math switches (perceptrons) that multiply inputs by weights, add a bias, and pass through an activation curve (ReLU/Sigmoid). During training, <strong>Backpropagation</strong> sends error backward to tweak weights by step size <strong>Learning Rate (η)</strong>. In <strong>Competitive Learning (SOM)</strong>, neurons compete and only the "winner" updates!</p>
+    <div class="exam-keywords"><span class="exam-keywords-label">Key Terms:</span><span class="kw-chip">Perceptron & MLP</span><span class="kw-chip">Activation Functions</span><span class="kw-chip">Backpropagation</span><span class="kw-chip">Learning Rate (η)</span><span class="kw-chip">Overfitting / Dropout</span><span class="kw-chip">Competitive Learning (WTA / SOM)</span></div>
+</div>
+
 <p class="section-intro">Separate supervised weight updates and generalization from unsupervised competitive learning, where neurons specialize without labels.</p>
 <p class="chapter-links">Practice: <a href="short-answers.html#q10">Q10 · competitive learning</a> · <a href="long-answers.html#q28">Q28 · SVM vs networks</a> · <a href="long-answers.html#q40">Q40 · learning and generalization</a> · <a href="long-answers.html#q46">Q46 · Generalization &amp; Overfitting Factors</a> · <a href="long-answers.html#q50">Q50 · 3 NN Learning Paradigms</a>.</p>
 
@@ -1019,6 +1065,12 @@ OTHERWISE THEN credit_risk = MEDIUM</pre>
      8. PRINCIPAL COMPONENT ANALYSIS (PCA)
      ===================================================================== -->
 <h2 id="pca">8. Principal Component Analysis (PCA)</h2>
+<div class="plain-box">
+    <div class="plain-box-title">Intuition</div>
+    <p><strong>PCA is smart data compression.</strong> If you have 50 overlapping columns, PCA rotates your axes to find the top 2–3 new directions (<strong>Eigenvectors</strong>) that keep the most spread/information (<strong>Eigenvalues</strong>), throwing away noise and speeding up ML models.</p>
+    <div class="exam-keywords"><span class="exam-keywords-label">Key Terms:</span><span class="kw-chip">Standardization</span><span class="kw-chip">Covariance Matrix</span><span class="kw-chip">Eigenvalues & Eigenvectors</span><span class="kw-chip">Explained Variance</span><span class="kw-chip">Scree Plot</span><span class="kw-chip">Linear Autoencoder</span></div>
+</div>
+
 <p class="section-intro">PCA rotates centered data onto variance-ranked orthogonal directions; compare its linear representation with learned neural-network bottlenecks.</p>
 <p class="chapter-links">Practice: <a href="short-answers.html#q11">Q11 · PCA definition</a> · <a href="long-answers.html#q20">Q20 · steps and example</a> · <a href="long-answers.html#q33">Q33 · PCA in a pipeline</a> · <a href="long-answers.html#q47">Q47 · Relationship between PCA &amp; Neural Networks (Autoencoders &amp; GHA)</a>.</p>
 
@@ -1211,6 +1263,12 @@ OTHERWISE THEN credit_risk = MEDIUM</pre>
      9. FUZZY LOGIC
      ===================================================================== -->
 <h2 id="fuzzy-logic">9. Fuzzy Logic</h2>
+<div class="plain-box">
+    <div class="plain-box-title">Intuition</div>
+    <p>Normal computer logic is strict: 30°C is either "Hot (1)" or "Not Hot (0)". <strong>Fuzzy Logic</strong> allows shades of truth — 30°C can be <em>0.7 Warm and 0.3 Hot</em>! A Fuzzy Inference System runs 4 steps: <strong>Fuzzify → Apply IF-THEN Rules → Aggregate → Defuzzify (Centroid)</strong>.</p>
+    <div class="exam-keywords"><span class="exam-keywords-label">Key Terms:</span><span class="kw-chip">Membership Function μ(x)</span><span class="kw-chip">Mamdani vs Sugeno</span><span class="kw-chip">Fuzzification & Defuzzification</span><span class="kw-chip">Grid-Based Fuzzy Model</span><span class="kw-chip">Fuzzy Decision Tree</span><span class="kw-chip">ANFIS</span></div>
+</div>
+
 <p class="section-intro">Fuzzy membership expresses graded category fit; learn how to derive membership functions and interpretable rules or trees from observations.</p>
 <p class="chapter-links">Practice: <a href="short-answers.html#q8">Q8 · Fuzzy logic short note</a> · <a href="long-answers.html#q48">Q48 · Fuzzy Inference System (FIS) Architecture &amp; Worked Example</a> · <a href="long-answers.html#q49">Q49 · Extracting Fuzzy Models &amp; Crisp vs Fuzzy Trees</a> · <a href="long-answers.html#q30">Q30 · Compare crisp rule induction</a>.</p>
 
@@ -1365,7 +1423,21 @@ OTHERWISE THEN credit_risk = MEDIUM</pre>
 <!-- =====================================================================
      10. STOCHASTIC SEARCH
      ===================================================================== -->
+
+<h3 id="grid-based-fuzzy-model">Grid-Based Fuzzy Model (AKTU 2023 Q2b)</h3>
+<p>A <strong>Grid-Based Fuzzy Model</strong> partitions each input variable's universe of discourse independently into a fixed number of fuzzy linguistic intervals (e.g., <em>Low, Medium, High</em>), forming a regular multidimensional Cartesian grid of fuzzy cells. Each grid cell corresponds to one fuzzy IF-THEN rule (e.g., <code>IF x₁ is Low AND x₂ is High THEN y is Medium</code>), and data points falling inside each cell determine the rule consequent (as in the Wang-Mendel method or grid-partitioned ANFIS).</p>
+<ul>
+    <li><strong>Advantage:</strong> Completely transparent, easy to interpret linguistically, and covers the entire input domain systematically.</li>
+    <li><strong>Limitation (Rule Explosion):</strong> With <em>d</em> input variables and <em>m</em> fuzzy sets per variable, total rules grow exponentially as <strong>m<sup>d</sup></strong> (e.g., 5 inputs × 5 sets = 3,125 rules), making clustering-based fuzzy models preferable for high-dimensional problems.</li>
+</ul>
+
 <h2 id="stochastic-search">10. Stochastic Search and Optimization</h2>
+<div class="plain-box">
+    <div class="plain-box-title">Intuition</div>
+    <p>Regular gradient descent gets trapped in small valleys (local minima). <strong>Stochastic Search</strong> uses smart randomness to jump out and find the true global best: <strong>Genetic Algorithms</strong> mimic Darwinian evolution (crossover/mutation), <strong>Simulated Annealing</strong> mimics cooling metal, and <strong>PSO</strong> mimics flocking birds.</p>
+    <div class="exam-keywords"><span class="exam-keywords-label">Key Terms:</span><span class="kw-chip">Exploration vs Exploitation</span><span class="kw-chip">No Free Lunch Theorem</span><span class="kw-chip">Genetic Algorithms</span><span class="kw-chip">Simulated Annealing</span><span class="kw-chip">Particle Swarm Optimization (PSO)</span></div>
+</div>
+
 <p class="section-intro">When exhaustive or gradient-based search is impractical, use random proposals and an objective function to explore candidate solutions.</p>
 <p class="chapter-links">Practice: <a href="short-answers.html#q15">Q15 · definition and application</a> · <a href="short-answers.html#q45">Q45 · stochastic vs deterministic search</a> · <a href="long-answers.html#q33">Q33 · choose methods for a dataset</a>.</p>
 
@@ -1430,6 +1502,12 @@ OTHERWISE THEN credit_risk = MEDIUM</pre>
      11. INTEGRATED ANALYTICAL ARCHITECTURE
      ===================================================================== -->
 <h2 id="integrated-approach">11. Integrated Analytical Architecture: Multivariate &amp; Time-Dependent Datasets</h2>
+<div class="plain-box">
+    <div class="plain-box-title">Intuition</div>
+    <p>Real-world datasets are both multi-column AND time-ordered. Combine tools in order: <strong>1. Time Series</strong> (remove trend/seasonality) → <strong>2. PCA</strong> (shrink correlated columns) → <strong>3. Regression</strong> (baseline linear forecast) → <strong>4. SVM / Neural Net</strong> (capture nonlinear patterns).</p>
+    <div class="exam-keywords"><span class="exam-keywords-label">Key Terms:</span><span class="kw-chip">Pipeline Synthesis</span><span class="kw-chip">Decomposition</span><span class="kw-chip">Dimensionality Reduction</span><span class="kw-chip">Nonlinear Modeling</span></div>
+</div>
+
 <p class="section-intro">Real-world data science problems rarely yield to a single algorithm. Modern predictive pipelines systematically synthesize Time Series Analysis, PCA, Regression, and SVM to solve complex multi-dimensional, longitudinal challenges.</p>
 <p class="chapter-links">Practice: <a href="long-answers.html#q33">Q33 · Designing Analysis Approach for Multi-Variable Time-Dependent Datasets</a>.</p>
 

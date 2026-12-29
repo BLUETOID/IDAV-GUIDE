@@ -28,15 +28,35 @@
     <p>08 Lectures &nbsp;|&nbsp; Comprehensive Reference Guide</p>
 </div>
 
-<div class="note-banner">
-    <strong>ST-1 Exam Coverage Notice</strong>
-    No ST-1 exam questions in the provided question bank are drawn from this unit. This page provides exhaustive, textbook-grade coverage of every topic in the syllabus for complete course preparation and comprehensive university exams.
-</div>
+<header class="chapter-intro">
+    <p class="chapter-kicker">Unit V · CO5 · 08 Lectures · AKTU Finals Core</p>
+    <p class="chapter-summary">Turn numbers into insight that human eyes can decode in milliseconds. Master visualization stages, technique classifications, static vs. dynamic trade-offs, display &amp; time limits, navigation links, human vision (Pre-attentive &amp; Gestalt), figure captions, and narrative explanation.</p>
+    <nav class="chapter-map" aria-label="Unit V topic contents">
+        <h3>In this chapter</h3>
+        <ol>
+            <li><a href="#viz-stages">Stages of Visualization &amp; Reference Model</a> <span class="chapter-links">Practise: <a href="short-answers.html#q77">Q77</a>, <a href="long-answers.html#q102">Q102 (2026)</a></span></li>
+            <li><a href="#computational-support">Computational Support &amp; Static vs. Dynamic</a> <span class="chapter-links">Practise: <a href="short-answers.html#q73">Q73 (2025)</a></span></li>
+            <li><a href="#viz-issues">Challenges &amp; Issues in Visualization (Lie Factor)</a> <span class="chapter-links">Practise: <a href="short-answers.html#q75">Q75</a>, <a href="long-answers.html#q104">Q104 (2026)</a></span></li>
+            <li><a href="#viz-tasks">Visualization Tasks &amp; Classification of Techniques</a> <span class="chapter-links">Practise: <a href="long-answers.html#q103">Q103 (2023)</a></span></li>
+            <li><a href="#data-rep">Data Representation: Marks, Channels &amp; Objects</a> <span class="chapter-links">Practise: <a href="short-answers.html#q76">Q76</a></span></li>
+            <li><a href="#viz-limitations">Limitations (Space, Time) &amp; Navigation Links</a> <span class="chapter-links">Practise: <a href="long-answers.html#q106">Q106 (2025)</a></span></li>
+            <li><a href="#human-vision">Human Vision, Pre-attentive &amp; Gestalt Principles</a> <span class="chapter-links">Practise: <a href="short-answers.html#q72">Q72</a>, <a href="short-answers.html#q74">Q74</a>, <a href="long-answers.html#q105">Q105 (2025/2026)</a></span></li>
+            <li><a href="#complex-spaces">Exploration of Complex Information Spaces &amp; 2D vs 3D</a> <span class="chapter-links">Practise: <a href="long-answers.html#q108">Q108</a></span></li>
+            <li><a href="#narrative-viz">Narrative Visualization, Figure Captions &amp; Gestures</a> <span class="chapter-links">Practise: <a href="long-answers.html#q107">Q107 (2025)</a>, <a href="long-answers.html#q108">Q108</a></span></li>
+        </ol>
+    </nav>
+</header>
 
 <!-- ===================================================================
      1. INTRODUCTION TO VISUALIZATION AND STAGES
      =================================================================== -->
-<h2>1. Introduction to Visualization &amp; Stages</h2>
+<h2 id="viz-stages">1. Introduction to Visualization &amp; Stages</h2>
+<div class="plain-box">
+    <div class="plain-box-title">Intuition</div>
+    <p>Visualization turns raw tables into pictures your brain reads instantly. The <strong>Visualization Pipeline</strong> flows in 4 stages: <strong>1. Raw Data → 2. Data Tables (cleaned) → 3. Visual Structures (marks &amp; axes) → 4. Rendered Views</strong> (interactive screen).</p>
+    <div class="exam-keywords"><span class="exam-keywords-label">Key Terms:</span><span class="kw-chip">Visualization Pipeline</span><span class="kw-chip">Raw Data → Visual Structure → View</span><span class="kw-chip">External Cognition</span></div>
+</div>
+
 
 <h3>Definition and Core Purpose</h3>
 <p><strong>Data visualization</strong> is the formal mapping of abstract structured data into visual representations (geometric marks and visual channels) to amplify human cognition. Stuart Card, Jock Mackinlay, and Ben Shneiderman (1999) define visualization as <em>"the use of computer-supported, interactive, visual representations of abstract data to amplify cognition."</em></p>
@@ -125,7 +145,13 @@
 <!-- ===================================================================
      2. COMPUTATIONAL SUPPORT
      =================================================================== -->
-<h2>2. Computational Support</h2>
+<h2 id="computational-support">2. Computational Support</h2>
+<div class="plain-box">
+    <div class="plain-box-title">Intuition</div>
+    <p>Drawing 10 million points smoothly needs smart tech: <strong>SVG</strong> for crisp small charts (&lt;2,000 items), <strong>Canvas</strong> for medium, and GPU-accelerated <strong>WebGL</strong> for millions of points. <em>Static</em> charts are great for print/PDF; <em>Dynamic</em> dashboards let users filter and drill down live.</p>
+    <div class="exam-keywords"><span class="exam-keywords-label">Key Terms:</span><span class="kw-chip">SVG vs Canvas vs WebGL</span><span class="kw-chip">Viewport Culling</span><span class="kw-chip">Cognitive Latency (<100ms)</span><span class="kw-chip">Static vs Dynamic Viz</span></div>
+</div>
+
 
 <p>High-performance data visualization requires robust computational infrastructure across data processing, hardware acceleration, indexing, and rendering pipelines:</p>
 
@@ -150,14 +176,14 @@
         <tr>
             <td><strong>SVG (Scalable Vector Graphics)</strong></td>
             <td>Retained mode (DOM tree nodes)</td>
-            <td>\(\approx 1,000 - 5,000\) elements</td>
+            <td>≈ 1,000 - 5,000 elements</td>
             <td>Resolution independent; crisp CSS styling; individual DOM event listeners (click, hover).</td>
             <td>High memory overhead; browser DOM reflow bottlenecks at scale.</td>
         </tr>
         <tr>
             <td><strong>HTML5 Canvas (2D)</strong></td>
             <td>Immediate mode (Pixel rasterization)</td>
-            <td>\(\approx 50,000 - 100,000\) elements</td>
+            <td>≈ 50,000 - 100,000 elements</td>
             <td>Lightweight memory footprint; fast sequential 2D drawing loops.</td>
             <td>Pixelated on zoom; requires custom hit-testing for mouse interactivity.</td>
         </tr>
@@ -174,8 +200,8 @@
 <h3>3. Spatial Indexing for Fast Viewport Culling</h3>
 <p>To support smooth panning and zooming over large geographic or scatter datasets, visualization engines construct hierarchical spatial indices in memory:</p>
 <ul>
-    <li><strong>R-Trees &amp; Quadtrees:</strong> Recursively partition the 2D plane into bounding boxes. When a user pans or zooms, the engine queries the spatial index in \(O(\log N)\) time to retrieve only the subset of visual marks intersecting the current screen bounding box, discarding all off-screen marks (frustum culling).</li>
-    <li><strong>KD-Trees:</strong> Enable microsecond-latency \(k\)-nearest neighbor searches to display interactive tooltip cards when the user hovers near a data point.</li>
+    <li><strong>R-Trees &amp; Quadtrees:</strong> Recursively partition the 2D plane into bounding boxes. When a user pans or zooms, the engine queries the spatial index in O(log N) time to retrieve only the subset of visual marks intersecting the current screen bounding box, discarding all off-screen marks (frustum culling).</li>
+    <li><strong>KD-Trees:</strong> Enable microsecond-latency <i>k</i>-nearest neighbor searches to display interactive tooltip cards when the user hovers near a data point.</li>
 </ul>
 
 <h3>4. Cognitive Latency Thresholds</h3>
@@ -189,7 +215,13 @@
 <!-- ===================================================================
      3. ISSUES IN VISUALIZATION
      =================================================================== -->
-<h2>3. Issues in Visualization</h2>
+<h2 id="viz-issues">3. Issues in Visualization</h2>
+<div class="plain-box">
+    <div class="plain-box-title">Intuition</div>
+    <p>Bad charts mislead! Watch out for <strong>Overplotting</strong> (dots piling into a solid blob), <strong>Truncated Y-axes</strong> (making a 2% jump look huge), <strong>Chartjunk</strong> (clutter), and <strong>Tufte's Lie Factor</strong> (ratio of visual size change to actual data change — should be ≈ 1.0).</p>
+    <div class="exam-keywords"><span class="exam-keywords-label">Key Terms:</span><span class="kw-chip">Overplotting</span><span class="kw-chip">Tufte's Lie Factor</span><span class="kw-chip">Data-Ink Ratio</span><span class="kw-chip">Color Blindness (CVD)</span></div>
+</div>
+
 
 <table>
     <thead>
@@ -222,8 +254,8 @@
         <tr>
             <td><strong>Area vs. Radius Distortion</strong></td>
             <td>Scaling circle radius linearly with data value rather than scaling circle area.</td>
-            <td>Because Area \(\propto r^2\), doubling a data value quadruples the visual circle area, quadratic distortion.</td>
-            <td>Explicitly scale mark radius by the square root of data value: \(r \propto \sqrt{v}\).</td>
+            <td>Because Area propto r<sup>2</sup>, doubling a data value quadruples the visual circle area, quadratic distortion.</td>
+            <td>Explicitly scale mark radius by the square root of data value: r propto √(v).</td>
         </tr>
         <tr>
             <td><strong>Rainbow Colormap Pitfall</strong></td>
@@ -242,17 +274,23 @@
 
 <h3>Tufte's Lie Factor</h3>
 <p>Edward Tufte (1983) defined the mathematical <strong>Lie Factor</strong> to quantify graphical distortion:</p>
-\[ \text{Lie Factor} = \frac{\text{Size of effect shown in graphic}}{\text{Size of effect in data}} = \frac{|\Delta \text{Graphic}| / \text{Graphic}_{\text{initial}}}{|\Delta \text{Data}| / \text{Data}_{\text{initial}}} \]
+<div class="formula-block">Lie Factor = fracSize of effect shown in graphicSize of effect in data = frac|Δ Graphic| / Graphic<sub>initial</sub>|Δ Data| / Data<sub>initial</sub></div>
 <ul>
-    <li>\(\text{Lie Factor} = 1.0\): Completely accurate representation.</li>
-    <li>\(\text{Lie Factor} &gt; 1.05\): Graphic exaggerates the true effect (overstating growth or decline).</li>
-    <li>\(\text{Lie Factor} &lt; 0.95\): Graphic suppresses or conceals the true effect.</li>
+    <li>Lie Factor = 1.0: Completely accurate representation.</li>
+    <li>Lie Factor &gt; 1.05: Graphic exaggerates the true effect (overstating growth or decline).</li>
+    <li>Lie Factor &lt; 0.95: Graphic suppresses or conceals the true effect.</li>
 </ul>
 
 <!-- ===================================================================
      4. DIFFERENT TYPES OF VISUALIZATION TASKS
      =================================================================== -->
-<h2>4. Different Types of Visualization Tasks</h2>
+<h2 id="viz-tasks">4. Different Types of Visualization Tasks</h2>
+<div class="plain-box">
+    <div class="plain-box-title">Intuition</div>
+    <p>Remember <strong>Shneiderman's Mantra</strong>: <em>"Overview first, zoom and filter, then details-on-demand."</em> And classify visualization techniques into 5 families: <strong>1D/2D/3D</strong>, <strong>Temporal</strong> (line/Gantt), <strong>Multidimensional</strong> (parallel coords/SPLOM), <strong>Hierarchical</strong> (treemap), and <strong>Network</strong> (node-link).</p>
+    <div class="exam-keywords"><span class="exam-keywords-label">Key Terms:</span><span class="kw-chip">Shneiderman's Mantra</span><span class="kw-chip">Amar-Eagan-Stasko Taxonomy</span><span class="kw-chip">Classification of Viz Techniques</span></div>
+</div>
+
 
 <h3>Shneiderman's Visual Information Seeking Mantra</h3>
 <div class="note-banner">
@@ -327,16 +365,22 @@
 <!-- ===================================================================
      5. DATA REPRESENTATION: MARKS AND CHANNELS
      =================================================================== -->
-<h2>5. Data Representation: Marks and Visual Channels</h2>
+<h2 id="data-rep">5. Data Representation: Marks and Visual Channels</h2>
+<div class="plain-box">
+    <div class="plain-box-title">Intuition</div>
+    <p>Every chart is built from <strong>Marks</strong> (dots, bars, lines) styled by <strong>Channels</strong> (position, height, color, angle). According to <strong>Cleveland &amp; McGill</strong>, human eyes compare <em>aligned bar heights</em> far more accurately than pie-chart angles or bubble areas.</p>
+    <div class="exam-keywords"><span class="exam-keywords-label">Key Terms:</span><span class="kw-chip">Marks & Channels</span><span class="kw-chip">Cleveland-McGill Hierarchy</span><span class="kw-chip">Visual Objects vs Data Objects</span><span class="kw-chip">Stevens' Power Law</span></div>
+</div>
+
 
 <h3>Data Types and Properties</h3>
 <ul>
-    <li><strong>Nominal (Categorical):</strong> Discrete categories with no intrinsic order (e.g., country, product category, blood type). Operations: \(=\), \(\neq\).</li>
-    <li><strong>Ordinal:</strong> Ordered categories with no fixed mathematical difference between ranks (e.g., satisfaction ratings: low, medium, high; education level). Operations: \(&lt;\), \(&gt;\).</li>
+    <li><strong>Nominal (Categorical):</strong> Discrete categories with no intrinsic order (e.g., country, product category, blood type). Operations: <i>=</i>, ≠.</li>
+    <li><strong>Ordinal:</strong> Ordered categories with no fixed mathematical difference between ranks (e.g., satisfaction ratings: low, medium, high; education level). Operations: &lt;, &gt;.</li>
     <li><strong>Quantitative (Numerical):</strong> Continuous or discrete measurements supporting arithmetic:
         <ul>
-            <li><em>Interval:</em> Zero point is arbitrary (e.g., temperature in Celsius/Fahrenheit, calendar year). Operations: \(+\), \(-\).</li>
-            <li><em>Ratio:</em> Zero point represents a true physical absence (e.g., weight, revenue, distance, time elapsed). Operations: \(\times\), \(\div\).</li>
+            <li><em>Interval:</em> Zero point is arbitrary (e.g., temperature in Celsius/Fahrenheit, calendar year). Operations: <i>+</i>, <i>-</i>.</li>
+            <li><em>Ratio:</em> Zero point represents a true physical absence (e.g., weight, revenue, distance, time elapsed). Operations: ×, div.</li>
         </ul>
     </li>
 </ul>
@@ -388,21 +432,27 @@
 <p class="diagram-caption">Figure 2: Cleveland and McGill's empirical ranking of visual channels for quantitative data. Position along a common aligned scale delivers the lowest perceptual estimation error.</p>
 
 <h3>Stevens' Power Law in Visual Perception</h3>
-<p>Psychophysicist S. S. Stevens (1957) demonstrated that the relationship between perceived sensation magnitude \(S\) and actual physical stimulus intensity \(I\) follows an exponential power law:</p>
-\[ S = k \cdot I^\beta \]
+<p>Psychophysicist S. S. Stevens (1957) demonstrated that the relationship between perceived sensation magnitude <i>S</i> and actual physical stimulus intensity <i>I</i> follows an exponential power law:</p>
+<div class="formula-block">S = k · I^β</div>
 <ul>
-    <li><strong>Length (\(\beta \approx 1.0\)):</strong> Human judgment of 1D length is virtually unbiased and linear.</li>
-    <li><strong>Area (\(\beta \approx 0.7 - 0.8\)):</strong> Humans systematically <em>underestimate</em> 2D areas (a circle with 4x the area of another is perceived as only \(\approx 2.8\)x larger).</li>
-    <li><strong>Volume (\(\beta \approx 0.5 - 0.6\)):</strong> Humans severely underestimate 3D volumes.</li>
+    <li><strong>Length (β ≈ 1.0):</strong> Human judgment of 1D length is virtually unbiased and linear.</li>
+    <li><strong>Area (β ≈ 0.7 - 0.8):</strong> Humans systematically <em>underestimate</em> 2D areas (a circle with 4x the area of another is perceived as only ≈ 2.8x larger).</li>
+    <li><strong>Volume (β ≈ 0.5 - 0.6):</strong> Humans severely underestimate 3D volumes.</li>
 </ul>
 
 <!-- ===================================================================
      6. DISPLAY SPACE & RENDERING TIME LIMITATIONS
      =================================================================== -->
-<h2>6. Limitations: Display Space, Rendering Time &amp; Navigation Links</h2>
+<h2 id="viz-limitations">6. Limitations: Display Space, Rendering Time &amp; Navigation Links</h2>
+<div class="plain-box">
+    <div class="plain-box-title">Intuition</div>
+    <p>Screens have limited pixels (<strong>Display Space</strong>) and brains hate waiting &gt;1 second (<strong>Rendering Time</strong>). <strong>Navigation Links</strong> (brushing &amp; linking, drill-down, semantic zoom) connect multiple charts so clicking a region in Chart A updates Chart B instantly.</p>
+    <div class="exam-keywords"><span class="exam-keywords-label">Key Terms:</span><span class="kw-chip">Display Space Limit</span><span class="kw-chip">Rendering Time Limit</span><span class="kw-chip">Navigation Links</span><span class="kw-chip">Brushing & Linking</span><span class="kw-chip">Focus+Context</span></div>
+</div>
+
 
 <h3>Display Space Limitation</h3>
-<p>A physical computer display provides a finite grid of pixels (e.g., a 1080p display has \(\approx 2.07\) million pixels; a 4K display has \(\approx 8.29\) million pixels). When a dataset comprises tens of millions of records, the number of data items drastically exceeds display resolution. Three architectural techniques address this space bottleneck:</p>
+<p>A physical computer display provides a finite grid of pixels (e.g., a 1080p display has ≈ 2.07 million pixels; a 4K display has ≈ 8.29 million pixels). When a dataset comprises tens of millions of records, the number of data items drastically exceeds display resolution. Three architectural techniques address this space bottleneck:</p>
 
 <ol>
     <li><strong>Focus + Context (Distortion-Oriented Views):</strong> Displays the focal region of current interest in high magnification and detail, while smoothly compressing surrounding contextual elements into the margins.
@@ -431,13 +481,19 @@
 <!-- ===================================================================
      7. HUMAN VISION AND PERCEPTION
      =================================================================== -->
-<h2>7. Human Vision &amp; Cognitive Perception</h2>
+<h2 id="human-vision">7. Human Vision &amp; Cognitive Perception</h2>
+<div class="plain-box">
+    <div class="plain-box-title">Intuition</div>
+    <p>Human vision has distinct strengths and limits: <strong>Pre-attentive Processing</strong> spots one red dot among grey dots in &lt;250 ms; <strong>Gestalt Laws</strong> auto-group nearby or similar items; but <strong>Foveal Vision</strong> is tiny (space limit) and <strong>Working Memory</strong> only holds ~4–7 items at once (time/capacity limit).</p>
+    <div class="exam-keywords"><span class="exam-keywords-label">Key Terms:</span><span class="kw-chip">Pre-attentive Processing (<250ms)</span><span class="kw-chip">Gestalt Principles</span><span class="kw-chip">Foveal vs Peripheral Vision</span><span class="kw-chip">Space & Time Limits of Vision</span></div>
+</div>
+
 
 <h3>Foveal vs. Peripheral Vision</h3>
 <p>The human retina is not a uniform sensor:</p>
 <ul>
-    <li><strong>Fovea Centralis:</strong> A microscopic region occupying only \(\approx 1^\circ - 2^\circ\) of the central visual angle (the size of a thumbnail held at arm's length). Densely packed with cone photoreceptors; capable of sharp resolution, color acuity, and detailed reading.</li>
-    <li><strong>Peripheral Field:</strong> Covers the remaining \(180^\circ\) visual field. Dominated by rod photoreceptors; low spatial resolution, poor color discrimination, but hyper-sensitive to motion, flicker, and sudden luminance changes.</li>
+    <li><strong>Fovea Centralis:</strong> A microscopic region occupying only ≈ 1^circ - 2^circ of the central visual angle (the size of a thumbnail held at arm's length). Densely packed with cone photoreceptors; capable of sharp resolution, color acuity, and detailed reading.</li>
+    <li><strong>Peripheral Field:</strong> Covers the remaining 180^circ visual field. Dominated by rod photoreceptors; low spatial resolution, poor color discrimination, but hyper-sensitive to motion, flicker, and sudden luminance changes.</li>
     <li><em>Design Implication:</em> Visualizations cannot rely on viewers seeing multiple details simultaneously across wide visual angles. Critical notifications or updates outside the current foveal focal point will be missed unless accompanied by pre-attentive motion or luminance signals.</li>
 </ul>
 
@@ -526,13 +582,13 @@
 <h3>Color Theory &amp; Colormap Design</h3>
 <p>Color perception operates via two biological mechanisms:</p>
 <ol>
-    <li><strong>Trichromatic Cone Reception:</strong> Three types of cone photoreceptors sensitive to short (S, \(\approx 420\) nm, blue), medium (M, \(\approx 530\) nm, green), and long (L, \(\approx 560\) nm, red) wavelengths.</li>
+    <li><strong>Trichromatic Cone Reception:</strong> Three types of cone photoreceptors sensitive to short (S, ≈ 420 nm, blue), medium (M, ≈ 530 nm, green), and long (L, ≈ 560 nm, red) wavelengths.</li>
     <li><strong>Opponent-Process Neural Channels:</strong> Retinal ganglion cells combine cone signals into three antagonistic neural channels: <em>Luminance</em> (black-white), <em>Red-Green</em>, and <em>Blue-Yellow</em>.</li>
 </ol>
 
 <h4>Color Encodings by Data Type:</h4>
 <ul>
-    <li><strong>Categorical (Qualitative) Palettes:</strong> Use distinct color <em>hues</em> with roughly equal luminance and saturation (e.g., ColorBrewer Set1, Okabe-Ito palette) to encode unordered categories. Limit to \(\le 7\) colors to avoid memory overload.</li>
+    <li><strong>Categorical (Qualitative) Palettes:</strong> Use distinct color <em>hues</em> with roughly equal luminance and saturation (e.g., ColorBrewer Set1, Okabe-Ito palette) to encode unordered categories. Limit to ≤ 7 colors to avoid memory overload.</li>
     <li><strong>Sequential Palettes:</strong> Monotonically increasing lightness/luminance across a single or multi-hue gradient (e.g., Blues, Viridis) to represent continuous ordered quantitative data.</li>
     <li><strong>Diverging Palettes:</strong> Two contrasting sequential lightness ramps meeting at a neutral, light midpoint (e.g., Blue-White-Red, Purple-White-Orange) to encode data with a meaningful critical threshold (zero profit, baseline temperature).</li>
     <li><strong>Color Vision Deficiency (CVD) Accessibility:</strong> Approximately 8% of men and 0.5% of women possess red-green color blindness (deuteranopia/protanopia). Red and green must never be used as the sole differentiating channel for opposing outcomes. Safe combinations pair blue with orange or blue with dark red.</li>
@@ -541,12 +597,18 @@
 <!-- ===================================================================
      8. EXPLORATION OF COMPLEX INFORMATION SPACE
      =================================================================== -->
-<h2>8. Exploration of Complex Information Spaces</h2>
+<h2 id="complex-spaces">8. Exploration of Complex Information Spaces</h2>
+<div class="plain-box">
+    <div class="plain-box-title">Intuition</div>
+    <p>How do you plot 10 columns on a flat 2D screen? Use <strong>Parallel Coordinates</strong> (vertical axes connected by zigzag lines), <strong>Scatterplot Matrices (SPLOM)</strong> (grid of mini scatterplots), or <strong>Treemaps</strong> (nested rectangles for hierarchies). Avoid 3D bar charts — perspective distorts heights!</p>
+    <div class="exam-keywords"><span class="exam-keywords-label">Key Terms:</span><span class="kw-chip">Parallel Coordinates</span><span class="kw-chip">SPLOM</span><span class="kw-chip">Treemaps</span><span class="kw-chip">2D vs 3D Space Perception</span></div>
+</div>
 
-<p>High-dimensional datasets (\(d &gt; 3\)) cannot be rendered directly into physical 3D Cartesian coordinates. Several sophisticated multi-dimensional visualization paradigms have been developed:</p>
+
+<p>High-dimensional datasets (d &gt; 3) cannot be rendered directly into physical 3D Cartesian coordinates. Several sophisticated multi-dimensional visualization paradigms have been developed:</p>
 
 <h3>1. Parallel Coordinates</h3>
-<p>Introduced by Alfred Inselberg (1985), Parallel Coordinates maps \(d\)-dimensional data points into 2D space by arranging the \(d\) coordinate axes as parallel vertical lines. A data point \(x = (x_1, x_2, \dots, x_d)\) is drawn as a continuous <strong>polyline</strong> that intersects each vertical axis at its respective coordinate value.</p>
+<p>Introduced by Alfred Inselberg (1985), Parallel Coordinates maps <i>d</i>-dimensional data points into 2D space by arranging the <i>d</i> coordinate axes as parallel vertical lines. A data point x = (x<sub>1</sub>, x<sub>2</sub>, …, x<sub>d</sub>) is drawn as a continuous <strong>polyline</strong> that intersects each vertical axis at its respective coordinate value.</p>
 
 <div class="diagram-wrap">
     <svg width="620" height="220" viewBox="0 0 620 220" xmlns="http://www.w3.org/2000/svg" aria-label="Parallel Coordinates plot showing multivariate clustering across four dimensions">
@@ -591,7 +653,7 @@
 <p class="diagram-caption">Figure 4: Parallel Coordinates plot over four dimensions. Each multidimensional customer observation is drawn as a polyline intersecting vertical axes. Bundled parallel lines reveal natural clusters and multivariate correlations.</p>
 
 <h3>2. Scatterplot Matrices (SPLOM)</h3>
-<p>A SPLOM organizes pairwise 2D scatter plots into a \(d \times d\) grid matrix. Cell \((i, j)\) plots dimension \(i\) on the y-axis and dimension \(j\) on the x-axis. The main diagonal typically displays 1D histograms or density curves of individual variables. Allows comprehensive inspection of all pairwise bivariate correlations, but displays scale quadratically (\(O(d^2)\)).</p>
+<p>A SPLOM organizes pairwise 2D scatter plots into a d × d grid matrix. Cell (i, j) plots dimension <i>i</i> on the y-axis and dimension <i>j</i> on the x-axis. The main diagonal typically displays 1D histograms or density curves of individual variables. Allows comprehensive inspection of all pairwise bivariate correlations, but displays scale quadratically (O(d<sup>2</sup>)).</p>
 
 <h3>3. Treemaps and Hierarchical Partitioning</h3>
 <p>Invented by Ben Shneiderman (1992), treemaps visualize hierarchical, tree-structured data through <strong>nested rectangular enclosures</strong>. The root rectangle is subdivided into smaller rectangles whose areas are proportional to a quantitative metric (e.g., disk usage, sales revenue) and whose fill colors encode a secondary metric (e.g., growth rate). Tiling algorithms (Squarified Treemaps) optimize rectangle aspect ratios close to 1:1, avoiding long, unreadable thin slivers.</p>
@@ -623,7 +685,13 @@
 <!-- ===================================================================
      10. NARRATIVE VISUALIZATION & GESTURES
      =================================================================== -->
-<h2>10. Narrative Visualization &amp; Natural User Interaction</h2>
+<h2 id="narrative-viz">10. Narrative Visualization &amp; Natural User Interaction</h2>
+<div class="plain-box">
+    <div class="plain-box-title">Intuition</div>
+    <p>Great visuals tell a story! <strong>Figure Captions</strong> act as signposts explaining <em>what the chart proves</em> so readers don't misinterpret it. <strong>Narrative Genres</strong> (magazine style, martini glass, scrollytelling) and <strong>Gestures</strong> (pinch-to-zoom, hover tooltips) guide viewers smoothly.</p>
+    <div class="exam-keywords"><span class="exam-keywords-label">Key Terms:</span><span class="kw-chip">Figure Captions</span><span class="kw-chip">Martini Glass Structure</span><span class="kw-chip">Author-Driven vs Reader-Driven</span><span class="kw-chip">Gestures & NUI</span></div>
+</div>
+
 
 <h3>Narrative Visualization Genres</h3>
 <p>Edward Segel and Jeffrey Heer (2010) classified narrative data visualization structures along a spectrum between <strong>Author-Driven</strong> (structured, linear, authoritative presentation) and <strong>Reader-Driven</strong> (unstructured, highly interactive free exploration):</p>
@@ -652,7 +720,7 @@
         </tr>
         <tr>
             <td><strong>The Martini Glass Structure</strong></td>
-            <td>Hybrid (Author-driven \(\to\) Reader-driven)</td>
+            <td>Hybrid (Author-driven → Reader-driven)</td>
             <td>Starts with a narrow, tightly scripted author-driven narrative establishing context (the stem), then broadens out into open-ended, free exploratory interaction (the wide glass).</td>
             <td>Data journalism (The New York Times), enterprise analytics onboarding.</td>
         </tr>

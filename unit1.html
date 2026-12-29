@@ -55,6 +55,12 @@
      1. DATA ANALYTICS
      =================================================================== -->
 <h2 id="data-analytics">1. Data Analytics</h2>
+<div class="plain-box">
+    <div class="plain-box-title">Intuition</div>
+    <p><strong>Think of Data Analytics like being a doctor for a business:</strong> <em>Descriptive</em> checks the thermometer ("fever is 102°F — what happened"), <em>Diagnostic</em> finds the cause ("viral infection — why"), <em>Predictive</em> forecasts ("will worsen tomorrow if untreated"), and <em>Prescriptive</em> writes the prescription ("take this medicine — what to do").</p>
+    <div class="exam-keywords"><span class="exam-keywords-label">Key Terms:</span><span class="kw-chip">Descriptive</span><span class="kw-chip">Diagnostic</span><span class="kw-chip">Predictive</span><span class="kw-chip">Prescriptive</span><span class="kw-chip">Supervised vs Unsupervised</span></div>
+</div>
+
 <p class="section-intro">Begin with the question the decision-maker needs answered; the method and tool follow from that question.</p>
 
 <h3>Definition</h3>
@@ -239,6 +245,12 @@
      2. SOURCES OF DATA
      =================================================================== -->
 <h2 id="sources-of-data">2. Sources of Data</h2>
+<div class="plain-box">
+    <div class="plain-box-title">Intuition</div>
+    <p>Data comes from four places: <strong>Internal</strong> (company's own billing/CRM), <strong>External</strong> (government/market data), <strong>Machine/IoT</strong> (GPS, smartwatches, factory sensors), and <strong>Human/Social</strong> (reviews, clicks, tweets). Watch out for <em>sampling bias</em> (asking only rich customers about prices).</p>
+    <div class="exam-keywords"><span class="exam-keywords-label">Key Terms:</span><span class="kw-chip">Internal vs External</span><span class="kw-chip">IoT Telemetry</span><span class="kw-chip">Clickstream</span><span class="kw-chip">Primary vs Secondary</span><span class="kw-chip">Sampling Bias</span></div>
+</div>
+
 <p class="section-intro">One dataset can be internal and machine-generated, or external and secondary: these categories describe different aspects of origin, not mutually exclusive boxes.</p>
 
 <h3>Definition</h3>
@@ -316,6 +328,12 @@
      3. CLASSIFICATION OF DATA
      =================================================================== -->
 <h2 id="classification-of-data">3. Classification of Data</h2>
+<div class="plain-box">
+    <div class="plain-box-title">Intuition</div>
+    <p><strong>Structured</strong> = neat Excel/SQL rows &amp; columns. <strong>Semi-Structured</strong> = flexible labeled folders like JSON/XML. <strong>Unstructured</strong> = messy real-world stuff like WhatsApp chats, photos, and videos (~80% of all data). For Stevens' scales: <em>Nominal</em> (labels), <em>Ordinal</em> (ranks), <em>Interval</em> (20°C, no true zero), <em>Ratio</em> (₹0, true zero).</p>
+    <div class="exam-keywords"><span class="exam-keywords-label">Key Terms:</span><span class="kw-chip">Structured / Semi / Unstructured</span><span class="kw-chip">Nominal</span><span class="kw-chip">Ordinal</span><span class="kw-chip">Interval</span><span class="kw-chip">Ratio</span></div>
+</div>
+
 <p class="section-intro">Classify the format first to plan storage and parsing; then classify each field’s measurement scale to choose sensible summaries and models.</p>
 
 <h3>Classification by Structure</h3>
@@ -421,6 +439,12 @@
      4. CHARACTERISTICS / DATA QUALITY
      =================================================================== -->
 <h2 id="data-quality">4. Characteristics of Data (Data Quality Dimensions)</h2>
+<div class="plain-box">
+    <div class="plain-box-title">Intuition</div>
+    <p><strong>Garbage In = Garbage Out.</strong> Before running any algorithm, check 6 things: Is it <em>Accurate</em> (correct)? <em>Complete</em> (no blanks)? <em>Consistent</em> (same address in both tables)? <em>Timely</em> (fresh)? <em>Valid</em> (right format)? <em>Unique</em> (no duplicates)?</p>
+    <div class="exam-keywords"><span class="exam-keywords-label">Key Terms:</span><span class="kw-chip">Accuracy</span><span class="kw-chip">Completeness</span><span class="kw-chip">Consistency</span><span class="kw-chip">Timeliness</span><span class="kw-chip">Validity</span><span class="kw-chip">Uniqueness</span><span class="kw-chip">FAIR</span></div>
+</div>
+
 <p class="section-intro">Quality is relative to a task: a daily stock report can be timely enough for planning yet too stale to promise same-hour delivery.</p>
 
 <h3>Definition</h3>
@@ -489,6 +513,12 @@
      5. BIG DATA PLATFORM
      =================================================================== -->
 <h2 id="big-data-platform">5. Big Data Platform</h2>
+<div class="plain-box">
+    <div class="plain-box-title">Intuition</div>
+    <p>One laptop cannot analyze 500 TB of data. A Big Data platform splits the file into blocks across hundreds of cheap computers (<strong>Scale-Out</strong>). In Hadoop, <strong>HDFS</strong> stores the pieces safely (3 copies), <strong>MapReduce</strong> runs parallel tasks on each piece, and <strong>YARN</strong> acts as the traffic controller assigning CPU &amp; RAM.</p>
+    <div class="exam-keywords"><span class="exam-keywords-label">Key Terms:</span><span class="kw-chip">Scale-Out</span><span class="kw-chip">HDFS (NameNode/DataNode)</span><span class="kw-chip">MapReduce</span><span class="kw-chip">YARN</span><span class="kw-chip">Apache Spark</span><span class="kw-chip">Sharding</span><span class="kw-chip">Apache Pig</span></div>
+</div>
+
 <p class="section-intro">Think of a platform as a set of connected capabilities, not one product: ingestion moves data in, storage keeps it, processing prepares it, and serving makes results available.</p>
 
 <h3>Definition</h3>
@@ -571,7 +601,31 @@
 <!-- ===================================================================
      6. 5Vs OF BIG DATA
      =================================================================== -->
+
+<h3 id="hdfs-commands-pig-sharding">HDFS Commands, MapReduce vs. Apache Pig &amp; Database Sharding (AKTU PYQ Focus)</h3>
+<p>AKTU papers frequently test practical Hadoop ecosystem commands, Pig vs. MapReduce/SQL comparisons, and horizontal database partitioning (sharding):</p>
+<ul>
+    <li><strong>Essential HDFS Shell Commands:</strong> <code>hdfs dfs -ls /path</code> (list files), <code>hdfs dfs -mkdir /dir</code> (create directory), <code>hdfs dfs -put local.csv /hdfs/</code> (upload to HDFS), <code>hdfs dfs -get /hdfs/file local/</code> (download), <code>hdfs dfs -cat /hdfs/file</code> (view content), <code>hdfs dfs -rm -r /dir</code> (delete), <code>hdfs dfs -cp</code> / <code>-mv</code> (copy/move).</li>
+    <li><strong>Sharding &amp; Database Shard:</strong> <em>Sharding</em> is a horizontal partitioning architecture that splits rows of a massive database table across multiple independent servers (nodes) using a shard key (e.g., Customer ID range or hash). Each individual partition hosted on a separate server is called a <strong>database shard</strong>, improving read/write throughput and eliminating single-server storage bottlenecks.</li>
+</ul>
+<table>
+    <thead><tr><th>Dimension</th><th>Hadoop MapReduce</th><th>Apache Pig (Pig Latin)</th></tr></thead>
+    <tbody>
+        <tr><td><strong>Abstraction Level</strong></td><td>Low-level procedural Java/Python programming (explicit Mapper &amp; Reducer classes)</td><td>High-level data-flow scripting language (Pig Latin); auto-compiles to MapReduce jobs</td></tr>
+        <tr><td><strong>Lines of Code</strong></td><td>~200 lines of Java for a multi-table join</td><td>~10 lines of Pig Latin (fast development)</td></tr>
+        <tr><td><strong>Joins &amp; Filters</strong></td><td>Complex manual coding required for joins</td><td>Built-in operators: <code>JOIN</code>, <code>GROUP</code>, <code>FILTER</code>, <code>FOREACH</code></td></tr>
+        <tr><td><strong>Data Schema</strong></td><td>Requires explicit key-value parsing</td><td>Handles structured, semi-structured &amp; nested data with optional schema</td></tr>
+        <tr><td><strong>Best Suited For</strong></td><td>Fine-grained custom distributed algorithms</td><td>Rapid ETL pipelines &amp; ad-hoc data transformation</td></tr>
+    </tbody>
+</table>
+
 <h2 id="five-vs">6. The 5Vs of Big Data</h2>
+<div class="plain-box">
+    <div class="plain-box-title">Intuition</div>
+    <p>Big Data is defined by 5 hurdles: <strong>Volume</strong> (too huge for one disk), <strong>Velocity</strong> (arrives too fast, like stock ticks), <strong>Variety</strong> (text + video + tables mixed), <strong>Veracity</strong> (noisy/untrustworthy), and <strong>Value</strong> (turning that mess into real money or better decisions).</p>
+    <div class="exam-keywords"><span class="exam-keywords-label">Key Terms:</span><span class="kw-chip">Volume</span><span class="kw-chip">Velocity</span><span class="kw-chip">Variety</span><span class="kw-chip">Veracity</span><span class="kw-chip">Value</span><span class="kw-chip">Distributed Fault Tolerance</span></div>
+</div>
+
 <p class="section-intro">The Vs are design questions rather than size thresholds: what must be stored, how quickly, in which formats, with what confidence, and for what benefit?</p>
 
 <h3>Definition</h3>
@@ -711,6 +765,12 @@
      7. NEED AND EVOLUTION OF ANALYTICS
      =================================================================== -->
 <h2 id="need-and-evolution">7. Need for Data Analytics &amp; Evolution of Analytic Scalability</h2>
+<div class="plain-box">
+    <div class="plain-box-title">Intuition</div>
+    <p>Analytics grew from paper spreadsheets (1970s) → SQL databases (1990s) → BI dashboards (2000s) → Hadoop/Spark clusters (2010s) → real-time IoT &amp; Cloud AI (2020s). Today, IoT sensors and live apps force companies to react in milliseconds rather than waiting for monthly reports.</p>
+    <div class="exam-keywords"><span class="exam-keywords-label">Key Terms:</span><span class="kw-chip">Scale-Up vs Scale-Out</span><span class="kw-chip">MPP</span><span class="kw-chip">EDW & OLAP</span><span class="kw-chip">Real-Time IoT Analytics</span></div>
+</div>
+
 <p class="section-intro">Scalability concerns volume, arrival rate, query latency and operating cost; the best architecture depends on the decision’s deadline, not just the dataset’s size.</p>
 
 <h3>Why Organizations Need Data Analytics</h3>
@@ -759,6 +819,12 @@
      8. ANALYSIS vs REPORTING
      =================================================================== -->
 <h2 id="analysis-vs-reporting">8. Analysis vs Reporting</h2>
+<div class="plain-box">
+    <div class="plain-box-title">Intuition</div>
+    <p><strong>Reporting</strong> is your car's rearview mirror — it shows fixed tables of <em>what already happened</em> (pushes data to you). <strong>Analysis</strong> is the GPS + mechanic — you interactively dig in to find <em>why</em> something broke and <em>what will happen next</em> (pulls insights).</p>
+    <div class="exam-keywords"><span class="exam-keywords-label">Key Terms:</span><span class="kw-chip">Push vs Pull</span><span class="kw-chip">Descriptive vs Predictive</span><span class="kw-chip">BI vs BA</span><span class="kw-chip">Actionable Insights</span></div>
+</div>
+
 <p class="section-intro">A report flags the change; an analysis tests explanations and possible actions. Together they make an auditable decision process.</p>
 
 <h3>Definitions</h3>
@@ -795,6 +861,12 @@
      9. THE ANALYTIC PROCESS AND PIPELINE
      =================================================================== -->
 <h2 id="analytic-process">9. The Analytic Process and Pipeline</h2>
+<div class="plain-box">
+    <div class="plain-box-title">Intuition</div>
+    <p>Think of an assembly line in a factory: Raw data enters → gets cleaned (ETL) → explored with charts (EDA) → shaped into useful clues (Feature Engineering) → fed to an ML model → tested → deployed live and monitored for drift.</p>
+    <div class="exam-keywords"><span class="exam-keywords-label">Key Terms:</span><span class="kw-chip">Ingestion</span><span class="kw-chip">ETL Preprocessing</span><span class="kw-chip">EDA</span><span class="kw-chip">Feature Engineering</span><span class="kw-chip">Cross-Validation</span><span class="kw-chip">Model Drift</span></div>
+</div>
+
 <p class="section-intro">The analytic process is the systematic operational workflow that converts raw multi-source data into measurable business decisions. While the Lifecycle provides project governance, the Pipeline provides the technical data engineering and modeling flow.</p>
 <p class="chapter-links">Practice: <a href="long-answers.html#q18">Q18 · Evolution of Analytics Need</a> · <a href="long-answers.html#q23">Q23 · Analytic Scalability Evolution</a> · <a href="long-answers.html#q38">Q38 · Lifecycle Phases in Detail</a> · <a href="long-answers.html#q43">Q43 · Multi-Source Sales Pipeline Case Study</a>.</p>
 
@@ -885,6 +957,12 @@
      10. MODERN ANALYTIC TOOLS & VISUALIZATION LIBRARIES
      =================================================================== -->
 <h2 id="analytic-tools">10. Modern Data Analytic Tools &amp; Visualization Libraries</h2>
+<div class="plain-box">
+    <div class="plain-box-title">Intuition</div>
+    <p>Two toolboxes to remember for exams: <strong>Code libraries</strong> for developers (Python: Pandas, Scikit-learn, Matplotlib, Seaborn, Plotly; Web: D3.js) and <strong>Drag-and-Drop BI tools</strong> for business teams (Tableau, Power BI).</p>
+    <div class="exam-keywords"><span class="exam-keywords-label">Key Terms:</span><span class="kw-chip">Tableau</span><span class="kw-chip">Power BI</span><span class="kw-chip">Matplotlib</span><span class="kw-chip">Seaborn</span><span class="kw-chip">D3.js</span><span class="kw-chip">Pandas & Scikit-learn</span></div>
+</div>
+
 <p class="section-intro">Choose tools by job—collection, transformation, exploration, modeling, visualization or deployment—rather than treating a dashboard or a notebook as the entire workflow.</p>
 <p class="chapter-links">Practice: <a href="short-answers.html#q2">Q2 · 5 Data Visualization Tools &amp; Libraries</a>.</p>
 
@@ -993,6 +1071,12 @@
      11. DATA ANALYTICS LIFECYCLE
      =================================================================== -->
 <h2 id="analytics-lifecycle">11. Data Analytics Lifecycle</h2>
+<div class="plain-box">
+    <div class="plain-box-title">Intuition</div>
+    <p>Never jump straight to coding! Follow 6 repeating steps: <strong>1. Discovery</strong> (understand the business problem) → <strong>2. Data Prep</strong> (clean sandbox) → <strong>3. Model Planning</strong> (pick algorithms) → <strong>4. Model Building</strong> (train &amp; test) → <strong>5. Communicate Results</strong> (show ROI to bosses) → <strong>6. Operationalize</strong> (deploy live).</p>
+    <div class="exam-keywords"><span class="exam-keywords-label">Key Terms:</span><span class="kw-chip">Discovery</span><span class="kw-chip">Data Preparation</span><span class="kw-chip">Model Planning</span><span class="kw-chip">Model Building</span><span class="kw-chip">Communicating Results</span><span class="kw-chip">Operationalization</span></div>
+</div>
+
 <p class="section-intro">Each phase has a deliverable and a decision gate. If the evidence is weak, return to an earlier phase rather than shipping a convincing-looking but unreliable model.</p>
 <p class="chapter-links">Practice: <a href="long-answers.html#q5">Q5 · Lifecycle Phases</a> · <a href="long-answers.html#q38">Q38 · Lifecycle in Detail</a> · <a href="long-answers.html#q44">Q44 · Discovery Phase &amp; Operationalization</a>.</p>
 
@@ -1173,6 +1257,12 @@
      12. KEY ROLES
      =================================================================== -->
 <h2 id="project-roles">12. Key Roles for Successful Analytic Projects</h2>
+<div class="plain-box">
+    <div class="plain-box-title">Intuition</div>
+    <p>An analytics project is like making a movie: <strong>Sponsor</strong> funds it, <strong>Project Manager</strong> keeps deadlines, <strong>Data Engineer</strong> builds the pipelines, <strong>DBA</strong> guards the databases, <strong>Data Scientist</strong> builds the ML models, <strong>BI Analyst</strong> builds dashboards, and <strong>Business User</strong> uses the final result.</p>
+    <div class="exam-keywords"><span class="exam-keywords-label">Key Terms:</span><span class="kw-chip">Project Sponsor</span><span class="kw-chip">Data Scientist</span><span class="kw-chip">Data Engineer</span><span class="kw-chip">BI Analyst</span><span class="kw-chip">DBA</span><span class="kw-chip">RACI Matrix</span></div>
+</div>
+
 <p class="section-intro">Roles may be combined on a small team, but accountability for business goals, data, modeling, deployment and governance still needs to be explicit.</p>
 
 <h3>Core Team Roles</h3>

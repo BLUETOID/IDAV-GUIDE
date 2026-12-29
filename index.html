@@ -3,18 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="IDAV ST-1 Exam Guide — Complete study guide and 40 question bank answers for Unit I and Unit II (CO1 & CO2). Detailed theory, SVG diagrams, and interactive search.">
-    <title>IDAV ST-1 Exam Guide | Units I &amp; II Master Revision</title>
+    <meta name="description" content="IDAV Finals Guide (AKTU BCDS501 / KDS-501) — Complete 5-unit study notes, 108 exam questions, 4 AKTU past papers (2023–2026), worked numericals, and glossary.">
+    <title>IDAV Finals Guide (BCDS501 / KDS-501) | Units I–V</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body class="home-page">
 <nav aria-label="Primary navigation">
     <ul>
-        <li><a href="index.html" aria-current="page">Overview (ST-1)</a></li>
-        <li><a href="unit1.html">Unit I · Foundations</a></li>
-        <li><a href="unit2.html">Unit II · Methods</a></li>
-        <li><a href="short-answers.html">Short Answers (2M)</a></li>
-        <li><a href="long-answers.html">Long Answers (7M)</a></li>
+        <li><a href="index.html" aria-current="page">Overview</a></li>
+        <li><a href="unit1.html">Unit I</a></li>
+        <li><a href="unit2.html">Unit II</a></li>
+        <li><a href="unit3.html">Unit III</a></li>
+        <li><a href="unit4.html">Unit IV</a></li>
+        <li><a href="unit5.html">Unit V</a></li>
+        <li><a href="short-answers.html">Short (2M)</a></li>
+        <li><a href="long-answers.html">Long (7M)</a></li>
+        <li><a href="pyq.html">AKTU Papers</a></li>
+        <li><a href="glossary.html">Glossary</a></li>
     </ul>
 </nav>
 
@@ -22,172 +27,225 @@
     <!-- Hero Header -->
     <header class="home-hero">
         <div class="hero-copy">
-            <p class="eyebrow">Introduction to Data Analytics &amp; Visualization · ST-1 Exam Focus</p>
-            <h1>Master Units I &amp; II.<br>Ace the 50 Questions.</h1>
-            <p class="hero-lede">An exhaustive, exam-ready study guide tailored specifically for <strong>Unit I (Foundations &amp; Lifecycle)</strong> and <strong>Unit II (Data Analysis &amp; Methods)</strong>. Work through rigorous theory, inspect architecture diagrams, and practise all 50 official ST-1 questions.</p>
+            <p class="eyebrow">AKTU B.Tech 5th Sem · BCDS501 / KDS-501 · Units I–V</p>
+            <h1>Introduction to Data Analytics &amp; Visualization.</h1>
+            <p class="hero-lede">Complete semester study notes and question bank for <strong>Units I through V</strong>. Each topic pairs standard course definitions and derivations with intuitive explanations, diagrams, and worked AKTU past paper solutions.</p>
             <div class="hero-actions">
-                <a class="button button-primary" href="unit1.html">Study Unit I Theory <span aria-hidden="true">↗</span></a>
-                <a class="button button-quiet" href="#question-bank-section">Search 50 Questions <span aria-hidden="true">↓</span></a>
+                <a class="button button-primary" href="pyq.html">AKTU Past Papers (2023–26) <span aria-hidden="true">↗</span></a>
+                <a class="button button-simple" href="glossary.html">Key Terms Glossary <span aria-hidden="true">→</span></a>
+                <a class="button button-quiet" href="#question-bank-section">Search 108 Questions <span aria-hidden="true">↓</span></a>
             </div>
         </div>
         <aside class="hero-aside" aria-label="Guide at a glance">
-            <p class="aside-label">ST-1 Scope (CO1 &amp; CO2)</p>
-            <div class="aside-stat"><strong>02</strong><span>master units covered</span></div>
-            <div class="aside-stat"><strong>50</strong><span>official questions answered</span></div>
-            <div class="aside-stat"><strong>17 / 33</strong><span>2-mark / 7-mark answers</span></div>
-            <p class="aside-footnote">Unit I: Foundations, Big Data, Pipeline &amp; Lifecycle<br>Unit II: Regression, Bayesian, SVM, Time Series, NN &amp; PCA</p>
+            <p class="aside-label">Course Scope (CO1–CO5)</p>
+            <div class="aside-stat"><strong>05</strong><span>complete units (Units I–V)</span></div>
+            <div class="aside-stat"><strong>108</strong><span>questions answered (44 short · 64 long)</span></div>
+            <div class="aside-stat"><strong id="hero-revised-count">0/108</strong><span>questions marked revised</span></div>
+            <p class="aside-footnote">Covers AKTU Jan 2023, 2023–24, Jan 2025 &amp; Jan 2026 papers, worked numericals, and a 55-term glossary.</p>
         </aside>
     </header>
 
-    <!-- Master Units Section -->
+    <!-- Numericals & Reference Strip -->
+    <section class="home-section" aria-labelledby="strategy-heading">
+        <div class="section-heading">
+            <div><p class="eyebrow">01 / Worked Problems &amp; Reference</p><h2 id="strategy-heading">Solved Numericals &amp; Glossary</h2></div>
+            <p>Full step-by-step calculations from previous AKTU papers alongside a searchable reference of core subject terminology.</p>
+        </div>
+        <div class="strategy-grid">
+            <a class="strategy-card" href="long-answers.html#q82">
+                <span class="strategy-tag">Unit II · AKTU 2023 Q4a · Numerical</span>
+                <strong>PCA Computation (Class 1 &amp; 2)</strong>
+                <span>Step-by-step mean, covariance matrix, eigenvalues &amp; principal component projection.</span>
+            </a>
+            <a class="strategy-card" href="long-answers.html#q88">
+                <span class="strategy-tag">Unit III · AKTU 2023 Q2c · Numerical</span>
+                <strong>AMS Second Moment (F₂)</strong>
+                <span>Worked solution on stream {a,b,c,b,d,a,c,d,a,b,d,c,a,a,b}.</span>
+            </a>
+            <a class="strategy-card" href="long-answers.html#q94">
+                <span class="strategy-tag">Unit IV · AKTU 2023 Q6a &amp; 2026 · Numerical</span>
+                <strong>Apriori Algorithm (T1–T9)</strong>
+                <span>Complete C₁→L₁→C₂→L₂→C₃→L₃ tables &amp; strong rules (MinSup=2, MinConf=50%).</span>
+            </a>
+            <a class="strategy-card simple-accent" href="glossary.html">
+                <span class="strategy-tag">Reference · 55 Terms</span>
+                <strong>Subject Glossary (Units I–V)</strong>
+                <span>Homoscedasticity, Mercer's Theorem, Concept Drift, DGIM, Pre-attentive Processing &amp; more.</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- All 5 Units Syllabus Grid -->
     <section class="home-section" id="study-path" aria-labelledby="study-heading">
         <div class="section-heading">
-            <div><p class="eyebrow">01 / Master the Theory</p><h2 id="study-heading">Units I &amp; II Core Syllabus</h2></div>
-            <p>Every lecture topic from the syllabus has been written out with mathematical precision, comparison tables, real-world examples, and SVG diagrams.</p>
+            <div><p class="eyebrow">02 / Course Syllabus</p><h2 id="study-heading">Units I–V Study Notes</h2></div>
+            <p>Each unit covers the full syllabus with clear explanations, comparison tables, SVG diagrams, and links to past exam questions.</p>
         </div>
 
-        <div class="unit-st1-grid">
-            <!-- Unit I Card -->
-            <article class="unit-st1-card">
-                <span class="unit-pill-tag">Unit I · 08 Lectures · 12 Topics · CO1</span>
-                <h3><a href="unit1.html">Introduction to Data Analytics &amp; Lifecycle <span aria-hidden="true">↗</span></a></h3>
-                <p>Trace raw data from ingestion through quality checks, Big Data platforms, scalability evolution, the 8-stage analytic pipeline, and the 6-phase lifecycle to operational decision-making.</p>
-                
-                <div class="unit-st1-stats">
-                    <div><strong>21</strong> questions mapped</div>
-                    <div><strong>6</strong> short (2M) · <strong>15</strong> long (7M)</div>
+        <div class="units-5-grid">
+            <!-- Unit I -->
+            <article class="unit-card">
+                <span class="unit-pill-tag">Unit I · CO1 · 08 Lectures</span>
+                <h3><a href="unit1.html">Intro to Data Analytics &amp; Lifecycle ↗</a></h3>
+                <p>Data sources, Structured/Semi/Unstructured types, Big Data 5Vs, Hadoop (HDFS, YARN, MapReduce, Pig, Sharding), Analysis vs Reporting, and the 6-Phase Lifecycle.</p>
+                <div class="unit-meta-row">
+                    <span><strong>29</strong> Qs mapped</span>
+                    <span>AKTU 2023 · 2024 · 2025 · 2026</span>
                 </div>
-
-                <p class="card-label">Core Syllabus Highlights</p>
                 <ul class="topic-links">
-                    <li><a href="unit1.html#data-analytics">4 Types of Analytics &amp; Supervised vs Unsupervised ML</a></li>
-                    <li><a href="unit1.html#sources-of-data">Sources of Data &amp; Collection Pitfalls</a></li>
-                    <li><a href="unit1.html#classification-of-data">Data Classification (Structured/Unstructured) &amp; Stevens' Scales</a></li>
-                    <li><a href="unit1.html#data-quality">6 Data Quality Dimensions, DQM &amp; FAIR Principles</a></li>
-                    <li><a href="unit1.html#five-vs">Big Data 5Vs &amp; Management Challenges Table</a></li>
-                    <li><a href="unit1.html#big-data-platform">Big Data Platforms (Hadoop Architecture SVG, Spark, Kafka)</a></li>
-                    <li><a href="unit1.html#need-and-evolution">Evolution of Scalability: Manual → RDBMS → Spark → Real-Time</a></li>
-                    <li><a href="unit1.html#analysis-vs-reporting">Analysis vs Reporting &amp; Predictive Value in Business</a></li>
-                    <li><a href="unit1.html#analytic-process">The 8-Stage Analytic Process Pipeline (SVG Flowchart)</a></li>
-                    <li><a href="unit1.html#analytic-tools">Top 5 Visualization Tools (Tableau, Power BI, Matplotlib, Seaborn, D3)</a></li>
-                    <li><a href="unit1.html#analytics-lifecycle">6-Phase Data Analytics Lifecycle &amp; Credit Decision Example</a></li>
-                    <li><a href="unit1.html#project-roles">Key Project Roles &amp; Team RACI Matrix</a></li>
+                    <li><a href="unit1.html#data-analytics">4 Types of Analytics &amp; ML Paradigms <span>→</span></a></li>
+                    <li><a href="unit1.html#classification-of-data">Structured, Semi &amp; Unstructured Data <span>→</span></a></li>
+                    <li><a href="unit1.html#big-data-platform">Hadoop, HDFS Commands, Pig &amp; Sharding <span>→</span></a></li>
+                    <li><a href="unit1.html#analytics-lifecycle">6-Phase Lifecycle &amp; Stakeholder Roles <span>→</span></a></li>
                 </ul>
-                <a class="card-cta" href="unit1.html" style="margin-top:auto;padding-top:1rem;">Open Complete Unit I Notes <span aria-hidden="true">→</span></a>
+                <a class="card-cta" href="unit1.html">Open Unit I Notes →</a>
             </article>
 
-            <!-- Unit II Card -->
-            <article class="unit-st1-card">
-                <span class="unit-pill-tag">Unit II · 08 Lectures · 11 Topics · CO2</span>
-                <h3><a href="unit2.html">Data Analysis &amp; Analytical Methods <span aria-hidden="true">↗</span></a></h3>
-                <p>Master the statistical, probabilistic, and algorithmic modeling foundations: regression, Bayesian networks, SVM &amp; kernels, time series dynamics, rule induction, neural networks, PCA, fuzzy logic, stochastic search, and multi-technique pipeline synthesis.</p>
-
-                <div class="unit-st1-stats">
-                    <div><strong>29</strong> questions mapped</div>
-                    <div><strong>11</strong> short (2M) · <strong>18</strong> long (7M)</div>
+            <!-- Unit II -->
+            <article class="unit-card">
+                <span class="unit-pill-tag">Unit II · CO2 · 08 Lectures</span>
+                <h3><a href="unit2.html">Data Analysis &amp; Statistical Methods ↗</a></h3>
+                <p>Regression, Multivariate analysis, Bayesian Networks, SVM &amp; Kernels, Time Series &amp; Chaos, Rule Induction, Neural Networks, PCA, Fuzzy Logic &amp; Stochastic Search.</p>
+                <div class="unit-meta-row">
+                    <span><strong>38</strong> Qs mapped</span>
+                    <span>AKTU 2023 · 2024 · 2025 · 2026</span>
                 </div>
-
-                <p class="card-label">Core Syllabus Highlights</p>
                 <ul class="topic-links">
-                    <li><a href="unit2.html#regression">Regression Modeling: Simple, Multiple, OLS Derivation &amp; Gauss-Markov</a></li>
-                    <li><a href="unit2.html#multivariate">Univariate, Bivariate &amp; Multivariate Analysis Comparison</a></li>
-                    <li><a href="unit2.html#bayesian">Bayesian Modeling: Bayes' Rule, Naive Bayes &amp; DAG Belief Networks</a></li>
-                    <li><a href="unit2.html#svm">SVM: Maximum Margin, Kernel Trick, Mercer's Rule &amp; RBF Kernels</a></li>
-                    <li><a href="unit2.html#time-series">Time Series: Trend/Seasonality, Stationarity ADF, ARIMA &amp; Chaos</a></li>
-                    <li><a href="unit2.html#rule-induction">Rule Induction: IF-THEN Rules, Coverage/Accuracy &amp; RIPPER</a></li>
-                    <li><a href="unit2.html#neural-networks">Neural Networks: Backprop, Generalization, SOMs &amp; SVM vs NN Table</a></li>
-                    <li><a href="unit2.html#pca">PCA Algorithm, Scree Plots &amp; Neural Autoencoder Equivalence</a></li>
-                    <li><a href="unit2.html#fuzzy-logic">Fuzzy Logic: Membership Functions, Mamdani/Sugeno FIS &amp; ANFIS</a></li>
-                    <li><a href="unit2.html#stochastic-search">Stochastic Search: No Free Lunch, GA, Simulated Annealing &amp; PSO</a></li>
-                    <li><a href="unit2.html#integrated-approach">Integrated Pipeline: Time Series + PCA + Regression + SVM (Q33)</a></li>
+                    <li><a href="unit2.html#regression">Regression vs Bayesian Modeling <span>→</span></a></li>
+                    <li><a href="unit2.html#svm">SVM, Kernel Trick &amp; Neural Networks <span>→</span></a></li>
+                    <li><a href="unit2.html#pca">PCA Algorithm &amp; High-Dim Challenges <span>→</span></a></li>
+                    <li><a href="unit2.html#fuzzy-logic">Fuzzy Logic, Grid Fuzzy &amp; Stochastic Search <span>→</span></a></li>
                 </ul>
-                <a class="card-cta" href="unit2.html" style="margin-top:auto;padding-top:1rem;">Open Complete Unit II Notes <span aria-hidden="true">→</span></a>
+                <a class="card-cta" href="unit2.html">Open Unit II Notes →</a>
+            </article>
+
+            <!-- Unit III -->
+            <article class="unit-card">
+                <span class="unit-pill-tag">Unit III · CO3 · 08 Lectures</span>
+                <h3><a href="unit3.html">Mining Data Streams ↗</a></h3>
+                <p>DSMS architecture, Reservoir Sampling, Bloom Filters, Flajolet-Martin, AMS Frequency Moments, DGIM counting 1s, Decaying Windows, RTAP, Sentiment &amp; Stock case studies.</p>
+                <div class="unit-meta-row">
+                    <span><strong>14</strong> Qs mapped</span>
+                    <span>AKTU 2023 · 2024 · 2025 · 2026</span>
+                </div>
+                <ul class="topic-links">
+                    <li><a href="unit3.html#stream-architecture">Stream Data Model &amp; DSMS Architecture <span>→</span></a></li>
+                    <li><a href="unit3.html#sampling-streams">Reservoir Sampling &amp; Bloom Filters <span>→</span></a></li>
+                    <li><a href="unit3.html#ams-algorithm">FM, AMS Moments, DGIM &amp; Decaying Windows <span>→</span></a></li>
+                    <li><a href="unit3.html#rtap-platforms">RTAP (Lambda/Kappa), Sentiment &amp; Stocks <span>→</span></a></li>
+                </ul>
+                <a class="card-cta" href="unit3.html">Open Unit III Notes →</a>
+            </article>
+
+            <!-- Unit IV -->
+            <article class="unit-card">
+                <span class="unit-pill-tag">Unit IV · CO4 · 08 Lectures</span>
+                <h3><a href="unit4.html">Frequent Itemsets &amp; Clustering ↗</a></h3>
+                <p>Market Basket Analysis, Apriori, PCY/SON/Toivonen, Lossy Counting, Hierarchical &amp; K-Means clustering, CLIQUE &amp; ProCLUS, BFR/CURE, CluStream &amp; Parallel Clustering.</p>
+                <div class="unit-meta-row">
+                    <span><strong>14</strong> Qs mapped</span>
+                    <span>AKTU 2023 · 2024 · 2025 · 2026</span>
+                </div>
+                <ul class="topic-links">
+                    <li><a href="unit4.html#market-basket">Market Basket Analysis &amp; Apriori <span>→</span></a></li>
+                    <li><a href="unit4.html#large-datasets">PCY, SON, Toivonen &amp; Lossy Counting <span>→</span></a></li>
+                    <li><a href="unit4.html#clustering-techniques">K-Means vs Hierarchical Clustering <span>→</span></a></li>
+                    <li><a href="unit4.html#high-dim-clustering">CLIQUE, ProCLUS, CluStream &amp; Parallelism <span>→</span></a></li>
+                </ul>
+                <a class="card-cta" href="unit4.html">Open Unit IV Notes →</a>
+            </article>
+
+            <!-- Unit V -->
+            <article class="unit-card">
+                <span class="unit-pill-tag">Unit V · CO5 · 08 Lectures</span>
+                <h3><a href="unit5.html">Data Visualization &amp; Human Vision ↗</a></h3>
+                <p>Visualization stages &amp; pipeline, classification of techniques, Static vs Dynamic, Display/Time limits, Navigation Links, Human Vision, Gestalt, Figure Captions &amp; Narrative.</p>
+                <div class="unit-meta-row">
+                    <span><strong>13</strong> Qs mapped</span>
+                    <span>AKTU 2023 · 2024 · 2025 · 2026</span>
+                </div>
+                <ul class="topic-links">
+                    <li><a href="unit5.html#viz-stages">Visualization Stages, Tasks &amp; Classification <span>→</span></a></li>
+                    <li><a href="unit5.html#viz-limitations">Space/Time Limits &amp; Navigation Links <span>→</span></a></li>
+                    <li><a href="unit5.html#human-vision">Human Vision, Pre-attentive &amp; Gestalt <span>→</span></a></li>
+                    <li><a href="unit5.html#narrative-viz">Figure Captions, 2D vs 3D &amp; Gestures <span>→</span></a></li>
+                </ul>
+                <a class="card-cta" href="unit5.html">Open Unit V Notes →</a>
             </article>
         </div>
     </section>
 
-    <!-- Interactive 50-Question Bank Search & Filter Engine -->
+    <!-- Interactive 108-Question Search & Filter Engine -->
     <section class="home-section" id="question-bank-section" aria-labelledby="qb-heading">
         <div class="section-heading">
-            <div><p class="eyebrow">02 / Official ST-1 Question Bank</p><h2 id="qb-heading">Search All 50 Questions (CO1 &amp; CO2)</h2></div>
-            <p>Filter by unit or mark weight, or type any concept (e.g. <em>Hadoop</em>, <em>PCA</em>, <em>kernel</em>, <em>FIS</em>, <em>lifecycle</em>, <em>regression</em>, <em>5Vs</em>, <em>SOM</em>) to jump straight to the exact exam-ready answer.</p>
+            <div><p class="eyebrow">03 / Unified Finals Question Bank</p><h2 id="qb-heading">Search All 108 Questions (Units I–V)</h2></div>
+            <p>Filter by unit, mark weight, AKTU past papers, or numericals — or type any year (<em>2026</em>, <em>2025</em>, <em>2023</em>) or topic.</p>
         </div>
 
         <div class="q-search-container">
             <div class="q-search-input-wrap">
                 <span class="q-search-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></span>
-                <input type="text" id="home-questions-input" class="q-search-input" placeholder="Search by question text or keyword (e.g. Hadoop, PCA, SVM, kernel, 5Vs, lifecycle, FIS, regression, reporting, competitive learning)...">
+                <input type="text" id="home-questions-input" class="q-search-input" placeholder="Search by keyword, topic, or AKTU year (e.g. 2026, Apriori, AMS, DGIM, CLIQUE, Vision, Pig, Sharding, PCA)...">
             </div>
 
             <div class="q-filter-chips">
-                <button type="button" class="filter-chip active" data-filter="all">All 50 Questions</button>
-                <button type="button" class="filter-chip" data-filter="unit1">Unit I Only (21)</button>
-                <button type="button" class="filter-chip" data-filter="unit2">Unit II Only (29)</button>
-                <button type="button" class="filter-chip" data-filter="2m">2-Mark Short (17)</button>
-                <button type="button" class="filter-chip" data-filter="7m">7-Mark Long (33)</button>
-                <span id="q-filter-count" style="margin-left:auto;font:600 0.8rem var(--font-ui);color:var(--muted);align-self:center;">50 of 50 questions</span>
+                <button type="button" class="filter-chip active" data-filter="all">All (108)</button>
+                <button type="button" class="filter-chip" data-filter="pyq">AKTU PYQs Only</button>
+                <button type="button" class="filter-chip" data-filter="num">Numericals</button>
+                <button type="button" class="filter-chip" data-filter="unit1">Unit I</button>
+                <button type="button" class="filter-chip" data-filter="unit2">Unit II</button>
+                <button type="button" class="filter-chip" data-filter="unit3">Unit III</button>
+                <button type="button" class="filter-chip" data-filter="unit4">Unit IV</button>
+                <button type="button" class="filter-chip" data-filter="unit5">Unit V</button>
+                <button type="button" class="filter-chip" data-filter="2m">2-Mark Short</button>
+                <button type="button" class="filter-chip" data-filter="7m">7/10-Mark Long</button>
+                <span id="q-filter-count" style="margin-left:auto;font:600 .78rem var(--font-ui);color:var(--muted);">108 of 108 questions</span>
             </div>
 
             <div class="q-cards-grid" id="home-questions-grid">
-                <!-- Dynamically populated by shared.js with instant live search -->
+                <!-- Populated dynamically by shared.js -->
             </div>
         </div>
     </section>
 
-    <!-- Practice Section Cards -->
-    <section class="home-section practice-section" id="practice" aria-labelledby="practice-heading">
+    <!-- Direct Practice & Exam Hubs -->
+    <section class="home-section" id="practice" aria-labelledby="practice-heading">
         <div class="section-heading">
-            <div><p class="eyebrow">03 / Question Collections</p><h2 id="practice-heading">Direct Practice Pages</h2></div>
-            <p>Read all questions grouped by mark weight with complete, unhurried explanations and diagrams.</p>
+            <div><p class="eyebrow">04 / Practice &amp; Reference</p><h2 id="practice-heading">Revision Collections</h2></div>
+            <p>Jump straight into Section A 2-mark questions, full 7/10-mark answers, past AKTU papers, or the subject glossary.</p>
         </div>
         <div class="practice-grid">
+            <a class="practice-card" href="pyq.html">
+                <span class="practice-number">4 Exam Papers · 2023–2026 <span>↗</span></span>
+                <strong>AKTU Past Papers</strong>
+                <span>Section A, B &amp; C layouts for Jan 2026, Jan 2025, Jan 2023 &amp; 2023–24 with direct answer links and repeat-trend analysis.</span>
+                <span class="practice-link">Open AKTU papers →</span>
+            </a>
             <a class="practice-card" href="short-answers.html">
-                <span class="practice-number">17 answers · 2 Marks each <span aria-hidden="true">↗</span></span>
-                <strong>Short Answer Question Bank</strong>
-                <span>Clear definitions, concise lists, and core concepts. Questions 1–4, 6–17, 45.</span>
+                <span class="practice-number">44 Answers · 2 Marks Each <span>↗</span></span>
+                <strong>Short Answers (Units I–V)</strong>
+                <span>Concise definitions and core concepts for every Section A question across all 5 units.</span>
                 <span class="practice-link">Browse 2-mark answers →</span>
             </a>
             <a class="practice-card" href="long-answers.html">
-                <span class="practice-number">33 answers · 7 Marks each <span aria-hidden="true">↗</span></span>
-                <strong>Long Answer Question Bank</strong>
-                <span>Comprehensive structured answers with mathematical proofs, comparison tables, worked numeric examples, and SVG diagrams. Questions 5, 18–44, 46–50.</span>
-                <span class="practice-link">Browse 7-mark answers →</span>
+                <span class="practice-number">64 Answers · 7/10 Marks <span>↗</span></span>
+                <strong>Long Answers &amp; Numericals</strong>
+                <span>Structured exam answers with intuitive summaries, SVG diagrams, comparison tables, and worked numericals.</span>
+                <span class="practice-link">Browse 7/10-mark answers →</span>
             </a>
-        </div>
-        <div class="question-shortcuts" aria-label="High-yield question shortcuts">
-            <span>High-Yield Shortcuts:</span>
-            <a href="long-answers.html#q5">Q5 · Lifecycle</a>
-            <a href="long-answers.html#q20">Q20 · PCA Steps</a>
-            <a href="long-answers.html#q21">Q21 · Supervised vs Unsupervised</a>
-            <a href="long-answers.html#q28">Q28 · SVM vs NN</a>
-            <a href="long-answers.html#q33">Q33 · Multi-Variable Approach</a>
-            <a href="long-answers.html#q36">Q36 · Big Data 5Vs</a>
-            <a href="long-answers.html#q39">Q39 · SVM &amp; Kernels</a>
-            <a href="long-answers.html#q40">Q40 · Neural Networks</a>
-            <a href="long-answers.html#q41">Q41 · Hadoop Architecture</a>
-            <a href="long-answers.html#q48">Q48 · Fuzzy Inference System</a>
-        </div>
-    </section>
-
-    <!-- Reference Section for Units III-V -->
-    <section class="home-section" style="border-top:1px solid var(--line);padding-top:2rem;">
-        <div style="background:var(--paper);border:1px dashed var(--line);border-radius:6px;padding:1.2rem 1.5rem;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;">
-            <div>
-                <strong style="display:block;font-size:0.95rem;color:var(--ink);">Looking ahead to ST-2?</strong>
-                <span style="font-size:0.84rem;color:var(--muted);">Reference chapters for Units III (Data Streams), IV (Itemsets &amp; Clustering), and V (Visualization) are retained in the repository for future study.</span>
-            </div>
-            <div style="display:flex;gap:0.75rem;font:600 0.82rem var(--font-ui);">
-                <a href="unit3.html">Unit III ↗</a>
-                <a href="unit4.html">Unit IV ↗</a>
-                <a href="unit5.html">Unit V ↗</a>
-            </div>
+            <a class="practice-card" href="glossary.html">
+                <span class="practice-number">55 Terms · Units I–V <span>↗</span></span>
+                <strong>Subject Glossary</strong>
+                <span>Core IDAV terminology with clear everyday explanations alongside formal exam definitions.</span>
+                <span class="practice-link">Open glossary →</span>
+            </a>
         </div>
     </section>
 </main>
 
 <footer class="site-footer">
-    <span>IDAV · ST-1 Exam Master Guide (Units I &amp; II)</span>
-    <span>Syllabus specification: <a href="syllabus.md">syllabus.md</a> · Question Bank: <a href="questions.md">questions.md</a></span>
+    <span>IDAV Finals Master Guide · AKTU BCDS501 / KDS-501 (Units I–V)</span>
+    <span>Syllabus: <a href="syllabus.md">syllabus.md</a> · Question Bank: <a href="questions.md">questions.md</a></span>
 </footer>
 
 <script src="shared.js"></script>

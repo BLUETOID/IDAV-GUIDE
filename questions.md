@@ -102,3 +102,53 @@ Here is the deduplicated and consolidated list of questions extracted from "ques
 * Analyse the process of extracting fuzzy models from data and explain its major steps.
 * Differentiate between conventional decision trees and fuzzy decision trees.
 * Define Rule Induction. Explain the basic concepts, types of rules, and the process of extracting IF-THEN rules from data.
+
+
+---
+
+# AKTU End-Semester Theory Exam Papers (2023–2026) — Consolidated Finals Bank
+
+All questions below are mapped and fully answered in `short-answers.html` (`#q51`–`#q77`), `long-answers.html` (`#q78`–`#q108`), and `pyq.html`.
+
+## BCDS501 — Jan 2026 (2025–26 · 70 Marks)
+- **Section A (2M):** Q1(a) Define Data Analytics & importance (`#q1`); Q1(b) Structured/semi/unstructured (`#q24`); Q1(c) Lifecycle phases (`#q5`); Q1(d) Regression + 1 app (`#q17`); Q1(e) Data streams + example (`#q60`); Q1(f) Frequent itemset mining (`#q67`); Q1(g) Two principles of human vision (`#q72`).
+- **Section B (7M):** Q2(a) Sources & characteristics (`#q34`); Q2(b) Regression & limitations (`#q85`); Q2(c) Stream data model & architecture (`#q86`); Q2(d) Apriori algorithm (`#q94`); Q2(e) Visualization challenges (`#q104`).
+- **Section C (7M):** Q3(a) Lifecycle diagram & example (`#q38`); Q3(b) Role in modern orgs (`#q18`); Q4(a) Bayesian modeling (`#q25`); Q4(b) Regression vs Bayesian (`#q85`); Q5(a) Sampling & filtering in streams (`#q87`); Q5(b) High-speed stream challenges (`#q93`); Q6(a) Clustering techniques (`#q97`); Q6(b) K-means with example (`#q96`); Q7(a) Stages of visualization (`#q102`); Q7(b) Impact of human vision limitations (`#q105`).
+
+## BCDS501 — Jan 2025 (2024–25 · 70 Marks)
+- **Section A (2M):** Q1(a) Scaling analytics challenges/solutions (`#q51`); Q1(b) Modern tools bridging analysis & reporting (`#q52`); Q1(c) Bayesian vs neural networks (`#q55`); Q1(d) Linear vs nonlinear dynamics (`#q56`); Q1(e) Real-time sentiment challenges (`#q63`); Q1(f) CLIQUE & ProCLUS (`#q70`); Q1(g) Static vs dynamic viz trade-offs (`#q73`).
+- **Section B (7M):** Q2(a) Big Data characteristics → advanced platforms (`#q36`); Q2(b) Rule induction (`#q30`); Q2(c) Decaying windows (`#q90`); Q2(d) Hierarchical vs K-means (`#q97`); Q2(e) Figure captions (`#q107`).
+- **Section C (7M):** Q3(a) IoT & real-time analytics evolution (`#q80`); Q3(b) Analytic lifecycle & stakeholder roles (`#q81`); Q4(a) High-dimensional multivariate challenges (`#q84`); Q4(b) Stochastic vs deterministic optimization (`#q45`); Q5(a) RTAP + case study (`#q91`); Q5(b) Real-time stock market prediction (`#q92`); Q6(a) Parallelism in clustering (`#q99`); Q6(b) Clustering streaming data (`#q100`); Q7(a) Navigation links (`#q106`); Q7(b) Human vision & space/time limits (`#q105`).
+
+## KDS-501 — Jan 2023 (2022–23 · 100 Marks)
+- **Section A (2M):** Q1(a) Big Data platform features (`#q4`); Q1(b) Need of analytics (`#q6`); Q1(c) Time series components (`#q57`); Q1(d) Types of regression (`#q17`); Q1(e) Sentiment analysis (`#q62`); Q1(f) Problems in FM algorithm (`#q64`); Q1(g) Market Basket Analysis (`#q66`); Q1(h) Hierarchical clustering (`#q68`); Q1(i) Sharding & database shard (`#q53`); Q1(j) Two visualization tools (`#q2`).
+- **Section B (10M):** Q2(a) Structured/semi/unstructured (`#q24`); Q2(b) Grid-based fuzzy model (`#q83`); Q2(c) AMS 2nd moment numerical (`#q88`); Q2(d) Market Basket Analysis with example (`#q95`); Q2(e) Classification of visualization techniques (`#q103`).
+- **Section C (10M):** Q3(a) Modern tools (`#q36`); Q3(b) Lifecycle phases (`#q38`); Q4(a) PCA numerical (`#q82`); Q4(b) Bayesian network (`#q25`); Q5(a) DSMS architecture (`#q86`); Q5(b) Counting oneness / DGIM (`#q89`); Q6(a) Apriori numerical T1–T9 (`#q94`); Q6(b) K-means algorithm (`#q96`); Q7(a) HDFS architecture & commands (`#q78`); Q7(b) MapReduce vs Apache Pig (`#q79`).
+
+## KDS-501 — 2023–24 (Bonus Paper Additions)
+- Decision tree (`#q58`), Learning rate (`#q59`), Real-time analysis (`#q61`), Stream data model & decaying window (`#q65`), Methods of clustering (`#q69`), Apache Pig vs SQL (`#q54`), CLIQUE & ProCLUS (`#q98`).
+
+
+---
+
+# AKTU End-Semester Theory Exam Papers (2023–2026) — Consolidated Finals Bank
+
+All questions below are mapped and fully answered in `short-answers.html` (`#q51`–`#q77`), `long-answers.html` (`#q78`–`#q108`), and `pyq.html`.
+
+## BCDS501 — Jan 2026 (2025–26 · 70 Marks)
+- **Section A (2M):** Q1(a) Define Data Analytics & importance (`#q1`); Q1(b) Structured/semi/unstructured (`#q24`); Q1(c) Lifecycle phases (`#q5`); Q1(d) Regression + 1 app (`#q17`); Q1(e) Data streams + example (`#q60`); Q1(f) Frequent itemset mining (`#q67`); Q1(g) Two principles of human vision (`#q72`).
+- **Section B (7M):** Q2(a) Sources & characteristics (`#q34`); Q2(b) Regression & limitations (`#q85`); Q2(c) Stream data model & architecture (`#q86`); Q2(d) Apriori algorithm (`#q94`); Q2(e) Visualization challenges (`#q104`).
+- **Section C (7M):** Q3(a) Lifecycle diagram & example (`#q38`); Q3(b) Role in modern orgs (`#q18`); Q4(a) Bayesian modeling (`#q25`); Q4(b) Regression vs Bayesian (`#q85`); Q5(a) Sampling & filtering in streams (`#q87`); Q5(b) High-speed stream challenges (`#q93`); Q6(a) Clustering techniques (`#q97`); Q6(b) K-means with example (`#q96`); Q7(a) Stages of visualization (`#q102`); Q7(b) Impact of human vision limitations (`#q105`).
+
+## BCDS501 — Jan 2025 (2024–25 · 70 Marks)
+- **Section A (2M):** Q1(a) Scaling analytics challenges/solutions (`#q51`); Q1(b) Modern tools bridging analysis & reporting (`#q52`); Q1(c) Bayesian vs neural networks (`#q55`); Q1(d) Linear vs nonlinear dynamics (`#q56`); Q1(e) Real-time sentiment challenges (`#q63`); Q1(f) CLIQUE & ProCLUS (`#q70`); Q1(g) Static vs dynamic viz trade-offs (`#q73`).
+- **Section B (7M):** Q2(a) Big Data characteristics → advanced platforms (`#q36`); Q2(b) Rule induction (`#q30`); Q2(c) Decaying windows (`#q90`); Q2(d) Hierarchical vs K-means (`#q97`); Q2(e) Figure captions (`#q107`).
+- **Section C (7M):** Q3(a) IoT & real-time analytics evolution (`#q80`); Q3(b) Analytic lifecycle & stakeholder roles (`#q81`); Q4(a) High-dimensional multivariate challenges (`#q84`); Q4(b) Stochastic vs deterministic optimization (`#q45`); Q5(a) RTAP + case study (`#q91`); Q5(b) Real-time stock market prediction (`#q92`); Q6(a) Parallelism in clustering (`#q99`); Q6(b) Clustering streaming data (`#q100`); Q7(a) Navigation links (`#q106`); Q7(b) Human vision & space/time limits (`#q105`).
+
+## KDS-501 — Jan 2023 (2022–23 · 100 Marks)
+- **Section A (2M):** Q1(a) Big Data platform features (`#q4`); Q1(b) Need of analytics (`#q6`); Q1(c) Time series components (`#q57`); Q1(d) Types of regression (`#q17`); Q1(e) Sentiment analysis (`#q62`); Q1(f) Problems in FM algorithm (`#q64`); Q1(g) Market Basket Analysis (`#q66`); Q1(h) Hierarchical clustering (`#q68`); Q1(i) Sharding & database shard (`#q53`); Q1(j) Two visualization tools (`#q2`).
+- **Section B (10M):** Q2(a) Structured/semi/unstructured (`#q24`); Q2(b) Grid-based fuzzy model (`#q83`); Q2(c) AMS 2nd moment numerical (`#q88`); Q2(d) Market Basket Analysis with example (`#q95`); Q2(e) Classification of visualization techniques (`#q103`).
+- **Section C (10M):** Q3(a) Modern tools (`#q36`); Q3(b) Lifecycle phases (`#q38`); Q4(a) PCA numerical (`#q82`); Q4(b) Bayesian network (`#q25`); Q5(a) DSMS architecture (`#q86`); Q5(b) Counting oneness / DGIM (`#q89`); Q6(a) Apriori numerical T1–T9 (`#q94`); Q6(b) K-means algorithm (`#q96`); Q7(a) HDFS architecture & commands (`#q78`); Q7(b) MapReduce vs Apache Pig (`#q79`).
+
+## KDS-501 — 2023–24 (Bonus Paper Additions)
+- Decision tree (`#q58`), Learning rate (`#q59`), Real-time analysis (`#q61`), Stream data model & decaying window (`#q65`), Methods of clustering (`#q69`), Apache Pig vs SQL (`#q54`), CLIQUE & ProCLUS (`#q98`).

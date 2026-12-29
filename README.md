@@ -1,4 +1,4 @@
-# IDAV Finals Master Guide (AKTU BCDS501 / KDS-501 · Units I–V)
+# IDAV  Guide (AKTU BCDS501 / KDS-501 · Units I–V)
 
 > Complete end-semester exam guide for **Introduction to Data Analytics & Visualization (IDAV)** covering **all 5 Units (CO1–CO5)**, **108 fully answered questions**, **4 AKTU past papers (Jan 2023, 2023–24, Jan 2025, Jan 2026)**, **step-by-step solved numericals**, and a **dual-layer Intuitive vocabulary system**.
 
